@@ -1,0 +1,29 @@
+# Dependencies (root and scripts/)
+node_modules/
+
+# Build, test & TypeScript cache outputs
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Local source PDFs & raw extraction scratch
+handbooks/
+extracted/
+
+# Local raw & converted WoW UI assets (never commit or bundle)
+wow-raw/
+wow-converted/
+
+# Editor, OS & environment metadata
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+!.env.example

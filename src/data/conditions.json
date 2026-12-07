@@ -1,0 +1,557 @@
+[
+  {
+    "id": "blinded",
+    "name": "Blinded",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Cannot see and automatically fails any ability check requiring sight. Attack rolls against the creature have advantage, and its attack rolls have disadvantage.",
+    "reminders": [
+      "Fails sight checks",
+      "Attacks against you have Advantage",
+      "Your attacks have Disadvantage"
+    ],
+    "modifiers": [
+      {
+        "target": "attack_disadvantage"
+      },
+      {
+        "target": "attacks_against_advantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "charmed",
+    "name": "Charmed",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Cannot attack the charmer or target it with harmful abilities/effects. Charmer has advantage on social ability checks against the creature.",
+    "reminders": [
+      "Cannot attack charmer",
+      "Charmer has Advantage on social checks"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "deafened",
+    "name": "Deafened",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Cannot hear and automatically fails any ability check requiring hearing.",
+    "reminders": [
+      "Fails hearing checks"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "frightened",
+    "name": "Frightened",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Disadvantage on ability checks and attack rolls while source of fear is within line of sight; cannot willingly move closer to the source.",
+    "reminders": [
+      "Disadvantage on attacks & checks while source visible",
+      "Cannot move closer to source"
+    ],
+    "modifiers": [
+      {
+        "target": "attack_disadvantage",
+        "note": "While source of fear is in line of sight"
+      },
+      {
+        "target": "ability_check_disadvantage",
+        "note": "While source of fear is in line of sight"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "grappled",
+    "name": "Grappled",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Speed becomes 0, and cannot benefit from any bonus to speed.",
+    "reminders": [
+      "Speed = 0"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_override",
+        "value": 0
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "incapacitated",
+    "name": "Incapacitated",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Cannot take actions or reactions.",
+    "reminders": [
+      "No actions or reactions"
+    ],
+    "modifiers": [
+      {
+        "target": "no_reactions"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "invisible",
+    "name": "Invisible",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Impossible to see without magic or special sense; heavily obscured for hiding. Attack rolls against have disadvantage; own attack rolls have advantage.",
+    "reminders": [
+      "Your attacks have Advantage",
+      "Attacks against you have Disadvantage"
+    ],
+    "modifiers": [
+      {
+        "target": "attack_advantage"
+      },
+      {
+        "target": "attacks_against_disadvantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "paralyzed",
+    "name": "Paralyzed",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Incapacitated, cannot move or speak. Fails STR/DEX saves; attacks against have advantage and hits within 5 ft. are critical hits.",
+    "reminders": [
+      "Incapacitated",
+      "Speed = 0",
+      "Auto-fail STR/DEX saves",
+      "Melee hits within 5 ft. auto-crit"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_override",
+        "value": 0
+      },
+      {
+        "target": "no_reactions"
+      },
+      {
+        "target": "save_auto_fail",
+        "value": [
+          "str",
+          "dex"
+        ]
+      },
+      {
+        "target": "attacks_against_advantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "petrified",
+    "name": "Petrified",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Transformed into inanimate stone. Incapacitated, weight x10, resistant to all damage, immune to poison/disease, fails STR/DEX saves.",
+    "reminders": [
+      "Incapacitated",
+      "Speed = 0",
+      "Resistance to all damage",
+      "Auto-fail STR/DEX saves"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_override",
+        "value": 0
+      },
+      {
+        "target": "no_reactions"
+      },
+      {
+        "target": "save_auto_fail",
+        "value": [
+          "str",
+          "dex"
+        ]
+      },
+      {
+        "target": "attacks_against_advantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "poisoned",
+    "name": "Poisoned",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Disadvantage on attack rolls and ability checks.",
+    "reminders": [
+      "Disadvantage on attacks and ability checks"
+    ],
+    "modifiers": [
+      {
+        "target": "attack_disadvantage"
+      },
+      {
+        "target": "ability_check_disadvantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "prone",
+    "name": "Prone",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Disadvantage on attack rolls. Attacks within 5 ft. against you have advantage; ranged attacks >5 ft. have disadvantage.",
+    "reminders": [
+      "Disadvantage on your attacks",
+      "Melee attacks within 5 ft. against you have Advantage"
+    ],
+    "modifiers": [
+      {
+        "target": "attack_disadvantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "restrained",
+    "name": "Restrained",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Speed becomes 0. Attack rolls against have advantage; own attacks and DEX saves have disadvantage.",
+    "reminders": [
+      "Speed = 0",
+      "Disadvantage on attacks & DEX saves",
+      "Attacks against you have Advantage"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_override",
+        "value": 0
+      },
+      {
+        "target": "attack_disadvantage"
+      },
+      {
+        "target": "save_disadvantage",
+        "value": [
+          "dex"
+        ]
+      },
+      {
+        "target": "attacks_against_advantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "stunned",
+    "name": "Stunned",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Incapacitated, cannot move, can speak only falteringly. Auto-fails STR/DEX saves; attacks against have advantage.",
+    "reminders": [
+      "Incapacitated",
+      "Speed = 0",
+      "Auto-fail STR/DEX saves",
+      "Attacks against you have Advantage"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_override",
+        "value": 0
+      },
+      {
+        "target": "no_reactions"
+      },
+      {
+        "target": "save_auto_fail",
+        "value": [
+          "str",
+          "dex"
+        ]
+      },
+      {
+        "target": "attacks_against_advantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "unconscious",
+    "name": "Unconscious",
+    "category": "standard_5e",
+    "edition": "srd5e",
+    "description": "Incapacitated, drops held items, falls prone. Auto-fails STR/DEX saves; attacks against have advantage and hits within 5 ft. are crits.",
+    "reminders": [
+      "Incapacitated & Prone",
+      "Speed = 0",
+      "Auto-fail STR/DEX saves",
+      "Melee hits within 5 ft. auto-crit"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_override",
+        "value": 0
+      },
+      {
+        "target": "no_reactions"
+      },
+      {
+        "target": "save_auto_fail",
+        "value": [
+          "str",
+          "dex"
+        ]
+      },
+      {
+        "target": "attacks_against_advantage"
+      }
+    ],
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "blood_plague",
+    "name": "Blood Plague",
+    "category": "unholy_disease",
+    "edition": "v1.0",
+    "description": "Blood Plague. The diseased creature can't regain hit points, and its weapon attacks deal half damage.",
+    "reminders": [
+      "Cannot regain HP",
+      "Weapon attacks deal half damage"
+    ],
+    "modifiers": [
+      {
+        "target": "prevent_healing"
+      },
+      {
+        "target": "weapon_damage_multiplier",
+        "value": 0.5
+      }
+    ],
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 494,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "crypt_blight",
+    "name": "Crypt Blight",
+    "category": "unholy_disease",
+    "edition": "v1.0",
+    "description": "Crypt Blight. The diseased creature can use either an action or a bonus action on its turn, and it can't make more than one attack during its turn.",
+    "reminders": [
+      "Can use only Action OR Bonus Action on turn",
+      "Max 1 attack per turn"
+    ],
+    "modifiers": [
+      {
+        "target": "action_or_bonus_only"
+      }
+    ],
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 496,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "frost_fever",
+    "name": "Frost Fever",
+    "category": "unholy_disease",
+    "edition": "v1.0",
+    "description": "Frost Fever. The diseased creature's speed is halved, and it can't take reactions.",
+    "reminders": [
+      "Speed halved",
+      "Cannot take reactions"
+    ],
+    "modifiers": [
+      {
+        "target": "speed_multiplier",
+        "value": 0.5
+      },
+      {
+        "target": "no_reactions"
+      }
+    ],
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 498,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "burning",
+    "name": "Burning",
+    "category": "hazard",
+    "edition": "v1.9",
+    "description": "Burning Several spells in this expansion cause creatures to start burning. Burning is a hazard defined in the Player's Handbook: a burning creature or object takes 1d4 Fire damage at the start of each of its turns. As an action, a creature can extinguish fire on itself by giving itself the Prone condition and rolling on the ground. The fire also goes out if it is doused, submerged, or suffocated. Altered Burning. Some effects change the burning damage. For example, Immolate deals 1d8 Fire damage instead of 1d4, and burning from Chromatic Breath deals the spell's chosen damage type instead of Fire. Overlapping Burning. A creature is either burning or not. If a burning creature would start burning from another effect, it keeps the burning effect that deals more damage; if both deal the same damage, the newer effect replaces the older one. Extinguishing the fire ends the burning unless an effect says otherwise.",
+    "reminders": [
+      "Takes 1d4 Fire (or spell-altered) damage at start of turn",
+      "Action + Prone to extinguish"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1687,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "bloodied",
+    "name": "Bloodied",
+    "category": "state",
+    "edition": "v1.9",
+    "description": "Auto-triggered or manually toggled when current Hit Points are half of Hit Point Maximum or fewer.",
+    "reminders": [
+      "At or below 50% Max HP"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1100,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "worgen_form",
+    "name": "Worgen Form",
+    "category": "form",
+    "edition": "v1.0",
+    "description": "Shifted via Two Forms: grants Darkvision 60 ft. (120 ft. Ultravision for Night Elf Worgen), 20 ft. climb speed, and 1d4+STR/DEX natural claws/bite.",
+    "reminders": [
+      "Climb speed 20 ft.",
+      "Darkvision 60 ft.",
+      "Natural Weapons (1d4 + STR/DEX)"
+    ],
+    "modifiers": [
+      {
+        "target": "climb_speed_equal",
+        "value": 20
+      },
+      {
+        "target": "darkvision",
+        "value": 60
+      }
+    ],
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 116,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "shadowform",
+    "name": "Shadowform",
+    "category": "form",
+    "edition": "v1.0",
+    "description": "Shadow Priest form: resistance to nonmagical bludgeoning, piercing, and slashing damage, bonus psychic damage on Shadow spells.",
+    "reminders": [
+      "Resistance to nonmagical B/P/S damage"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 2170,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "metamorphosis",
+    "name": "Metamorphosis",
+    "category": "form",
+    "edition": "v1.0",
+    "description": "Demon Hunter demonic transformation: gains temporary HP, flying speed, and empowers melee/fel strikes for 1 minute.",
+    "reminders": [
+      "Demonic wings & enhanced fel strikes active (1 minute)"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 325,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "spirit_shape",
+    "name": "Spirit Shape",
+    "category": "form",
+    "edition": "v1.0",
+    "description": "Druid Spirit Shape form (Claw, Fang, Waves, Talon, Stars, or Life) retaining your own HP while adopting the Spirit form AC/attacks.",
+    "reminders": [
+      "Retains your HP; uses Spirit form stats & natural attacks"
+    ],
+    "modifiers": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 447,
+      "edition": "v1.0"
+    }
+  }
+]

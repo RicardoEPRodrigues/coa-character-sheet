@@ -1,0 +1,37 @@
+{
+  "name": "heroes-of-azeroth-sheet",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Modular offline-capable interactive character builder & sheet for Heroes of Azeroth (5e)",
+  "scripts": {
+    "data:extract": "node scripts/extract_all_data.mjs",
+    "data:validate": "node scripts/validate_data.mjs",
+    "sync:images": "node scripts/sync_images.mjs",
+    "dev:vite": "node node_modules/vite/bin/vite.js",
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node scripts/build.mjs",
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "verify:build": "node scripts/verify_build.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^25.5.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.2"
+  }
+}

@@ -1,0 +1,594 @@
+[
+  {
+    "id": "spirit_of_life",
+    "name": "Spirit of Life",
+    "category": "druid_form",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "humanoid",
+    "acFormula": "13",
+    "hpFormula": "5 + 5 x level",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Spirit of Life Medium humanoid Armor Class 12 + PB (natural armor) Speed 25 ft."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5592,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "spirit_of_the_claw",
+    "name": "Spirit of the Claw",
+    "category": "druid_form",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "14 + PB (natural armor) Speed 30 ft. STR DEX CON INT WIS CHA STR DEX CON INT WIS CHA --- --- --- --- --- --- --- --- --- --- --- --- 15 (+2) 11 (+0) 15 (+2) — — — 15 (+2) 11 (+0) 15 (+2) — — — Saving Throws Con +2 plus your PB Challenge — Proficiency Bonus (PB) equals your bonus Humanoid Aspect. Your form is relatively unchanged: you can speak, manipulate objects, cast spells, and continue using your normal equipment. Harmony. Whenever you use a druid spell of 1st level or higher to restore",
+    "hpFormula": "5 + 5 x level",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 15,
+      "dex": 11,
+      "con": 15,
+      "int": 15,
+      "wis": 11,
+      "cha": 15
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Spirit of the Claw Medium beast Armor Class 14 + PB (natural armor) Speed 30 ft. STR DEX CON INT WIS CHA STR DEX CON INT WIS CHA --- --- --- --- --- --- --- --- --- --- --- --- 15 (+2) 11 (+0) 15 (+2) — — — 15 (+2) 11 (+0) 15 (+2) — — — Saving Throws Con +2 plus your PB Challenge — Proficiency Bonus (PB) equals your bonus Humanoid Aspect. Your form is relatively unchanged: you can speak, manipulate objects, cast spells, and continue using your normal equipment. Harmony. Whenever you use a druid spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to your Wisdom modifier. #### Actions Slam. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB bludgeoning damage. Saving Throws Str +2 plus PB, Con +2 plus PB Skills Athletics +2 plus PB, Intimidation +2 plus PB Damage Resistance bludgeoning, piercing, and slashing from nonmagical weapons Senses Darkvision 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Keen Hearing and Smell. You have advantage on Wisdom (Perception) checks that rely on hearing or smell. Ironhide. When you shapeshift into a beast of the claw, you gain temporary hit points equal to your druid level + your Wisdom modifier. These temporary hit points vanish when you leave this form. #### Actions #### Incarnation Allies within 30 feet of you regain the maximum number of hit points possible from any healing done to them. Maul. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d8 + PB slashing damage. #### Incarnation Whenever you take bludgeoning, piercing, or slashing damage, reduce the damage taken by your Wisdom modifier (minimum 1). If the damage was done from a melee attack, the attacker takes unresistable slashing damage equal to your Wisdom modifier (minimum 1)."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5598,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "spirit_of_the_fang",
+    "name": "Spirit of the Fang",
+    "category": "druid_form",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "13",
+    "hpFormula": "5 + 5 x level",
+    "speedText": "40 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Spirit of the Fang Medium beast Armor Class 12 + PB Speed 40 ft. STR DEX CON INT WIS CHA --- --- --- --- --- --- 11 (+0) 15 (+2) 15 (+2) — — — Saving Throws Dex +2 plus PB Skills Acrobatics +2 plus PB, Stealth +2 plus PB Senses Darkvision 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Keen Hearing and Smell. You have advantage on Wisdom (Perception) checks that rely on hearing or smell. Prowl. You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena, and have advantage on Dexterity (Stealth) rolls in such circumstances. Ravage. Once per turn, you can deal an extra 1d6 damage when you hit a target with a Shred attack and have advantage on the attack roll, or when another enemy of the target is within 5 feet of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll. The extra damage increases by 1d6 when your proficiency bonus increases."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5642,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "spirit_of_the_stars",
+    "name": "Spirit of the Stars",
+    "category": "druid_form",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "humanoid",
+    "acFormula": "12 + PB (natural armor) Speed 30 ft. STR DEX CON INT WIS CHA --- --- --- --- --- --- 15 (+2) 11 (+0) 15 (+2) — — — Saving Throws Con +2 plus PB Senses Darkvision 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Humanoid Aspect. Your form is relatively unchanged: you can speak, manipulate objects, cast spells, and continue using your normal equipment. Astral Influence. You can add your Wisdom modifier to one damage roll of any druid spell you cast. #### Actions #### Actions Shred. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB slashing damage. Moon Talons. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB force damage. #### Incarnation #### Incarnation Once on your turn when you miss with a weapon attack, you can make another weapon attack as part of the same action. In addition, your melee weapon attacks score a critical hit on a roll of 19 or 20. The area within 30 feet of you becomes dim light. Enemies in this area have disadvantage on saving throws against your druid spells. Allies gain 10 temporary",
+    "hpFormula": "5 + 5 x level",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Spirit of the Stars Medium humanoid Armor Class 12 + PB (natural armor) Speed 30 ft. STR DEX CON INT WIS CHA --- --- --- --- --- --- 15 (+2) 11 (+0) 15 (+2) — — — Saving Throws Con +2 plus PB Senses Darkvision 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Humanoid Aspect. Your form is relatively unchanged: you can speak, manipulate objects, cast spells, and continue using your normal equipment. Astral Influence. You can add your Wisdom modifier to one damage roll of any druid spell you cast. #### Actions #### Actions Shred. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB slashing damage. Moon Talons. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB force damage. #### Incarnation #### Incarnation Once on your turn when you miss with a weapon attack, you can make another weapon attack as part of the same action. In addition, your melee weapon attacks score a critical hit on a roll of 19 or 20. The area within 30 feet of you becomes dim light. Enemies in this area have disadvantage on saving throws against your druid spells. Allies gain 10 temporary hit points when they begin their turn in this area or enter it for the first time on their turn."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5660,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "spirit_of_the_talon",
+    "name": "Spirit of the Talon",
+    "category": "druid_form",
+    "edition": "v1.0",
+    "size": "Small",
+    "creatureType": "beast",
+    "acFormula": "13",
+    "hpFormula": "5 + 5 x level",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Spirit of the Talon Small beast Armor Class 12 + PB Speed 5 ft., fly 60 ft."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5698,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "spirit_of_the_waves",
+    "name": "Spirit of the Waves",
+    "category": "druid_form",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "13",
+    "hpFormula": "5 + 5 x level",
+    "speedText": "Swim 40 ft.",
+    "abilities": {
+      "str": 11,
+      "dex": 15,
+      "con": 11,
+      "int": 15,
+      "wis": 11,
+      "cha": 15
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Spirit of the Waves Medium beast Armor Class 12 + PB (natural armor) Speed Swim 40 ft. STR DEX CON INT WIS CHA STR DEX CON INT WIS CHA --- --- --- --- --- --- --- --- --- --- --- --- 11 (+0) 15 (+2) 11 (+0) — — — 15 (+2) 11 (+0) 15 (+2) — — — Saving Throws Dex +2 plus PB Skills Acrobatics +2 plus PB, Athletics +2 plus PB Senses Darkvision 120 ft. Challenge — Proficiency Bonus (PB) equals your bonus Keen Sight. You have advantage on Wisdom (Perception) checks that rely on sight. Flyby. You don't provoke opportunity attacks when you fly out of an enemy's reach. Saving Throws Str +2 plus PB, Con +2 plus PB Skills Acrobatics +2 plus PB, Athletics +2 plus PB Senses Blindsight 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Keen Hearing. You have advantage on Wisdom (Perception) checks that rely on hearing. Water Breathing. You can breathe only underwater. #### Actions #### Actions Talons. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d4 + PB slashing damage. Bite. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d8 + PB piercing damage. #### Incarnation #### Incarnation Your flying speed is doubled and cannot be reduced. In addition, you have advantage on Dexterity checks and saving throws, and attack rolls made against you have disadvantage. Your swim speed is doubled and cannot be reduced. In addition, your melee weapon attacks deal an additional 2d8 damage."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5704,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "beast_of_the_land",
+    "name": "Beast of the Land",
+    "category": "hunter_companion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "12 + PB",
+    "hpFormula": "5 + five times your hunter level (the beast has a number of Hit Dice [d8s] equal to your hunter level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Beast of the Land Medium beast, unaligned Armor Class 12 + PB Hit Points 5 + five times your hunter level (the beast has a number of Hit Dice [d8s] equal to your hunter level) Speed 40 ft., climb 40 ft."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5750,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "beast_of_the_sky",
+    "name": "Beast of the Sky",
+    "category": "hunter_companion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "12 + PB",
+    "hpFormula": "4 + four times your hunter level (the beast has a number of Hit Dice [d6s] equal to your hunter level)",
+    "speedText": "10 ft., fly 60 ft.",
+    "abilities": {
+      "str": 15,
+      "dex": 15,
+      "con": 14,
+      "int": 8,
+      "wis": 14,
+      "cha": 11
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Beast of the Sky Small beast, unaligned Armor Class 12 + PB Hit Points 4 + four times your hunter level (the beast has a number of Hit Dice [d6s] equal to your hunter level) Speed 10 ft., fly 60 ft. STR DEX CON INT WIS CHA STR DEX CON INT WIS CHA --- --- --- --- --- --- --- --- --- --- --- --- 15 (+2) 15 (+2) 14 (+2) 8 (-1) 14 (+2) 11 (+0) 7 (-2) 15 (+2) 14 (+2) 8 (-1) 15 (+2) 11 (+0) Saving Throws Dex +2 plus PB, Con +2 plus PB Skills Athletics +2 plus PB, Perception +2 plus PB Senses darkvision 60 ft., passive Perception 12 + PB Languages understands the languages you speak Challenge — Proficiency Bonus (PB) equals your bonus Keen Hearing and Smell. The beast has advantage on Wisdom (Perception) checks that rely on hearing or smell. #### Actions Maul. Melee Weapon Attack: your focus attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB slashing damage. Saving Throws Dex +2 plus PB, Wis +2 plus PB Skills Acrobatics +2 plus PB, Perception +2 plus PB Senses darkvision 60 ft., passive Perception 12 + PB Languages understands the languages you speak Challenge — Proficiency Bonus (PB) equals your bonus Keen Sight. The beast has advantage on Wisdom (Perception) checks that rely on sight. #### Actions Shred. Melee Weapon Attack: your focus attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB slashing damage."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5756,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "felguard_minion",
+    "name": "Felguard Minion",
+    "category": "warlock_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "14 (fel armor)",
+    "hpFormula": "5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 14,
+      "dex": 10,
+      "con": 14,
+      "int": 8,
+      "wis": 14,
+      "cha": 14
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Felguard Minion Medium fiend (demon), lawful evil Armor Class 14 (fel armor) Hit Points 5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level) Speed 30 ft. STR DEX CON INT WIS CHA --- --- --- --- --- --- 14 (+2) 10 (+0) 14 (+2) 8 (-1) 14 (+2) 14 (+2) Saving Throws Con +2 plus PB, Wis +2 plus PB Skills Athletics +2 plus PB, Intimidation +2 plus PB Damage Resistance bludgeoning, piercing, and slashing from nonmagical weapons Senses darkvision 60 ft., passive Perception 12 Languages Eredun, Common, Orcish Challenge — Proficiency Bonus (PB) equals your bonus Demonic Magic. A warlock who summons a felguard minion temporarily learns the spells listed below, as detailed in the Demon Summoning feature in the warlock class description in Chapter 2. 1st level: command 2nd level: hold person 3rd level: crusader's mantle (necrotic damage) 4th level: freedom of movement 5th level: hold monster Fel Armaments. The felguard's weapon attacks are magical. Intercept. When the felguard hits a creature with an opportunity attack, the creature's speed becomes 0 for the rest of the turn. Legion Strike. Once on each of the felguard's turns it makes a Slash attack, it can make another Slash attack against a different creature that is within 5 feet of both the original target and the felguard. #### Actions Slash. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB slashing damage."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5794,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "felhunter_minion",
+    "name": "Felhunter Minion",
+    "category": "warlock_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "13 (fel hide)",
+    "hpFormula": "5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Felhunter Minion Medium fiend (demon), neutral evil Armor Class 13 (fel hide) Hit Points 5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level) Speed 40 ft."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5826,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "imp_minion",
+    "name": "Imp Minion",
+    "category": "warlock_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "12",
+    "hpFormula": "4 + four times your warlock level (the demon has a number of Hit Dice [d6s] equal to your warlock level)",
+    "speedText": "20 ft.",
+    "abilities": {
+      "str": 14,
+      "dex": 14,
+      "con": 14,
+      "int": 8,
+      "wis": 14,
+      "cha": 6
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Imp Minion Tiny fiend (demon), chaotic evil Armor Class 12 Hit Points 4 + four times your warlock level (the demon has a number of Hit Dice [d6s] equal to your warlock level) Speed 20 ft. STR DEX CON INT WIS CHA STR DEX CON INT WIS CHA --- --- --- --- --- --- --- --- --- --- --- --- 14 (+2) 14 (+2) 14 (+2) 8 (-1) 14 (+2) 6 (-2) 6 (-2) 14 (+2) 12 (+1) 14 (+2) 14 (+2) 10 (+0) Saving Throws Dex +2 plus PB, Wis +2 plus PB Skills Perception +2 plus PB, Survival +2 plus PB Senses darkvision 60 ft., passive Perception 12 Languages understands Eredun and the languages you speak Challenge — Proficiency Bonus (PB) equals your bonus Demonic Magic. A warlock who summons a felhunter minion temporarily learns the spells listed below, as detailed in the Demon Summoning feature in the warlock class description in Chapter 2. 1st level: detect magic 2nd level: see invisibility 3rd level: dispel magic 4th level: locate creature 5th level: dispel evil and good Disrupt Magic. If the felhunter damages a creature that then has to make a Constitution saving throw to maintain concentration on a spell, that saving throw is made with disadvantage. Magic Resistance. The felhunter has advantage on saving throws against spells and other magical effects. Sense Magic. The felhunter is always considered to be under the effects of the spell detect magic. #### Actions Shadow Bite. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB necrotic damage. Maul. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB slashing damage. Saving Throws Dex +2 plus PB, Wis +2 plus PB Skills Sleight of Hand +2 plus PB, Stealth +2 plus PB Senses darkvision 60 ft., passive Perception 12 Languages Eredun, Common, Orcish Challenge — Proficiency Bonus (PB) equals your bonus Demonic Magic. A warlock who summons an imp minion temporarily learns the spells listed below, as detailed in the Demon Summoning feature in the warlock class description in Chapter 2. 1st level: silent image 2nd level: invisibility 3rd level: blink 4th level: confusion 5th level: mislead Demon Sight. Magical darkness doesn't impede the imp's darkvision. Master's Gaze. While the imp is within 100 feet of you, you can communicate telepathically. Additionally, you can use an action to see through the imp's eyes and hear what it hears until the start of their next turn. During this time, you are deaf and blind with regard to your own senses. #### Actions Firebolt. Ranged Spell Attack: your spell attack modifier to hit, range 60 ft., one target you can see. Hit: 1d6 + PB fire damage. Claw. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB slashing damage. Invisibility. The imp magically turns invisible until it attacks, or until its concentration ends (as if concentrating on a spell). Any equipment the imp wears or carries is invisible with it."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5832,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "succubus_minion",
+    "name": "Succubus Minion",
+    "category": "warlock_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "13 (natural armor)",
+    "hpFormula": "5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Succubus Minion Medium fiend (demon), chaotic evil Armor Class 13 (natural armor) Hit Points 5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level) Speed 30 ft. STR DEX CON INT WIS CHA"
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5884,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "8_1_14_2_12_1_8_1_14_2_14_2_voidwalker_minion",
+    "name": "8 (-1) 14 (+2) 12 (+1) 8 (-1) 14 (+2) 14 (+2) Voidwalker Minion",
+    "category": "warlock_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "14 (void armor)",
+    "hpFormula": "5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 8,
+      "dex": 14,
+      "con": 12,
+      "int": 8,
+      "wis": 14,
+      "cha": 14
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### 8 (-1) 14 (+2) 12 (+1) 8 (-1) 14 (+2) 14 (+2) Voidwalker Minion Saving Throws Dex +2 plus PB, Wis +2 plus PB Skills Deception +2 plus PB, Persuasion +2 plus PB Senses darkvision 60 ft., passive Perception 12 Languages Eredun, Common, Orcish, Telepathy 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Demonic Magic. A warlock who summons a succubus minion temporarily learns the spells listed below, as detailed in the Demon Summoning feature in the warlock class description in Chapter 2. 1st level: charm person 2nd level: suggestion 3rd level: tongues 4th level: charm monster 5th level: dominate person Shapechanger. The succubus can use its action to polymorph into a Small or Medium humanoid, or back into its true form. Other than its size, its statistics are the same in each form. Any equipment it is wearing or carrying isn't transformed. Soothing Mien. When summoned, the succubus gains the effect of a sanctuary spell, which uses your spell save DC and can end early as normal. The succubus regains this effect whenever you complete a short or long rest. #### Actions Lash of Pain. Melee Weapon Attack: your spell attack modifier to hit, reach 10 ft., one target you can see. Hit: 1d6 + PB necrotic damage. Rake. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB slashing damage. Seduction. The succubus may use its action to magically enthrall another creature it can see within 30 feet. The target must succeed on a Wisdom saving throw against your spell save DC or be charmed by both you and the succubus until the end of the demon's next turn. During this time, the charmed creature has disadvantage on all attack rolls. Once a creature succeeds on a saving throw against this effect, a succubus can't use this feature on that creature again until you finish a long rest. Medium fiend (demon), neutral evil Armor Class 14 (void armor) Hit Points 5 + five times your warlock level (the demon has a number of Hit Dice [d8s] equal to your warlock level) Speed 30 ft. STR DEX CON INT WIS CHA --- --- --- --- --- --- 14 (+2) 8 (-1) 14 (+2) 10 (+0) 14 (+2) 10 (+0) Saving Throws Con +2 plus PB, Wis +2 plus PB Skills Insight +2 plus PB, Perception +2 plus PB Damage Resistance bludgeoning, piercing, and slashing from nonmagical weapons Senses darkvision 60 ft., passive Perception 12 Languages understands Eredun and the languages you speak, Telepathy 60 ft. Challenge — Proficiency Bonus (PB) equals your bonus Demonic Magic. A warlock who summons a voidwalker minion temporarily learns the spells listed below, as detailed in the Demon Summoning feature in the warlock class description in Chapter 2. 1st level: heroism 2nd level: blindness/deafness 3rd level: fear 4th level: stoneskin 5th level: antilife shell Threatening Presence. Any creature damaged by the voidwalker's attacks has disadvantage on any attack roll it makes on a target other than the voidwalker, until the end of the voidwalker's next turn. #### Actions Suffering. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB necrotic damage. Slam. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target you can see. Hit: 1d6 + PB bludgeoning damage. Shadow Bulwark. The voidwalker gains temporary hit points equal to your warlock level + your Intelligence modifier."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 5892,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "frostwolf_companion",
+    "name": "Frostwolf Companion",
+    "category": "orc_companion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "13 (natural armor)",
+    "hpFormula": "5 + five times your level (the frostwolf has a number of Hit Dice [d8s] equal to your level)",
+    "speedText": "40 ft.",
+    "abilities": {
+      "str": 15,
+      "dex": 15,
+      "con": 14,
+      "int": 4,
+      "wis": 14,
+      "cha": 6
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Frostwolf Companion Medium beast, unaligned Armor Class 13 (natural armor) Hit Points 5 + five times your level (the frostwolf has a number of Hit Dice [d8s] equal to your level) Speed 40 ft. STR DEX CON INT WIS CHA Danger Sense. You have advantage on Dexterity saving 15 (+2) 15 (+2) 14 (+2) 4 (-3) 14 (+2) 6 (-2) throws against effects that you can see, such as traps and spells. To gain this benefit, you can't be blinded, deafened, or incapacitated. #### Frostwolf Orc Traits The Frostwolf Orcs, or Frostwolf clan, were renowned for their prowess as one-on-one combatants. Led by Chieftain Durotan, they were a strong, close-knit clan whose bond with wolves only added to their strength---though their numbers remained smaller than most clans. The Frostwolf clan placed great value in the noble ideals of family and community and sought to live in harmony with the icy lands they called home. Ability Score Increase. Your choice of Constitution or Wisdom increases by 1. Frostwolf Training. You gain proficiency with one of the following skills of your choice: Animal Handling, Athletics, Nature, and Survival. Frostwolf Companion. You have a sworn frostwolf companion. It is friendly to you and your companions, and it obeys your commands. See this creature's game statistics in the Frostwolf Companion stat block. Skills Athletics +2 plus PB, Perception +2 plus PB Damage Resistance cold Senses passive Perception 12 + PB Languages understands the languages you speak Challenge — Proficiency Bonus (PB) equals your bonus Keen Hearing and Smell. The frostwolf has advantage on Wisdom (Perception) checks that rely on hearing or smell. Frostwolf Bond. The frostwolf has advantage on attack rolls against creatures within 5 feet of its master, provided its master isn't incapacitated. Similarly, the frostwolf's master has advantage on attack rolls against creatures within 5 feet of the frostwolf, provided it isn't incapacitated. #### Actions Bite. Melee Weapon Attack: +2 plus PB to hit, reach 5 ft., one target. Hit: 1d6 + 2 slashing damage."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of the Clans.md",
+      "line": 94,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "undead_minion",
+    "name": "Undead Minion",
+    "category": "death_knight_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "14 (natural armor)",
+    "hpFormula": "5 + five times your death knight level (the minion has a number of Hit Dice [d8s] equal to your death knight level)",
+    "speedText": "30 ft. If a target is inflicted with a new unholy disease while already suffering from one, the original disease ends and the",
+    "abilities": {
+      "str": 15,
+      "dex": 15,
+      "con": 14,
+      "int": 6,
+      "wis": 10,
+      "cha": 6
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Undead Minion Medium undead, neutral evil Armor Class 14 (natural armor) Hit Points 5 + five times your death knight level (the minion has a number of Hit Dice [d8s] equal to your death knight level) Speed 30 ft. If a target is inflicted with a new unholy disease while already suffering from one, the original disease ends and the STR DEX CON INT WIS CHA --- --- --- --- --- --- --- new one takes effect. 15 (+2) 15 (+2) 14 (+2) 6 (-2) 10 (+2) 6 (-2) #### Plaguelord Upon reaching 15th level, you have achieved mastery over your powers of pestilence and plague. You gain one of the following features, depending on your choice at 7th level. Master of Ghouls: Unholy Pact. After you spend a rune, you add your Rune Damage to the damage of your undead minion's attacks until the end of the turn. Outbreak: Bursting Sores. Whenever you make a successful attack with your rune weapon against a creature currently afflicted by an unholy disease, you also deal 1d8 damage to each other creature within 5 feet of it, other than yourself. This damage's type is the same as the additional damage of your Greater Runeforging enchantment. #### Unholy Frenzy At 20th level, you can use your action to incite yourself or another undead creature you can see within 60 feet into a killing frenzy. For 1 minute, the frenzied creature gains the following benefits: It has advantage on saving throws. Its movement speed is doubled. Once on its turn when it makes a melee weapon attack, it can make one additional melee weapon attack as part of that action. Once you use this feature, you can't use it again until you finish a long rest. Saving Throws DEX +2 plus PB, CON +2 plus PB Damage Immunities poison Condition Immunities charmed, exhaustion, poisoned Senses darkvision 60 ft., passive Perception 10 Languages understands the languages you speak Challenge — Proficiency Bonus equals your bonus Shambling Rush. At the beginning of its turn, the minion may double its speed until the end of its turn. If it hits a Large or smaller creature on the same turn, the creature must succeed on a Strength saving throw against your spell save DC or be knocked prone. Once the minion uses this trait, it can't use it again until it moves 0 feet on one of its turns. Diseased. When you summon an undead minion, choose one of the diseases detailed in the \"Unholy Diseases\" sidebar. When the minion makes a successful melee weapon attack, its target must make a Constitution saving throw against your spell save DC. On a failed save, it is afflicted by the chosen disease for 1 minute. The diseased creature can repeat the saving throw at the end of each of its turns, ending the disease on a success. #### Actions Putrid Claw. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB necrotic damage. Gnaw. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 1d6 + PB piercing damage."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 508,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "army_of_the_dead",
+    "name": "Army of the Dead",
+    "category": "death_knight_minion",
+    "edition": "v1.0",
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "8",
+    "hpFormula": "100",
+    "speedText": "20 ft.",
+    "abilities": {
+      "str": 19,
+      "dex": 6,
+      "con": 16,
+      "int": 3,
+      "wis": 6,
+      "cha": 5
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "### Army of the Dead Huge swarm of Medium undead, neutral evil Armor Class 8 Hit Points 100 Speed 20 ft. STR DEX CON INT WIS CHA --- --- --- --- --- --- 19 (+4) 6 (-2) 16 (+3) 3 (-4) 6 (-2) 5 (-3) Damage Immunities necrotic, poison Condition Immunities blinded, charmed, deafened, exhaustion, frightened, grappled, incapacitated, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious Senses darkvision 60 ft., passive perception 8 Languages understands the languages you speak Challenge — Proficiency Bonus equals your bonus Swarm. The army can occupy another creature's space and vice versa, and the army can move through any opening large enough for a Medium zombie. The army can't regain hit points or gain temporary hit points. Overwhelming. Whenever a hostile creature ends its turn occupying the army's space, the army can make an immediate Slams attack against it. Undead Fortitude. If the army takes damage, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the army takes no damage instead. #### Actions Multiattack. The army can make up to three Slams attacks, and each attack must be against a different target. Slams. Melee Weapon Attack: your spell attack modifier to hit, reach 5 ft., one target. Hit: 4d6 + 4 bludgeoning damage, or 2d6 + 2 bludgeoning damage if the army has half of its hit points or fewer. If the target is Large or smaller, it is also grappled (escape DC equals your spell save DC)."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 727,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "beast_of_the_coil",
+    "name": "Beast of the Coil",
+    "category": "hunter_companion",
+    "edition": "v1.9",
+    "extendedOnly": true,
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "13 plus your Wisdom modifier",
+    "hpFormula": "5 plus five times your Ranger level (the beast has a number of Hit Dice [d8s] equal to your Ranger level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "#### Beast of the Coil Medium Beast, Neutral AC 13 plus your Wisdom modifier HP 5 plus five times your Ranger level (the beast has a number of Hit Dice [d8s] equal to your Ranger level) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE --- --- --- --- --- --- --- --- --- --- --- --- STR 14 +2 +2 DEX 14 +2 +2 CON 15 +2 +2 INT 8 –1 –1 WIS 14 +2 +2 CHA 11 +0 +0 Senses Darkvision 60 ft., Passive Perception 12 Languages Understands the languages you know CR None (XP 0; PB equals your Proficiency Bonus) #### Traits Primal Bond. Add your Proficiency Bonus to any ability check or saving throw the beast makes. #### Actions Beast's Strike. Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d6 + 2 plus your Wisdom modifier Bludgeoning or Piercing damage (your choice when you summon the beast), and the target has the Grappled condition (escape DC equals your spell save DC)."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth - Adventurer_s Guide.md",
+      "line": 2731,
+      "edition": "v1.9"
+    }
+  },
+  {
+    "id": "beast_of_the_hide",
+    "name": "Beast of the Hide",
+    "category": "hunter_companion",
+    "edition": "v1.9",
+    "extendedOnly": true,
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "15 plus your Wisdom modifier",
+    "hpFormula": "6 plus six times your Ranger level (the beast has a number of Hit Dice [d10s] equal to your Ranger level)",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "#### Beast of the Hide Large Beast, Neutral AC 15 plus your Wisdom modifier HP 6 plus six times your Ranger level (the beast has a number of Hit Dice [d10s] equal to your Ranger level) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE --- --- --- --- --- --- --- --- --- --- --- --- STR 14 +2 +2 DEX 11 +0 +0 CON 16 +3 +3 INT 8 –1 –1 WIS 14 +2 +2 CHA 11 +0 +0 Senses Darkvision 60 ft., Passive Perception 12 Languages Understands the languages you know CR None (XP 0; PB equals your Proficiency Bonus) #### Traits Primal Bond. Add your Proficiency Bonus to any ability check or saving throw the beast makes. #### Actions Beast's Strike. Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d6 + 2 plus your Wisdom modifier Bludgeoning or Slashing damage (your choice when you summon the beast), and the target has Disadvantage on attack rolls against targets other than the beast until the end of the beast's next turn. #### Beast of Venom Medium Beast, Neutral AC 13 plus your Wisdom modifier HP 5 plus five times your Ranger level (the beast has a number of Hit Dice [d8s] equal to your Ranger level) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE --- --- --- --- --- --- --- --- --- --- --- --- STR 14 +2 +2 DEX 14 +2 +2 CON 15 +2 +2 INT 8 –1 –1 WIS 14 +2 +2 CHA 11 +0 +0 Senses Darkvision 60 ft., Passive Perception 12 Languages Understands the languages you know CR None (XP 0; PB equals your Proficiency Bonus) #### Traits Primal Bond. Add your Proficiency Bonus to any ability check or saving throw the beast makes. #### Actions Beast's Strike. Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d6 + 2 plus your Wisdom modifier Piercing or Slashing damage (your choice when you summon the beast), and the target has the Poisoned condition until the end of the beast's next turn."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "Champions of Azeroth - Adventurer_s Guide.md",
+      "line": 2754,
+      "edition": "v1.9"
+    }
+  },
+  {
+    "id": "treant_spirit",
+    "name": "Treant Spirit",
+    "category": "summon",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "size": "Medium",
+    "creatureType": "beast",
+    "acFormula": "16",
+    "hpFormula": "30 + 5 for each spell level above 5",
+    "speedText": "30 ft.",
+    "abilities": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "traits": [
+      {
+        "name": "Stat Block Overview",
+        "description": "#### Treant Spirit Duration: Concentration, up to 1 minute The sky darkens in an eclipse around you in a 60-foot radius aura centered on you for the duration. Lunar Beam. As a Bonus Action, you can call down a beam of moonlight on a creature you can see in the aura. The creature makes a Constitution saving throw, taking 4d8 Radiant damage on a failed save or Medium Plant, Neutral AC 16 HP 30 + 5 for each spell level above 5 Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE --- --- --- --- --- --- --- --- --- --- --- --- STR 21 +5 +5 DEX 8 –1 –1 CON 19 +4 +4 half as much damage on a successful one. On a failed INT 6 –2 –2 WIS 12 +1 +1 CHA 7 –2 –2 save, it also emits Dim Light in a 10-foot radius and can't benefit from the Invisible condition until the spell ends. Moonlit Strikes. Once per turn, when you or an ally in the aura hits with an attack roll or casts a spell that deals damage, the attack or spell deals an extra 1d8 Radiant damage to one of its targets. Twilight. Bright Light in the aura is Dim Light, and Darkness and Bright Light created by spells of level 7 or lower are suppressed there. Resistances Bludgeoning, Piercing Senses Passive Perception 11 Languages Understands the languages you know CR None (XP 0; PB equals your Proficiency Bonus) #### Actions Slam. Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d6 + the spell's level Bludgeoning damage. Nourish (1/Day). One creature the treant can see within 30 feet of itself regains 1d6 + the spell's level Hit Points."
+      }
+    ],
+    "actions": [],
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1605,
+      "edition": "v2.0"
+    }
+  }
+]

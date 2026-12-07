@@ -1,0 +1,86 @@
+@media print {
+  @page {
+    margin: 0.35in;
+    size: auto;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container,
+  .desk-vignette {
+    background: #ffffff !important;
+    background-image: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .sheet-scale-root {
+    zoom: 1 !important;
+  }
+
+  .sheet-watermark-print-hide {
+    display: none !important;
+  }
+
+  .sheet-paper {
+    background-image: none !important;
+    box-shadow: none !important;
+    border-width: 1.5px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .sheet-paper-framed::before,
+  .sheet-card::after,
+  .modal-faction-frame::before,
+  [data-hoa-popover='true']::after {
+    display: none !important;
+    border-image: none !important;
+  }
+
+  .wow-btn-primary,
+  .wow-btn-secondary,
+  .wow-btn-dark-gold,
+  .wow-tab,
+  .wow-header-plaque,
+  .wow-section-bar,
+  .wow-money-frame,
+  .wow-input,
+  .wow-divider-strip {
+    border-image: none !important;
+    background-image: none !important;
+    text-shadow: none !important;
+    color: var(--text-primary) !important;
+  }
+
+  .hp-pulse-damage,
+  .hp-pulse-heal {
+    animation: none !important;
+  }
+
+  .sheet-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+}

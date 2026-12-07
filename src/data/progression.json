@@ -1,0 +1,4337 @@
+[
+  {
+    "classId": "druid",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Druidic",
+          "Spellcasting",
+          "Spirit Shape"
+        ],
+        "cantripsKnown": 2,
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Wild Gifts"
+        ],
+        "cantripsKnown": 2,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Druid Specialization"
+        ],
+        "cantripsKnown": 2,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Timeless Body",
+          "Soul of the Forest"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Incarnation"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "subclassSlotOverrides": {
+      "feral": {
+        "spellSlotsByLevel": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "classId": "hunter",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Trailblazer",
+          "Hunting Tactics"
+        ],
+        "focusDiceCount": 0
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Fighting Style",
+          "Focus"
+        ],
+        "focusDiceCount": 2,
+        "focusDieSize": "d6"
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Hunter Specialization",
+          "Wild Lore"
+        ],
+        "focusDiceCount": 3,
+        "focusDieSize": "d6"
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "focusDiceCount": 3,
+        "focusDieSize": "d6"
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Extra Attack"
+        ],
+        "focusDiceCount": 4,
+        "focusDieSize": "d8"
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [],
+        "focusDiceCount": 4,
+        "focusDieSize": "d8"
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "focusDiceCount": 5,
+        "focusDieSize": "d8"
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "focusDiceCount": 5,
+        "focusDieSize": "d8"
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [
+          "Keen Senses"
+        ],
+        "focusDiceCount": 5,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [],
+        "focusDiceCount": 5,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "focusDiceCount": 6,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "focusDiceCount": 6,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [
+          "Readiness"
+        ],
+        "focusDiceCount": 6,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [],
+        "focusDiceCount": 6,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "focusDiceCount": 7,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "focusDiceCount": 7,
+        "focusDieSize": "d10"
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "focusDiceCount": 7,
+        "focusDieSize": "d12"
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Feral Senses"
+        ],
+        "focusDiceCount": 7,
+        "focusDieSize": "d12"
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "focusDiceCount": 8,
+        "focusDieSize": "d12"
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Master Hunter"
+        ],
+        "focusDiceCount": 8,
+        "focusDieSize": "d12"
+      }
+    ]
+  },
+  {
+    "classId": "mage",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Spellcasting",
+          "Evocation"
+        ],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Mage Specialization"
+        ],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Arcane Brilliance"
+        ],
+        "cantripsKnown": 3,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Spell Mastery"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Signature Spells"
+        ],
+        "cantripsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "classId": "paladin",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Divine Sense",
+          "Lay on Hands"
+        ],
+        "spellSlots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Fighting Style",
+          "Spellcasting",
+          "Crusader Strike"
+        ],
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Divine Health",
+          "Paladin Specialization"
+        ],
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Extra Attack"
+        ],
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Aura of Protection"
+        ],
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Aura of Courage"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Improved Crusader Strike"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Cleansing Touch"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "classId": "priest",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Spellcasting",
+          "Light and Shadow"
+        ],
+        "cantripsKnown": 3,
+        "faithPoints": 0,
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Enlightenment",
+          "Priest Specialization"
+        ],
+        "cantripsKnown": 3,
+        "faithPoints": 2,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Words of Power"
+        ],
+        "cantripsKnown": 3,
+        "faithPoints": 3,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "faithPoints": 4,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 4,
+        "faithPoints": 5,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "faithPoints": 6,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 4,
+        "faithPoints": 7,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "faithPoints": 8,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 4,
+        "faithPoints": 9,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 5,
+        "faithPoints": 10,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 5,
+        "faithPoints": 11,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "faithPoints": 12,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 5,
+        "faithPoints": 13,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 5,
+        "faithPoints": 14,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 5,
+        "faithPoints": 15,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "faithPoints": 16,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "cantripsKnown": 5,
+        "faithPoints": 17,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 5,
+        "faithPoints": 18,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "faithPoints": 19,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Divine Restoration"
+        ],
+        "cantripsKnown": 5,
+        "faithPoints": 20,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "classId": "rogue",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Expertise",
+          "Sneak Attack",
+          "Thieves' Cant"
+        ],
+        "sneakAttackDice": 1
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Cunning Action"
+        ],
+        "sneakAttackDice": 1
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Rogue Specialization"
+        ],
+        "sneakAttackDice": 2
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "sneakAttackDice": 2
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Uncanny Dodge"
+        ],
+        "sneakAttackDice": 3
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Dirty Tricks",
+          "Expertise"
+        ],
+        "sneakAttackDice": 3
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Evasion"
+        ],
+        "sneakAttackDice": 4
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "sneakAttackDice": 4
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "sneakAttackDice": 5
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Vigor"
+        ],
+        "sneakAttackDice": 5
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Reliable Talent"
+        ],
+        "sneakAttackDice": 6
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "sneakAttackDice": 6
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "sneakAttackDice": 7
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Blindsense"
+        ],
+        "sneakAttackDice": 7
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Slippery Mind"
+        ],
+        "sneakAttackDice": 8
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "sneakAttackDice": 8
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "sneakAttackDice": 9
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Elusive"
+        ],
+        "sneakAttackDice": 9
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "sneakAttackDice": 10
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Stroke of Luck"
+        ],
+        "sneakAttackDice": 10
+      }
+    ]
+  },
+  {
+    "classId": "shaman",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Kalimag",
+          "Elemental Attunement",
+          "Spellcasting"
+        ],
+        "cantripsKnown": 2,
+        "spellsKnown": 2,
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Totemist"
+        ],
+        "cantripsKnown": 2,
+        "spellsKnown": 3,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Shaman Specialization"
+        ],
+        "cantripsKnown": 2,
+        "spellsKnown": 4,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellsKnown": 6,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 7,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellsKnown": 8,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 9,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellsKnown": 10,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 11,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellsKnown": 12,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 12,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellsKnown": 13,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 13,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellsKnown": 14,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 14,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellsKnown": 15,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 15,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 15,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Spiritual Awakening"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 15,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "subclassSlotOverrides": {
+      "enhancement": {
+        "spellSlotsByLevel": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "classId": "warlock",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Eredun",
+          "Pact Magic",
+          "Demon Summoning"
+        ],
+        "cantripsKnown": 2,
+        "spellsKnown": 2,
+        "pactSlots": 1,
+        "pactSlotLevel": 1,
+        "soulShards": 0
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Warlock Specialization"
+        ],
+        "cantripsKnown": 2,
+        "spellsKnown": 3,
+        "pactSlots": 2,
+        "pactSlotLevel": 1,
+        "soulShards": 0
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [],
+        "cantripsKnown": 2,
+        "spellsKnown": 4,
+        "pactSlots": 2,
+        "pactSlotLevel": 2,
+        "soulShards": 0
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 5,
+        "pactSlots": 2,
+        "pactSlotLevel": 2,
+        "soulShards": 0
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Soul Shards"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 6,
+        "pactSlots": 2,
+        "pactSlotLevel": 3,
+        "soulShards": 3
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 7,
+        "pactSlots": 2,
+        "pactSlotLevel": 3,
+        "soulShards": 3
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellsKnown": 8,
+        "pactSlots": 2,
+        "pactSlotLevel": 4,
+        "soulShards": 3
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 3,
+        "spellsKnown": 9,
+        "pactSlots": 2,
+        "pactSlotLevel": 4,
+        "soulShards": 3
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 3,
+        "spellsKnown": 10,
+        "pactSlots": 2,
+        "pactSlotLevel": 5,
+        "soulShards": 4
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 10,
+        "pactSlots": 2,
+        "pactSlotLevel": 5,
+        "soulShards": 4
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Fel Arcanum"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 11,
+        "pactSlots": 3,
+        "pactSlotLevel": 5,
+        "soulShards": 4
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 11,
+        "pactSlots": 3,
+        "pactSlotLevel": 5,
+        "soulShards": 4
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [
+          "Fel Arcanum"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 12,
+        "pactSlots": 3,
+        "pactSlotLevel": 5,
+        "soulShards": 4
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 12,
+        "pactSlots": 3,
+        "pactSlotLevel": 5,
+        "soulShards": 4
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Fel Arcanum"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 13,
+        "pactSlots": 3,
+        "pactSlotLevel": 5,
+        "soulShards": 5
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 13,
+        "pactSlots": 3,
+        "pactSlotLevel": 5,
+        "soulShards": 5
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [
+          "Fel Arcanum"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 14,
+        "pactSlots": 4,
+        "pactSlotLevel": 5,
+        "soulShards": 5
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [],
+        "cantripsKnown": 4,
+        "spellsKnown": 14,
+        "pactSlots": 4,
+        "pactSlotLevel": 5,
+        "soulShards": 5
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 15,
+        "pactSlots": 4,
+        "pactSlotLevel": 5,
+        "soulShards": 5
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Dark Soul"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 15,
+        "pactSlots": 4,
+        "pactSlotLevel": 5,
+        "soulShards": 5
+      }
+    ]
+  },
+  {
+    "classId": "warrior",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Fighting Style",
+          "Second Wind"
+        ],
+        "rageMax": 0,
+        "ragePerTurn": 0
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Action Surge",
+          "Rage Points"
+        ],
+        "rageMax": 2,
+        "ragePerTurn": 1
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Warrior Specialization"
+        ],
+        "rageMax": 3,
+        "ragePerTurn": 1
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 3,
+        "ragePerTurn": 1
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Extra Attack"
+        ],
+        "rageMax": 4,
+        "ragePerTurn": 1
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 4,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "rageMax": 5,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 5,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [
+          "Indomitable"
+        ],
+        "rageMax": 6,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "rageMax": 6,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Extra Attack (2)"
+        ],
+        "rageMax": 7,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 7,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "rageMax": 8,
+        "ragePerTurn": 2
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 8,
+        "ragePerTurn": 3
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "rageMax": 8,
+        "ragePerTurn": 3
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 9,
+        "ragePerTurn": 3
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "rageMax": 9,
+        "ragePerTurn": 3
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "rageMax": 9,
+        "ragePerTurn": 3
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "rageMax": 10,
+        "ragePerTurn": 3
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Extra Attack (3)"
+        ],
+        "rageMax": 10,
+        "ragePerTurn": 3
+      }
+    ]
+  },
+  {
+    "classId": "demon_hunter",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Spectral Sight",
+          "Unarmored Defense"
+        ],
+        "felPoints": 0
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Fighting Style",
+          "Fel Points",
+          "Chaos Die",
+          "Demon Hunter Path"
+        ],
+        "felPoints": 2,
+        "chaosDie": "d4"
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Fel Mutations",
+          "Demon Hunter Specialization"
+        ],
+        "felPoints": 3,
+        "chaosDie": "d4"
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "felPoints": 3,
+        "chaosDie": "d4"
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Extra Attack"
+        ],
+        "felPoints": 4,
+        "chaosDie": "d6"
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "felPoints": 4,
+        "chaosDie": "d6"
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Metamorphosis"
+        ],
+        "felPoints": 5,
+        "chaosDie": "d6"
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "felPoints": 5,
+        "chaosDie": "d6"
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "felPoints": 6,
+        "chaosDie": "d8"
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "felPoints": 6,
+        "chaosDie": "d8"
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [],
+        "felPoints": 7,
+        "chaosDie": "d8"
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "felPoints": 7,
+        "chaosDie": "d8"
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "felPoints": 8,
+        "chaosDie": "d10"
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Metamorphosis Improvement"
+        ],
+        "felPoints": 8,
+        "chaosDie": "d10"
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "felPoints": 9,
+        "chaosDie": "d10"
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "felPoints": 9,
+        "chaosDie": "d10"
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "felPoints": 9,
+        "chaosDie": "d12"
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [],
+        "felPoints": 10,
+        "chaosDie": "d12"
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "felPoints": 10,
+        "chaosDie": "d12"
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Demon Soul",
+          "Unbound Chaos"
+        ],
+        "felPoints": 10,
+        "chaosDie": "d12"
+      }
+    ]
+  },
+  {
+    "classId": "death_knight",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Rune Weapons",
+          "Runic Power"
+        ],
+        "runesCount": 1,
+        "runeDamageDice": 1,
+        "spellsKnown": 0,
+        "spellSlots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Fighting Style",
+          "Spellcasting"
+        ],
+        "runesCount": 2,
+        "runeDamageDice": 1,
+        "spellsKnown": 2,
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Death Knight Specialization",
+          "Malefic Rites"
+        ],
+        "runesCount": 2,
+        "runeDamageDice": 1,
+        "spellsKnown": 3,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "runesCount": 2,
+        "runeDamageDice": 1,
+        "spellsKnown": 3,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Extra Attack"
+        ],
+        "runesCount": 3,
+        "runeDamageDice": 1,
+        "spellsKnown": 4,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Runeforging"
+        ],
+        "runesCount": 3,
+        "runeDamageDice": 1,
+        "spellsKnown": 4,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "runesCount": 3,
+        "runeDamageDice": 2,
+        "spellsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "runesCount": 3,
+        "runeDamageDice": 2,
+        "spellsKnown": 5,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "runesCount": 4,
+        "runeDamageDice": 2,
+        "spellsKnown": 6,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Aura of Undeath"
+        ],
+        "runesCount": 4,
+        "runeDamageDice": 2,
+        "spellsKnown": 6,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Greater Runeforging"
+        ],
+        "runesCount": 4,
+        "runeDamageDice": 2,
+        "spellsKnown": 7,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "runesCount": 4,
+        "runeDamageDice": 2,
+        "spellsKnown": 7,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "runesCount": 5,
+        "runeDamageDice": 2,
+        "spellsKnown": 8,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Dark Resilience"
+        ],
+        "runesCount": 5,
+        "runeDamageDice": 2,
+        "spellsKnown": 8,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "runesCount": 5,
+        "runeDamageDice": 3,
+        "spellsKnown": 9,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "runesCount": 5,
+        "runeDamageDice": 3,
+        "spellsKnown": 9,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "runesCount": 6,
+        "runeDamageDice": 3,
+        "spellsKnown": 10,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Superior Runeforging"
+        ],
+        "runesCount": 6,
+        "runeDamageDice": 3,
+        "spellsKnown": 10,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "runesCount": 6,
+        "runeDamageDice": 3,
+        "spellsKnown": 11,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "runesCount": 6,
+        "runeDamageDice": 3,
+        "spellsKnown": 11,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "classId": "monk",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Unarmored Defense",
+          "Martial Arts"
+        ],
+        "chiPoints": 0,
+        "martialArtsDie": "d4",
+        "unarmoredMovementFt": 0
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Chi",
+          "Unarmored Movement"
+        ],
+        "chiPoints": 2,
+        "martialArtsDie": "d4",
+        "unarmoredMovementFt": 10
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Monk Specialization",
+          "Deflect Missiles"
+        ],
+        "chiPoints": 3,
+        "martialArtsDie": "d4",
+        "unarmoredMovementFt": 10
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement",
+          "Slow Fall"
+        ],
+        "chiPoints": 4,
+        "martialArtsDie": "d4",
+        "unarmoredMovementFt": 10
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [
+          "Extra Attack",
+          "Stunning Strike"
+        ],
+        "chiPoints": 5,
+        "martialArtsDie": "d6",
+        "unarmoredMovementFt": 10
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Chi-Empowered Strikes",
+          "Specialization Feature"
+        ],
+        "chiPoints": 6,
+        "martialArtsDie": "d6",
+        "unarmoredMovementFt": 15
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [
+          "Evasion",
+          "Stillness of Mind"
+        ],
+        "chiPoints": 7,
+        "martialArtsDie": "d6",
+        "unarmoredMovementFt": 15
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "chiPoints": 8,
+        "martialArtsDie": "d6",
+        "unarmoredMovementFt": 15
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "chiPoints": 9,
+        "martialArtsDie": "d6",
+        "unarmoredMovementFt": 15
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [
+          "Purity of Body"
+        ],
+        "chiPoints": 10,
+        "martialArtsDie": "d6",
+        "unarmoredMovementFt": 20
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [
+          "Specialization Feature"
+        ],
+        "chiPoints": 11,
+        "martialArtsDie": "d8",
+        "unarmoredMovementFt": 20
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "chiPoints": 12,
+        "martialArtsDie": "d8",
+        "unarmoredMovementFt": 20
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [
+          "Tongue of the Sun and Moon"
+        ],
+        "chiPoints": 13,
+        "martialArtsDie": "d8",
+        "unarmoredMovementFt": 20
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Diamond Soul"
+        ],
+        "chiPoints": 14,
+        "martialArtsDie": "d8",
+        "unarmoredMovementFt": 25
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [
+          "Timeless Body"
+        ],
+        "chiPoints": 15,
+        "martialArtsDie": "d8",
+        "unarmoredMovementFt": 25
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "chiPoints": 16,
+        "martialArtsDie": "d8",
+        "unarmoredMovementFt": 25
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "chiPoints": 17,
+        "martialArtsDie": "d10",
+        "unarmoredMovementFt": 25
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Empty Body"
+        ],
+        "chiPoints": 18,
+        "martialArtsDie": "d10",
+        "unarmoredMovementFt": 30
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "chiPoints": 19,
+        "martialArtsDie": "d10",
+        "unarmoredMovementFt": 30
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Perfect Self"
+        ],
+        "chiPoints": 20,
+        "martialArtsDie": "d10",
+        "unarmoredMovementFt": 30
+      }
+    ]
+  },
+  {
+    "classId": "evoker",
+    "levels": [
+      {
+        "level": 1,
+        "proficiencyBonus": 2,
+        "features": [
+          "Spellcasting",
+          "Evoker's Legacy"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 2,
+        "sorceryPoints": 0,
+        "spellSlots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "proficiencyBonus": 2,
+        "features": [
+          "Font of Magic"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 3,
+        "sorceryPoints": 2,
+        "spellSlots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "proficiencyBonus": 2,
+        "features": [
+          "Evoker Specialization",
+          "Metamagic"
+        ],
+        "cantripsKnown": 4,
+        "spellsKnown": 4,
+        "sorceryPoints": 3,
+        "spellSlots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "proficiencyBonus": 2,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "spellsKnown": 5,
+        "sorceryPoints": 4,
+        "spellSlots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellsKnown": 6,
+        "sorceryPoints": 5,
+        "spellSlots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "proficiencyBonus": 3,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 5,
+        "spellsKnown": 7,
+        "sorceryPoints": 6,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "proficiencyBonus": 3,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellsKnown": 8,
+        "sorceryPoints": 7,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 8,
+        "proficiencyBonus": 3,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 5,
+        "spellsKnown": 9,
+        "sorceryPoints": 8,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 9,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 5,
+        "spellsKnown": 10,
+        "sorceryPoints": 9,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 10,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 6,
+        "spellsKnown": 11,
+        "sorceryPoints": 10,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 11,
+        "proficiencyBonus": 4,
+        "features": [],
+        "cantripsKnown": 6,
+        "spellsKnown": 12,
+        "sorceryPoints": 11,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 12,
+        "proficiencyBonus": 4,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 6,
+        "spellsKnown": 12,
+        "sorceryPoints": 12,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 13,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 6,
+        "spellsKnown": 13,
+        "sorceryPoints": 13,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 14,
+        "proficiencyBonus": 5,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 6,
+        "spellsKnown": 13,
+        "sorceryPoints": 14,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 15,
+        "proficiencyBonus": 5,
+        "features": [],
+        "cantripsKnown": 6,
+        "spellsKnown": 14,
+        "sorceryPoints": 15,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 16,
+        "proficiencyBonus": 5,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 6,
+        "spellsKnown": 14,
+        "sorceryPoints": 16,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "level": 17,
+        "proficiencyBonus": 6,
+        "features": [],
+        "cantripsKnown": 6,
+        "spellsKnown": 15,
+        "sorceryPoints": 17,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "proficiencyBonus": 6,
+        "features": [
+          "Specialization Feature"
+        ],
+        "cantripsKnown": 6,
+        "spellsKnown": 15,
+        "sorceryPoints": 18,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 19,
+        "proficiencyBonus": 6,
+        "features": [
+          "Ability Score Improvement"
+        ],
+        "cantripsKnown": 6,
+        "spellsKnown": 15,
+        "sorceryPoints": 19,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "proficiencyBonus": 6,
+        "features": [
+          "Sorcerous Restoration"
+        ],
+        "cantripsKnown": 6,
+        "spellsKnown": 15,
+        "sorceryPoints": 20,
+        "spellSlots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+]

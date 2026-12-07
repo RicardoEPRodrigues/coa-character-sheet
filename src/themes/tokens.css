@@ -1,0 +1,1205 @@
+/* Token-driven 3-Layer CSS Variable Theme Library
+ * Layer 1: Faction Frame ([data-faction="alliance | horde | neutral"]) — outer desk & chrome only
+ * Layer 2: 17 Sheet Heritage Themes (Base Simple + 16 Playable Races) + 7 Sparse Subrace Variants
+ * Layer 3: 13 Independent Warcraft Class Accents ([data-class-accent="<classId | none>"])
+ * Every primary/muted/accent/banner/chrome/faction/jewel-ink/class-ink pair is calibrated for WCAG AA >= 4.5:1 */
+
+:root {
+  /* Layer 1 Neutral Defaults */
+  --bg-desk: #12151A;
+  --bg-chrome: #1A1E26;
+  --bg-chrome-elevated: #252A36;
+  --border-chrome: #353D4D;
+  --text-chrome: #F3F5F8;
+  --text-chrome-muted: #AEB6C4;
+  --faction-trim: #8B95A5;
+  --faction-on-trim: #12151A;
+  --faction-secondary: #C8D0DC;
+
+  /* Layer 2 Base Simple Defaults */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f6;
+  --bg-inset: #e2e8f0;
+  --border-subtle: #cbd5e1;
+  --border-strong: #475569;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2C313A;
+  --banner-text: #f8fafc;
+  --banner-text-muted: #EDE4D0;
+  --banner-trim: #7A828E;
+  --ornament-metal: #7A828E;
+  --jewel-accent: #7A828E;
+  --jewel-ink: #4B5563;
+
+  --accent-primary: #2C313A;
+  --accent-secondary: #4B5563;
+  --accent-soft: #e2e8f0;
+  --hp-fill: #15803d;
+  --resource-fill: #2C313A;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --success: #15803d;
+  --watermark-opacity: 0.14;
+  --watermark-card-opacity: 0.045;
+
+  --rarity-common: #475569;
+  --rarity-uncommon: #15803d;
+  --rarity-rare: #1d4ed8;
+  --rarity-epic: #7e22ce;
+  --rarity-legendary: #b45309;
+  --rarity-artifact: #9a6b16;
+  --rarity-heirloom: #005F80;
+  --rarity-heirloom-border: #0099CC;
+  --rarity-heirloom-soft: #E0F5FC;
+
+  /* Forged Scrollbars & Blizzard Surface Craft */
+  --scrollbar-track: #101319;
+  --scrollbar-thumb: #394150;
+  --scrollbar-thumb-hover: #525D73;
+  --scrollbar-border: #1C222D;
+  --wow-btn-primary-bg: #6E1414;
+  --wow-btn-primary-bg-end: #4A0D0D;
+  --wow-btn-primary-border: #C89B3C;
+  --wow-btn-primary-text: #FFF4DC;
+  --wow-btn-secondary-bg: #2B2E34;
+  --wow-btn-secondary-bg-end: #1E2126;
+  --wow-btn-secondary-border: #8B95A5;
+  --wow-btn-secondary-text: #F5EFE2;
+  --wow-btn-dark-gold-bg: #231C14;
+  --wow-btn-dark-gold-bg-end: #16110B;
+  --wow-btn-dark-gold-border: #C99A2E;
+  --wow-btn-dark-gold-text: #FFEFC7;
+  --wow-btn-disabled-bg: #363B42;
+  --wow-btn-disabled-border: #5E6672;
+  --wow-btn-disabled-text: #C8CFD8;
+  --wow-plaque-text: #FAF1D6;
+  --wow-tab-active-text: #FFE49E;
+  --wow-tab-inactive-text: #C8C1B4;
+  --wow-bar-gloss-top: rgba(255, 255, 255, 0.2);
+  --wow-bar-gloss-mid: rgba(255, 255, 255, 0.04);
+  --wow-bar-shade-bot: rgba(0, 0, 0, 0.28);
+  --wow-shadow-heavy: rgba(0, 0, 0, 0.85);
+  --wow-shadow-soft: rgba(0, 0, 0, 0.48);
+  --wow-desk-vignette-edge: rgba(0, 0, 0, 0.58);
+  --wow-card-inset-shadow: rgba(0, 0, 0, 0.52);
+  --wow-parchment-inset-shadow: rgba(62, 42, 16, 0.18);
+  --wow-stone-edge-highlight: rgba(255, 245, 220, 0.14);
+  --wow-hp-bar-scrim: rgba(8, 10, 14, 0.56);
+}
+
+/* =========================================================================
+ * LAYER 1: FACTION FRAME (Scoped outer tabletop desk & chrome only)
+ * ========================================================================= */
+[data-faction='alliance'] {
+  --bg-desk: #0B1220;
+  --bg-chrome: #101A2E;
+  --bg-chrome-elevated: #182642;
+  --border-chrome: #2A3E63;
+  --text-chrome: #F4F7FC;
+  --text-chrome-muted: #B4C2D9;
+  --faction-trim: #C99A2E;
+  --faction-on-trim: #0B1220;
+  --faction-secondary: #D8E2F0;
+}
+
+[data-faction='horde'] {
+  --bg-desk: #170D0E;
+  --bg-chrome: #211315;
+  --bg-chrome-elevated: #2F1B1E;
+  --border-chrome: #4D272C;
+  --text-chrome: #FAF3F0;
+  --text-chrome-muted: #CFAFA8;
+  --faction-trim: #A6242C;
+  --faction-on-trim: #FAF3F0;
+  --faction-secondary: #C49A5C;
+}
+
+[data-faction='neutral'] {
+  --bg-desk: #12151A;
+  --bg-chrome: #1A1E26;
+  --bg-chrome-elevated: #252A36;
+  --border-chrome: #353D4D;
+  --text-chrome: #F3F5F8;
+  --text-chrome-muted: #AEB6C4;
+  --faction-trim: #8B95A5;
+  --faction-on-trim: #12151A;
+  --faction-secondary: #C8D0DC;
+}
+
+/* =========================================================================
+ * LAYER 2A: 19 SHEET HERITAGE PALETTES (Parchment, Borders, Banner, Jewel)
+ * ========================================================================= */
+[data-theme='base-simple'] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f6;
+  --bg-inset: #e2e8f0;
+  --border-subtle: #cbd5e1;
+  --border-strong: #475569;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2C313A;
+  --banner-text: #f8fafc;
+  --banner-text-muted: #EDE4D0;
+  --banner-trim: #7A828E;
+  --ornament-metal: #7A828E;
+  --jewel-accent: #7A828E;
+  --jewel-ink: #4B5563;
+
+  --accent-primary: #2C313A;
+  --accent-secondary: #4B5563;
+  --accent-soft: #e2e8f0;
+  --hp-fill: #15803d;
+  --resource-fill: #2C313A;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --success: #15803d;
+  --watermark-opacity: 0.14;
+  --watermark-card-opacity: 0.045;
+}
+
+/* 16 PLAYABLE RACE THEMES */
+[data-theme='race-human'] {
+  --bg-canvas: #f7f2e4;
+  --bg-surface: #fffdf7;
+  --bg-elevated: #ede5cf;
+  --bg-inset: #e3d8be;
+  --border-subtle: #c4b898;
+  --border-strong: #183B74;
+
+  --text-primary: #141923;
+  --text-secondary: #2d384d;
+  --text-muted: #4b5568;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #183B74;
+  --banner-text: #faf6eb;
+  --banner-trim: #C89B3C;
+  --ornament-metal: #C89B3C;
+  --jewel-accent: #9E2A2B;
+  --jewel-ink: #9E2A2B;
+
+  --accent-primary: #183B74;
+  --accent-secondary: #9E2A2B;
+  --accent-soft: #dde7f8;
+  --hp-fill: #15803d;
+  --resource-fill: #183B74;
+  --danger: #9E2A2B;
+  --warning: #a16207;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-dwarf'],
+[data-theme='variant-dark_iron_dwarf'] {
+  --bg-canvas: #f5efe4;
+  --bg-surface: #fffcf7;
+  --bg-elevated: #ebe0ce;
+  --bg-inset: #dfd0b8;
+  --border-subtle: #bfab90;
+  --border-strong: #2F3B47;
+
+  --text-primary: #1c1611;
+  --text-secondary: #3f3124;
+  --text-muted: #5c4b3c;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2F3B47;
+  --banner-text: #faf4eb;
+  --banner-trim: #B86B35;
+  --ornament-metal: #B86B35;
+  --jewel-accent: #D97706;
+  --jewel-ink: #924D00;
+
+  --accent-primary: #2F3B47;
+  --accent-secondary: #924D00;
+  --accent-soft: #f3e2ce;
+  --hp-fill: #15803d;
+  --resource-fill: #B86B35;
+  --danger: #b91c1c;
+  --warning: #924D00;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-night_elf'],
+[data-theme='variant-nightborne'] {
+  --bg-canvas: #f4f1f9;
+  --bg-surface: #fdfcff;
+  --bg-elevated: #e8e2f4;
+  --bg-inset: #dcd3ec;
+  --border-subtle: #b7aad1;
+  --border-strong: #2B2252;
+
+  --text-primary: #181426;
+  --text-secondary: #352d52;
+  --text-muted: #524873;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2B2252;
+  --banner-text: #f7f5fc;
+  --banner-trim: #A8B5C8;
+  --ornament-metal: #A8B5C8;
+  --jewel-accent: #1F8A70;
+  --jewel-ink: #116B55;
+
+  --accent-primary: #2B2252;
+  --accent-secondary: #116B55;
+  --accent-soft: #eae3fa;
+  --hp-fill: #1F8A70;
+  --resource-fill: #2B2252;
+  --danger: #be123c;
+  --warning: #b45309;
+  --success: #116B55;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-gnome'] {
+  --bg-canvas: #f0f6f8;
+  --bg-surface: #fcfeff;
+  --bg-elevated: #dfecf0;
+  --bg-inset: #cee0e6;
+  --border-subtle: #9ec0cb;
+  --border-strong: #1A4F5C;
+
+  --text-primary: #0f1e24;
+  --text-secondary: #25434d;
+  --text-muted: #3f616c;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #1A4F5C;
+  --banner-text: #f2fafc;
+  --banner-trim: #D47D2A;
+  --ornament-metal: #D47D2A;
+  --jewel-accent: #06B6D4;
+  --jewel-ink: #0E6B7D;
+
+  --accent-primary: #1A4F5C;
+  --accent-secondary: #0E6B7D;
+  --accent-soft: #daf0f5;
+  --hp-fill: #15803d;
+  --resource-fill: #06B6D4;
+  --danger: #be123c;
+  --warning: #a16207;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-orc'],
+[data-theme='variant-maghar_orc'] {
+  --bg-canvas: #f6efe7;
+  --bg-surface: #fffcf8;
+  --bg-elevated: #ebddd0;
+  --bg-inset: #e0ccb9;
+  --border-subtle: #c2a58e;
+  --border-strong: #2E352B;
+
+  --text-primary: #181c16;
+  --text-secondary: #393b32;
+  --text-muted: #525145;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2E352B;
+  --banner-text: #fcf5ef;
+  --banner-trim: #B07234;
+  --ornament-metal: #B07234;
+  --jewel-accent: #A61C1C;
+  --jewel-ink: #A61C1C;
+
+  --accent-primary: #2E352B;
+  --accent-secondary: #A61C1C;
+  --accent-soft: #f0e4d7;
+  --hp-fill: #15803d;
+  --resource-fill: #A61C1C;
+  --danger: #A61C1C;
+  --warning: #b45309;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-undead'] {
+  --bg-canvas: #f3f2f6;
+  --bg-surface: #fdfcfe;
+  --bg-elevated: #e5e2ec;
+  --bg-inset: #d8d3e3;
+  --border-subtle: #afa8bf;
+  --border-strong: #352342;
+
+  --text-primary: #171421;
+  --text-secondary: #342f47;
+  --text-muted: #4f4866;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #352342;
+  --banner-text: #f5f7ef;
+  --banner-trim: #6E737B;
+  --ornament-metal: #6E737B;
+  --jewel-accent: #4D8B2F;
+  --jewel-ink: #35691D;
+
+  --accent-primary: #352342;
+  --accent-secondary: #35691D;
+  --accent-soft: #e6f2d5;
+  --hp-fill: #4D8B2F;
+  --resource-fill: #4D8B2F;
+  --danger: #be123c;
+  --warning: #a16207;
+  --success: #35691D;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-tauren'] {
+  --bg-canvas: #f6f1e6;
+  --bg-surface: #fffdf8;
+  --bg-elevated: #ece2cf;
+  --bg-inset: #dfd1b7;
+  --border-subtle: #bfa989;
+  --border-strong: #3F2F21;
+
+  --text-primary: #1c1610;
+  --text-secondary: #3d3023;
+  --text-muted: #594838;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #3F2F21;
+  --banner-text: #faf5ec;
+  --banner-trim: #C78D32;
+  --ornament-metal: #C78D32;
+  --jewel-accent: #178080;
+  --jewel-ink: #116363;
+
+  --accent-primary: #3F2F21;
+  --accent-secondary: #116363;
+  --accent-soft: #efe4cc;
+  --hp-fill: #15803d;
+  --resource-fill: #178080;
+  --danger: #b91c1c;
+  --warning: #92400e;
+  --success: #116363;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-troll'],
+[data-theme='variant-zandalari_troll'] {
+  --bg-canvas: #eff6f5;
+  --bg-surface: #fbfefe;
+  --bg-elevated: #dfecea;
+  --bg-inset: #cde0dd;
+  --border-subtle: #9bbfba;
+  --border-strong: #144A4D;
+
+  --text-primary: #0f1f1e;
+  --text-secondary: #244543;
+  --text-muted: #3c6360;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #144A4D;
+  --banner-text: #f0faf8;
+  --banner-trim: #C99D44;
+  --ornament-metal: #C99D44;
+  --jewel-accent: #B53324;
+  --jewel-ink: #9E291C;
+
+  --accent-primary: #144A4D;
+  --accent-secondary: #9E291C;
+  --accent-soft: #d5efec;
+  --hp-fill: #047857;
+  --resource-fill: #144A4D;
+  --danger: #9E291C;
+  --warning: #a16207;
+  --success: #047857;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-worgen'] {
+  --bg-canvas: #f3f2f4;
+  --bg-surface: #fdfcfd;
+  --bg-elevated: #e5e3e8;
+  --bg-inset: #d6d3db;
+  --border-subtle: #aeaab5;
+  --border-strong: #2B3036;
+
+  --text-primary: #17181f;
+  --text-secondary: #343745;
+  --text-muted: #4f5366;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2B3036;
+  --banner-text: #f7f4f6;
+  --banner-trim: #9AA3AD;
+  --ornament-metal: #9AA3AD;
+  --jewel-accent: #7F1D2C;
+  --jewel-ink: #7F1D2C;
+
+  --accent-primary: #2B3036;
+  --accent-secondary: #7F1D2C;
+  --accent-soft: #e7e4ea;
+  --hp-fill: #15803d;
+  --resource-fill: #7F1D2C;
+  --danger: #7F1D2C;
+  --warning: #a16207;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-blood_elf'],
+[data-theme='variant-void_elf'],
+[data-theme='variant-high_elf'] {
+  --bg-canvas: #faf1ec;
+  --bg-surface: #fffcfa;
+  --bg-elevated: #f1dfd9;
+  --bg-inset: #e7cdc5;
+  --border-subtle: #cca39b;
+  --border-strong: #7A1120;
+
+  --text-primary: #1f1115;
+  --text-secondary: #47252d;
+  --text-muted: #663c46;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #7A1120;
+  --banner-text: #fcf5f0;
+  --banner-trim: #D4A438;
+  --ornament-metal: #D4A438;
+  --jewel-accent: #1E8E68;
+  --jewel-ink: #116B4D;
+
+  --accent-primary: #7A1120;
+  --accent-secondary: #116B4D;
+  --accent-soft: #f7dce3;
+  --hp-fill: #1E8E68;
+  --resource-fill: #1E8E68;
+  --danger: #7A1120;
+  --warning: #a16207;
+  --success: #116B4D;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-draenei'],
+[data-theme='variant-lightforged'] {
+  --bg-canvas: #f4f2fa;
+  --bg-surface: #fdfcff;
+  --bg-elevated: #e6e2f5;
+  --bg-inset: #d8d2ee;
+  --border-subtle: #b3a8dc;
+  --border-strong: #2D2766;
+
+  --text-primary: #15122b;
+  --text-secondary: #312b5c;
+  --text-muted: #4d467d;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #2D2766;
+  --banner-text: #f6f5ff;
+  --banner-trim: #DFC06C;
+  --ornament-metal: #DFC06C;
+  --jewel-accent: #9333EA;
+  --jewel-ink: #6B21A8;
+
+  --accent-primary: #2D2766;
+  --accent-secondary: #6B21A8;
+  --accent-soft: #e8e3fc;
+  --hp-fill: #15803d;
+  --resource-fill: #9333EA;
+  --danger: #be123c;
+  --warning: #a16207;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-pandaren'] {
+  --bg-canvas: #f1f6f3;
+  --bg-surface: #fcfefd;
+  --bg-elevated: #e1ebe5;
+  --bg-inset: #d0dfd6;
+  --border-subtle: #9db8a8;
+  --border-strong: #1B5142;
+
+  --text-primary: #111f1b;
+  --text-secondary: #264239;
+  --text-muted: #406156;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #1B5142;
+  --banner-text: #f4faf7;
+  --banner-trim: #D4A843;
+  --ornament-metal: #D4A843;
+  --jewel-accent: #B82525;
+  --jewel-ink: #9E1C1C;
+
+  --accent-primary: #1B5142;
+  --accent-secondary: #9E1C1C;
+  --accent-soft: #dceee6;
+  --hp-fill: #15803d;
+  --resource-fill: #1B5142;
+  --danger: #b91c1c;
+  --warning: #a16207;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-goblin'] {
+  --bg-canvas: #f3f6ef;
+  --bg-surface: #fdfef9;
+  --bg-elevated: #e5ecd9;
+  --bg-inset: #d7e0c6;
+  --border-subtle: #abbc96;
+  --border-strong: #144D36;
+
+  --text-primary: #121f18;
+  --text-secondary: #284234;
+  --text-muted: #40604e;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #144D36;
+  --banner-text: #f5f9f0;
+  --banner-trim: #D19D2B;
+  --ornament-metal: #D19D2B;
+  --jewel-accent: #C85214;
+  --jewel-ink: #9E3E0B;
+
+  --accent-primary: #144D36;
+  --accent-secondary: #9E3E0B;
+  --accent-soft: #dfefe4;
+  --hp-fill: #15803d;
+  --resource-fill: #C85214;
+  --danger: #b91c1c;
+  --warning: #9E3E0B;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-dracthyr'] {
+  --bg-canvas: #f7f1f5;
+  --bg-surface: #fffcfe;
+  --bg-elevated: #ede0e9;
+  --bg-inset: #dfd0da;
+  --border-subtle: #c2a6b9;
+  --border-strong: #3D1C33;
+
+  --text-primary: #1f111b;
+  --text-secondary: #45283c;
+  --text-muted: #634158;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #3D1C33;
+  --banner-text: #fcf5f9;
+  --banner-trim: #D6A43E;
+  --ornament-metal: #D6A43E;
+  --jewel-accent: #1E8A75;
+  --jewel-ink: #146958;
+
+  --accent-primary: #3D1C33;
+  --accent-secondary: #146958;
+  --accent-soft: #f2dfec;
+  --hp-fill: #15803d;
+  --resource-fill: #1E8A75;
+  --danger: #be123c;
+  --warning: #92400e;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-vulpera'] {
+  --bg-canvas: #f9f1e6;
+  --bg-surface: #fffdf8;
+  --bg-elevated: #f0e0cc;
+  --bg-inset: #e4ceb3;
+  --border-subtle: #c7a582;
+  --border-strong: #8A3B1E;
+
+  --text-primary: #21130c;
+  --text-secondary: #4a2c1d;
+  --text-muted: #664330;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #8A3B1E;
+  --banner-text: #fdf6ef;
+  --banner-trim: #E0A94B;
+  --ornament-metal: #E0A94B;
+  --jewel-accent: #147A8F;
+  --jewel-ink: #0E6070;
+
+  --accent-primary: #8A3B1E;
+  --accent-secondary: #0E6070;
+  --accent-soft: #f7e0d2;
+  --hp-fill: #15803d;
+  --resource-fill: #147A8F;
+  --danger: #b91c1c;
+  --warning: #92400e;
+  --success: #15803d;
+  --watermark-opacity: 0.16;
+}
+
+[data-theme='race-haranir'] {
+  --bg-canvas: #f0f6f4;
+  --bg-surface: #fbfefd;
+  --bg-elevated: #dfece7;
+  --bg-inset: #cde0da;
+  --border-subtle: #98bfb2;
+  --border-strong: #243A32;
+
+  --text-primary: #101e1a;
+  --text-secondary: #254238;
+  --text-muted: #3d6054;
+  --text-on-accent: #ffffff;
+
+  --banner-bg: #243A32;
+  --banner-text: #eff9f5;
+  --banner-trim: #B87D32;
+  --ornament-metal: #B87D32;
+  --jewel-accent: #6D4C9E;
+  --jewel-ink: #593A87;
+
+  --accent-primary: #243A32;
+  --accent-secondary: #593A87;
+  --accent-soft: #dcebe5;
+  --hp-fill: #047857;
+  --resource-fill: #6D4C9E;
+  --danger: #be123c;
+  --warning: #a16207;
+  --success: #047857;
+  --watermark-opacity: 0.16;
+}
+
+/* =========================================================================
+ * LAYER 2B: SPARSE SUBRACE & SPECIAL HERITAGE VARIANT OVERRIDES
+ * Inherit parchment tint and border-subtle from parentThemeId; override only triad tokens
+ * ========================================================================= */
+[data-theme='variant-void_elf'] {
+  --banner-bg: #1E1438;
+  --banner-text: #fcf5f0;
+  --banner-trim: #9CA8C4;
+  --ornament-metal: #9CA8C4;
+  --jewel-accent: #7E22CE;
+  --jewel-ink: #6B1BB0;
+  --accent-primary: #1E1438;
+  --accent-secondary: #6B1BB0;
+  --border-strong: #1E1438;
+  --resource-fill: #7E22CE;
+}
+
+[data-theme='variant-high_elf'] {
+  --banner-bg: #17467A;
+  --banner-text: #f4f8ff;
+  --banner-trim: #C8D4E3;
+  --ornament-metal: #C8D4E3;
+  --jewel-accent: #0EA5E9;
+  --jewel-ink: #0369A1;
+  --accent-primary: #17467A;
+  --accent-secondary: #0369A1;
+  --border-strong: #17467A;
+  --resource-fill: #0EA5E9;
+}
+
+[data-theme='variant-dark_iron_dwarf'] {
+  --banner-bg: #241F22;
+  --banner-text: #faf4eb;
+  --banner-trim: #6E6063;
+  --ornament-metal: #6E6063;
+  --jewel-accent: #E65100;
+  --jewel-ink: #A83B00;
+  --accent-primary: #241F22;
+  --accent-secondary: #A83B00;
+  --border-strong: #241F22;
+  --resource-fill: #E65100;
+}
+
+[data-theme='variant-lightforged'] {
+  --banner-bg: #4D3A12;
+  --banner-text: #fdf9ee;
+  --banner-trim: #E8C252;
+  --ornament-metal: #E8C252;
+  --jewel-accent: #B45309;
+  --jewel-ink: #92400E;
+  --accent-primary: #4D3A12;
+  --accent-secondary: #92400E;
+  --border-strong: #4D3A12;
+  --resource-fill: #B45309;
+}
+
+[data-theme='variant-nightborne'] {
+  --banner-bg: #251C4A;
+  --banner-text: #f7f5fc;
+  --banner-trim: #B8C2DC;
+  --ornament-metal: #B8C2DC;
+  --jewel-accent: #A21CAF;
+  --jewel-ink: #86198F;
+  --accent-primary: #251C4A;
+  --accent-secondary: #86198F;
+  --border-strong: #251C4A;
+  --resource-fill: #A21CAF;
+}
+
+[data-theme='variant-maghar_orc'] {
+  --banner-bg: #4A281E;
+  --banner-text: #fcf5ef;
+  --banner-trim: #6C6F75;
+  --ornament-metal: #6C6F75;
+  --jewel-accent: #C26B2B;
+  --jewel-ink: #924610;
+  --accent-primary: #4A281E;
+  --accent-secondary: #924610;
+  --border-strong: #4A281E;
+  --resource-fill: #C26B2B;
+}
+
+[data-theme='variant-zandalari_troll'] {
+  --banner-bg: #183D32;
+  --banner-text: #f0faf8;
+  --banner-trim: #D9A434;
+  --ornament-metal: #D9A434;
+  --jewel-accent: #168A8A;
+  --jewel-ink: #0F6B6B;
+  --accent-primary: #183D32;
+  --accent-secondary: #0F6B6B;
+  --border-strong: #183D32;
+  --resource-fill: #168A8A;
+}
+
+/* =========================================================================
+ * LAYER 3: INDEPENDENT WARCRAFT CLASS ACCENTS (Orthogonal combat energy)
+ * Intentionally omitted on :root so var(--class-*, var(--fallback)) resolves per scoped element
+ * ========================================================================= */
+[data-class-accent='none'] {
+  --class-vibrant: initial;
+  --class-ink: initial;
+}
+
+[data-class-accent='death_knight'] {
+  --class-vibrant: #C41E3A;
+  --class-ink: #9E142C;
+}
+
+[data-class-accent='demon_hunter'] {
+  --class-vibrant: #A330C9;
+  --class-ink: #721C94;
+}
+
+[data-class-accent='druid'] {
+  --class-vibrant: #FF7C0A;
+  --class-ink: #9A3D00;
+}
+
+[data-class-accent='evoker'] {
+  --class-vibrant: #33937F;
+  --class-ink: #1A6355;
+}
+
+[data-class-accent='hunter'] {
+  --class-vibrant: #AAD372;
+  --class-ink: #375E18;
+}
+
+[data-class-accent='mage'] {
+  --class-vibrant: #3FC7EB;
+  --class-ink: #0C5E7A;
+}
+
+[data-class-accent='monk'] {
+  --class-vibrant: #00FF98;
+  --class-ink: #006640;
+}
+
+[data-class-accent='paladin'] {
+  --class-vibrant: #F48CBA;
+  --class-ink: #9A285C;
+}
+
+[data-class-accent='priest'] {
+  --class-vibrant: #E8EEF5;
+  --class-ink: #475261;
+}
+
+[data-class-accent='rogue'] {
+  --class-vibrant: #FFF468;
+  --class-ink: #755700;
+}
+
+[data-class-accent='shaman'] {
+  --class-vibrant: #0070DD;
+  --class-ink: #004FA3;
+}
+
+[data-class-accent='warlock'] {
+  --class-vibrant: #8788EE;
+  --class-ink: #4945B0;
+}
+
+[data-class-accent='warrior'] {
+  --class-vibrant: #C69B6D;
+  --class-ink: #6B4722;
+}
+
+/* =========================================================================
+ * WOW STONE DARK SURFACE MODE (Screen only; @media print stays Parchment)
+ * ========================================================================= */
+@media screen {
+  [data-surface='stone'],
+  [data-surface='stone'] [data-theme] {
+    --text-primary: #F7F3EA;
+    --text-secondary: #DDD6C8;
+    --text-muted: #BEB7A8;
+    --text-on-accent: #0B0D12;
+    --hp-fill: #1F8A4C;
+    --danger: #FA7E7E;
+    --warning: #FBBF24;
+    --success: #4ADE80;
+    --rarity-common: #D6DFE8;
+    --rarity-uncommon: #4ADE80;
+    --rarity-rare: #70B2FF;
+    --rarity-epic: #CB94FD;
+    --rarity-legendary: #FB923C;
+    --rarity-artifact: #E6CC80;
+    --rarity-heirloom: #66E0FF;
+    --rarity-heirloom-border: #00CCFF;
+    --rarity-heirloom-soft: #0A2A38;
+  }
+
+  [data-surface='stone'][data-theme='base-simple'],
+  [data-surface='stone'] [data-theme='base-simple'] {
+    --bg-canvas: #252A34;
+    --bg-surface: #13161D;
+    --bg-elevated: #1E232D;
+    --bg-inset: #0B0D12;
+    --accent-soft: #1D2432;
+    --border-subtle: #465063;
+    --border-strong: #8896AD;
+    --accent-primary: #C4CEE0;
+    --accent-secondary: #A3B1C6;
+    --jewel-ink: #C4CEE0;
+  }
+
+  [data-surface='stone'][data-theme='race-human'],
+  [data-surface='stone'] [data-theme='race-human'] {
+    --bg-canvas: #232A38;
+    --bg-surface: #121620;
+    --bg-elevated: #1C2230;
+    --bg-inset: #0A0D14;
+    --accent-soft: #1B263B;
+    --border-subtle: #45526E;
+    --border-strong: #B8964A;
+    --accent-primary: #E8BE5E;
+    --accent-secondary: #F88080;
+    --jewel-ink: #F88080;
+  }
+
+  [data-surface='stone'][data-theme='race-dwarf'],
+  [data-surface='stone'] [data-theme='race-dwarf'],
+  [data-surface='stone'][data-theme='variant-dark_iron_dwarf'],
+  [data-surface='stone'] [data-theme='variant-dark_iron_dwarf'] {
+    --bg-canvas: #2B2723;
+    --bg-surface: #171512;
+    --bg-elevated: #231F1C;
+    --bg-inset: #0E0C0B;
+    --accent-soft: #2B221A;
+    --border-subtle: #5A4C41;
+    --border-strong: #BA7F4E;
+    --accent-primary: #ECA45E;
+    --accent-secondary: #F5B258;
+    --jewel-ink: #F5B258;
+  }
+
+  [data-surface='stone'][data-theme='race-night_elf'],
+  [data-surface='stone'] [data-theme='race-night_elf'],
+  [data-surface='stone'][data-theme='variant-nightborne'],
+  [data-surface='stone'] [data-theme='variant-nightborne'] {
+    --bg-canvas: #262338;
+    --bg-surface: #13111E;
+    --bg-elevated: #1E1B2E;
+    --bg-inset: #0B0A12;
+    --accent-soft: #231E3A;
+    --border-subtle: #524975;
+    --border-strong: #9BA7C4;
+    --accent-primary: #C9D3E8;
+    --accent-secondary: #58D4B6;
+    --jewel-ink: #58D4B6;
+  }
+
+  [data-surface='stone'][data-theme='race-gnome'],
+  [data-surface='stone'] [data-theme='race-gnome'] {
+    --bg-canvas: #1F2B32;
+    --bg-surface: #10171B;
+    --bg-elevated: #192329;
+    --bg-inset: #090E11;
+    --accent-soft: #182B34;
+    --border-subtle: #425F6E;
+    --border-strong: #C48442;
+    --accent-primary: #EDA450;
+    --accent-secondary: #5ADAF2;
+    --jewel-ink: #5ADAF2;
+  }
+
+  [data-surface='stone'][data-theme='race-orc'],
+  [data-surface='stone'] [data-theme='race-orc'],
+  [data-surface='stone'][data-theme='variant-maghar_orc'],
+  [data-surface='stone'] [data-theme='variant-maghar_orc'] {
+    --bg-canvas: #2B2723;
+    --bg-surface: #171512;
+    --bg-elevated: #231F1B;
+    --bg-inset: #0E0C0A;
+    --accent-soft: #2B201A;
+    --border-subtle: #5C4C41;
+    --border-strong: #B3824A;
+    --accent-primary: #E5A964;
+    --accent-secondary: #F87C7C;
+    --jewel-ink: #F87C7C;
+  }
+
+  [data-surface='stone'][data-theme='race-undead'],
+  [data-surface='stone'] [data-theme='race-undead'] {
+    --bg-canvas: #272433;
+    --bg-surface: #14121B;
+    --bg-elevated: #1F1C29;
+    --bg-inset: #0C0A10;
+    --accent-soft: #1F291C;
+    --border-subtle: #524A66;
+    --border-strong: #8E97A8;
+    --accent-primary: #C4CCD9;
+    --accent-secondary: #94DE72;
+    --jewel-ink: #94DE72;
+  }
+
+  [data-surface='stone'][data-theme='race-tauren'],
+  [data-surface='stone'] [data-theme='race-tauren'] {
+    --bg-canvas: #2C261F;
+    --bg-surface: #171410;
+    --bg-elevated: #241F19;
+    --bg-inset: #0E0C09;
+    --accent-soft: #2B2318;
+    --border-subtle: #5E5040;
+    --border-strong: #BA8E45;
+    --accent-primary: #EAB65E;
+    --accent-secondary: #58CCCC;
+    --jewel-ink: #58CCCC;
+  }
+
+  [data-surface='stone'][data-theme='race-troll'],
+  [data-surface='stone'] [data-theme='race-troll'],
+  [data-surface='stone'][data-theme='variant-zandalari_troll'],
+  [data-surface='stone'] [data-theme='variant-zandalari_troll'] {
+    --bg-canvas: #1E2C2C;
+    --bg-surface: #0F1818;
+    --bg-elevated: #172323;
+    --bg-inset: #080F0F;
+    --accent-soft: #162C2C;
+    --border-subtle: #3E6161;
+    --border-strong: #BD9A4F;
+    --accent-primary: #E8BF66;
+    --accent-secondary: #F88476;
+    --jewel-ink: #F88476;
+  }
+
+  [data-surface='stone'][data-theme='race-worgen'],
+  [data-surface='stone'] [data-theme='race-worgen'] {
+    --bg-canvas: #262830;
+    --bg-surface: #13151A;
+    --bg-elevated: #1E2027;
+    --bg-inset: #0B0C10;
+    --accent-soft: #261F26;
+    --border-subtle: #4E5261;
+    --border-strong: #96A1B0;
+    --accent-primary: #CBD3DF;
+    --accent-secondary: #F58696;
+    --jewel-ink: #F58696;
+  }
+
+  [data-surface='stone'][data-theme='race-blood_elf'],
+  [data-surface='stone'] [data-theme='race-blood_elf'],
+  [data-surface='stone'][data-theme='variant-void_elf'],
+  [data-surface='stone'] [data-theme='variant-void_elf'],
+  [data-surface='stone'][data-theme='variant-high_elf'],
+  [data-surface='stone'] [data-theme='variant-high_elf'] {
+    --bg-canvas: #2E2126;
+    --bg-surface: #181013;
+    --bg-elevated: #251A1E;
+    --bg-inset: #0F0A0C;
+    --accent-soft: #301C23;
+    --border-subtle: #63444E;
+    --border-strong: #C49B43;
+    --accent-primary: #EFC25B;
+    --accent-secondary: #56DBB1;
+    --jewel-ink: #56DBB1;
+  }
+
+  [data-surface='stone'][data-theme='race-draenei'],
+  [data-surface='stone'] [data-theme='race-draenei'],
+  [data-surface='stone'][data-theme='variant-lightforged'],
+  [data-surface='stone'] [data-theme='variant-lightforged'] {
+    --bg-canvas: #252338;
+    --bg-surface: #13121E;
+    --bg-elevated: #1E1C2E;
+    --bg-inset: #0A0A12;
+    --accent-soft: #231F3D;
+    --border-subtle: #514C78;
+    --border-strong: #C4AA66;
+    --accent-primary: #F2D88E;
+    --accent-secondary: #CE96FA;
+    --jewel-ink: #CE96FA;
+  }
+
+  [data-surface='stone'][data-theme='race-pandaren'],
+  [data-surface='stone'] [data-theme='race-pandaren'] {
+    --bg-canvas: #1F2C27;
+    --bg-surface: #101714;
+    --bg-elevated: #18231F;
+    --bg-inset: #090E0C;
+    --accent-soft: #182C25;
+    --border-subtle: #406155;
+    --border-strong: #BD9B4A;
+    --accent-primary: #EBC364;
+    --accent-secondary: #F88080;
+    --jewel-ink: #F88080;
+  }
+
+  [data-surface='stone'][data-theme='race-goblin'],
+  [data-surface='stone'] [data-theme='race-goblin'] {
+    --bg-canvas: #212B24;
+    --bg-surface: #111713;
+    --bg-elevated: #19221C;
+    --bg-inset: #0A0E0B;
+    --accent-soft: #1B2B20;
+    --border-subtle: #465F4E;
+    --border-strong: #BD953D;
+    --accent-primary: #EBBC56;
+    --accent-secondary: #FA9662;
+    --jewel-ink: #FA9662;
+  }
+
+  [data-surface='stone'][data-theme='race-dracthyr'],
+  [data-surface='stone'] [data-theme='race-dracthyr'] {
+    --bg-canvas: #2C2129;
+    --bg-surface: #171015;
+    --bg-elevated: #231A21;
+    --bg-inset: #0E090D;
+    --accent-soft: #2D1E29;
+    --border-subtle: #61475A;
+    --border-strong: #C29A48;
+    --accent-primary: #EEC162;
+    --accent-secondary: #58DBC3;
+    --jewel-ink: #58DBC3;
+  }
+
+  [data-surface='stone'][data-theme='race-vulpera'],
+  [data-surface='stone'] [data-theme='race-vulpera'] {
+    --bg-canvas: #2E251F;
+    --bg-surface: #18130F;
+    --bg-elevated: #251D18;
+    --bg-inset: #0F0B08;
+    --accent-soft: #302219;
+    --border-subtle: #634E3F;
+    --border-strong: #C4974D;
+    --accent-primary: #F2C774;
+    --accent-secondary: #58CDE3;
+    --jewel-ink: #58CDE3;
+  }
+
+  [data-surface='stone'][data-theme='race-haranir'],
+  [data-surface='stone'] [data-theme='race-haranir'] {
+    --bg-canvas: #1F2B28;
+    --bg-surface: #101715;
+    --bg-elevated: #182320;
+    --bg-inset: #090E0D;
+    --accent-soft: #192A25;
+    --border-subtle: #415E55;
+    --border-strong: #B58442;
+    --accent-primary: #E8A958;
+    --accent-secondary: #C2A6F0;
+    --jewel-ink: #C2A6F0;
+  }
+
+  /* Sparse Stone Variants */
+  [data-surface='stone'][data-theme='variant-void_elf'],
+  [data-surface='stone'] [data-theme='variant-void_elf'] {
+    --border-strong: #9BA7C8;
+    --accent-primary: #C4CFE8;
+    --accent-secondary: #CC96FC;
+    --jewel-ink: #CC96FC;
+  }
+
+  [data-surface='stone'][data-theme='variant-high_elf'],
+  [data-surface='stone'] [data-theme='variant-high_elf'] {
+    --border-strong: #A6B8D4;
+    --accent-primary: #84CBFC;
+    --accent-secondary: #68CEFC;
+    --jewel-ink: #68CEFC;
+  }
+
+  [data-surface='stone'][data-theme='variant-dark_iron_dwarf'],
+  [data-surface='stone'] [data-theme='variant-dark_iron_dwarf'] {
+    --border-strong: #948488;
+    --accent-primary: #F79450;
+    --accent-secondary: #F79450;
+    --jewel-ink: #F79450;
+  }
+
+  [data-surface='stone'][data-theme='variant-lightforged'],
+  [data-surface='stone'] [data-theme='variant-lightforged'] {
+    --border-strong: #C9AB54;
+    --accent-primary: #F5D576;
+    --accent-secondary: #F5AC58;
+    --jewel-ink: #F5AC58;
+  }
+
+  [data-surface='stone'][data-theme='variant-nightborne'],
+  [data-surface='stone'] [data-theme='variant-nightborne'] {
+    --border-strong: #A4AFC9;
+    --accent-primary: #CFD8F0;
+    --accent-secondary: #ED86F5;
+    --jewel-ink: #ED86F5;
+  }
+
+  [data-surface='stone'][data-theme='variant-maghar_orc'],
+  [data-surface='stone'] [data-theme='variant-maghar_orc'] {
+    --border-strong: #9499A3;
+    --accent-primary: #EDA468;
+    --accent-secondary: #EDA468;
+    --jewel-ink: #EDA468;
+  }
+
+  [data-surface='stone'][data-theme='variant-zandalari_troll'],
+  [data-surface='stone'] [data-theme='variant-zandalari_troll'] {
+    --border-strong: #C29B48;
+    --accent-primary: #EFC25E;
+    --accent-secondary: #58D6D6;
+    --jewel-ink: #58D6D6;
+  }
+
+  /* Layer 3 Class Accent Ink Overrides in WoW Stone mode */
+  [data-surface='stone'][data-class-accent='death_knight'],
+  [data-surface='stone'] [data-class-accent='death_knight'] { --class-ink: #F97B8D; }
+  [data-surface='stone'][data-class-accent='demon_hunter'],
+  [data-surface='stone'] [data-class-accent='demon_hunter'] { --class-ink: #DB86F7; }
+  [data-surface='stone'][data-class-accent='druid'],
+  [data-surface='stone'] [data-class-accent='druid'] { --class-ink: #FF9A42; }
+  [data-surface='stone'][data-class-accent='evoker'],
+  [data-surface='stone'] [data-class-accent='evoker'] { --class-ink: #5ED4BD; }
+  [data-surface='stone'][data-class-accent='hunter'],
+  [data-surface='stone'] [data-class-accent='hunter'] { --class-ink: #B6DC82; }
+  [data-surface='stone'][data-class-accent='mage'],
+  [data-surface='stone'] [data-class-accent='mage'] { --class-ink: #5FD5F5; }
+  [data-surface='stone'][data-class-accent='monk'],
+  [data-surface='stone'] [data-class-accent='monk'] { --class-ink: #38F2A6; }
+  [data-surface='stone'][data-class-accent='paladin'],
+  [data-surface='stone'] [data-class-accent='paladin'] { --class-ink: #F79AC2; }
+  [data-surface='stone'][data-class-accent='priest'],
+  [data-surface='stone'] [data-class-accent='priest'] { --class-ink: #EDF2F8; }
+  [data-surface='stone'][data-class-accent='rogue'],
+  [data-surface='stone'] [data-class-accent='rogue'] { --class-ink: #FFF468; }
+  [data-surface='stone'][data-class-accent='shaman'],
+  [data-surface='stone'] [data-class-accent='shaman'] { --class-ink: #6BB8FF; }
+  [data-surface='stone'][data-class-accent='warlock'],
+  [data-surface='stone'] [data-class-accent='warlock'] { --class-ink: #ADAEFA; }
+  [data-surface='stone'][data-class-accent='warrior'],
+  [data-surface='stone'] [data-class-accent='warrior'] { --class-ink: #DDB68A; }
+}

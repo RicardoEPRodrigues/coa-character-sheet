@@ -1,0 +1,427 @@
+[
+  {
+    "id": "adept",
+    "name": "Adept",
+    "edition": "v2.0",
+    "extendedOnly": false,
+    "abilityOptions": [
+      "str",
+      "dex",
+      "wis"
+    ],
+    "featName": "Mystic Technique",
+    "skillProficiencies": [
+      "acrobatics",
+      "religion"
+    ],
+    "toolProficiencies": [
+      "Calligrapher's Supplies"
+    ],
+    "equipmentText": "Ability Scores: Strength, Dexterity, Wisdom Feat: Mystic Technique Skill Proficiencies: Acrobatics and Religion Tool Proficiency: Calligrapher's Supplies Equipment: Choose A or B: (A) Quarterstaff, Calligrapher's Supplies, Bedroll, Book (ancient teachings), Parchment (8 sheets), Robe, 12 GP; or (B) 50 GP",
+    "description": "You devoted yourself to a tradition that demands equal mastery of body and spirit. Perhaps you trained in a Pandaren monastery, studied the blade disciplines of the Burning Blade clan, or apprenticed under a shadow hunter who taught you that the spirit world is not so distant after all. The path was hard and the lessons were harder, but they left you with capabilities that go beyond simple fighting or simple faith.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1130,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "crusader",
+    "name": "Crusader",
+    "edition": "v2.0",
+    "extendedOnly": false,
+    "abilityOptions": [
+      "str",
+      "wis",
+      "cha"
+    ],
+    "featName": "Zealous Fervor",
+    "skillProficiencies": [
+      "intimidation",
+      "religion"
+    ],
+    "toolProficiencies": [
+      "Gaming Set (choice)"
+    ],
+    "equipmentText": "Ability Scores: Strength, Wisdom, Charisma Feat: Zealous Fervor Skill Proficiencies: Intimidation and Religion Tool Proficiency: Choose one kind of Gaming Set Equipment: Choose A or B: (A) Mace, Holy Symbol, Gaming Set (same as above), Healer's Kit, Bedroll, Tent, Traveler's Clothes, 29 GP; or (B) 50 GP",
+    "description": "You swore yourself to a holy order, and its cause became your own. Perhaps you tended the wounded of the Argent Crusade, kept vigil with the Army of the Light in its endless war against the Burning Legion, or served the Zandalari prelates in the temples of Zuldazar. Whether you fought on the front lines, preached to the ranks, or scouted ahead of the march, you learned what devotion demands, and what it can accomplish when many believe as one.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1134,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "cultist",
+    "name": "Cultist",
+    "edition": "v2.0",
+    "extendedOnly": false,
+    "abilityOptions": [
+      "int",
+      "wis",
+      "cha"
+    ],
+    "featName": "Dark Accord",
+    "skillProficiencies": [
+      "arcana",
+      "deception"
+    ],
+    "toolProficiencies": [
+      "Alchemist's Supplies"
+    ],
+    "equipmentText": "Ability Scores: Intelligence, Wisdom, Charisma Feat: Dark Accord Skill Proficiencies: Arcana and Deception Tool Proficiency: Alchemist's Supplies Equipment: Choose A or B: (A) Dagger, Book (forbidden lore), Healer's Kit, Parchment (10 sheets), Robe, 16 GP; or (B) 50 GP",
+    "description": "You were drawn into something dark, such as the Twilight Hammer and its Old God whispers, the Burning Legion's network of mortal servants, or the fanatical inner circles of the Scarlet Crusade. You believed, or told yourself you believed, until the moment you couldn't anymore. You carry the knowledge of what you were part of, and the difficult question of what to do with it.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1148,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "explorer",
+    "name": "Explorer",
+    "edition": "v2.0",
+    "extendedOnly": false,
+    "abilityOptions": [
+      "dex",
+      "int",
+      "wis"
+    ],
+    "featName": "Dungeon Delver",
+    "skillProficiencies": [
+      "history",
+      "investigation"
+    ],
+    "toolProficiencies": [
+      "Cartographer's Tools"
+    ],
+    "equipmentText": "Ability Scores: Dexterity, Intelligence, Wisdom Feat: Dungeon Delver Skill Proficiencies: History and Investigation Tool Proficiency: Cartographer's Tools Equipment: Choose A or B: (A) Cartographer's Tools, Bullseye Lantern, Map, Map or Scroll Case, Shovel, Tent, Traveler's Clothes, 17 GP; or (B) 50 GP",
+    "description": "Ruins, relics, and the secrets buried beneath Azeroth's surface have always called to you. Whether you ran errands for the Explorers' League in Ironforge, mapped the forgotten tombs of Uldum, or catalogued artifacts pulled from the ruins of ancient troll empires, you have learned that this world is far older and stranger than most people ever realize. You have come home from every expedition with more questions than answers, and you wouldn't have it any other way.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1152,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "outsider",
+    "name": "Outsider",
+    "edition": "v1.9",
+    "extendedOnly": false,
+    "abilityOptions": [
+      "con",
+      "wis",
+      "cha"
+    ],
+    "featName": "Dual Heritage",
+    "skillProficiencies": [
+      "insight",
+      "perception"
+    ],
+    "toolProficiencies": [
+      "Gaming Set (choice)"
+    ],
+    "equipmentText": "Ability Scores: Constitution, Wisdom, Charisma Feat: Dual Heritage Skill Proficiencies: Insight and Perception Tool Proficiency: Choose one kind of Gaming Set Equipment: Choose A or B: (A) Dagger, Shortbow, 20 Arrows, Gaming Set (same as above), Bedroll, Tent, Traveler's Clothes, 16 GP; or (B) 50 GP",
+    "description": "You have always existed between two worlds. Perhaps you were raised among a people not your own, carry the heritage of two cultures that rarely mix, or were transformed by corruption, undeath, or fel power in ways that set you apart from who you once were. Whatever the cause, you know what it means to be looked at sideways, and you have learned things about people and the world that those who always belonged never had reason to discover.",
+    "source": {
+      "book": "Champions of Azeroth - Adventurer_s Guide.md",
+      "line": 535,
+      "edition": "v1.9"
+    }
+  },
+  {
+    "id": "acolyte",
+    "name": "Acolyte (5e SRD)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "insight",
+      "religion"
+    ],
+    "toolProficiencies": [],
+    "languageChoices": 2,
+    "equipmentText": "A holy symbol, prayer book, 5 sticks of incense, vestments, common clothes, and 15 gp.",
+    "featureName": "Shelter of the Faithful",
+    "featureDescription": "You and companions can receive free healing and care at temples sharing your faith.",
+    "description": "You have spent your life in the service of a temple to a specific god or cosmic force (such as the Holy Light, Elune, or the Loa).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "soldier",
+    "name": "Soldier (5e SRD)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "athletics",
+      "intimidation"
+    ],
+    "toolProficiencies": [
+      "One gaming set",
+      "Vehicles (land)"
+    ],
+    "equipmentText": "An insignia of rank, a trophy from a fallen enemy, bone dice or deck of cards, common clothes, and 10 gp.",
+    "featureName": "Military Rank",
+    "featureDescription": "Soldiers loyal to your faction military organization recognize your authority and grant access to friendly encampments.",
+    "description": "War has been your life—whether in the Stormwind Army, Kor'kron Guard, or Argent Crusade.",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "outlander",
+    "name": "Outlander (5e SRD)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "athletics",
+      "survival"
+    ],
+    "toolProficiencies": [
+      "One musical instrument"
+    ],
+    "languageChoices": 1,
+    "equipmentText": "A staff, hunting trap, trophy from an animal, traveler's clothes, and 10 gp.",
+    "featureName": "Wanderer",
+    "featureDescription": "Excellent memory for maps and geography; can find food and fresh water for yourself and up to five others each day.",
+    "description": "You grew up in the wilds—from Ashenvale and Mulgore to the Barrens or Grizzly Hills.",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "sage",
+    "name": "Sage (5e SRD)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "arcana",
+      "history"
+    ],
+    "toolProficiencies": [],
+    "languageChoices": 2,
+    "equipmentText": "A bottle of black ink, quill, small knife, letter from a dead colleague, common clothes, and 10 gp.",
+    "featureName": "Researcher",
+    "featureDescription": "When attempting to learn lore, you often know where and from whom you can obtain the information.",
+    "description": "You spent years learning the lore of the multiverse in Dalaran, Silvermoon, or Ironforge archives.",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "criminal",
+    "name": "Criminal (5e SRD)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "deception",
+      "stealth"
+    ],
+    "toolProficiencies": [
+      "One gaming set",
+      "Thieves' tools"
+    ],
+    "equipmentText": "A crowbar, dark common clothes with hood, and 15 gp.",
+    "featureName": "Criminal Contact",
+    "featureDescription": "You have a reliable and trustworthy contact who acts as your liaison to a network of other criminals (SI:7, Defias, or Shattered Hand).",
+    "description": "You are an experienced criminal with a history of breaking the law.",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "noble",
+    "name": "Noble (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "history",
+      "persuasion"
+    ],
+    "toolProficiencies": [
+      "One gaming set"
+    ],
+    "languageChoices": 1,
+    "equipmentText": "A set of fine clothes, a signet ring, a scroll of pedigree, and 25 gp.",
+    "featureName": "Position of Privilege",
+    "featureDescription": "Thanks to your noble birth, people are inclined to think the best of you. You are welcome in high society across Azeroth's capitals, and commoners make every effort to accommodate you.",
+    "description": "You understand wealth, power, and privilege—whether of House Wrynn, Silvermoon nobility, or Kul Tiran admiralty.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "charlatan",
+    "name": "Charlatan (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "deception",
+      "sleight_of_hand"
+    ],
+    "toolProficiencies": [
+      "Disguise kit",
+      "Forgery kit"
+    ],
+    "equipmentText": "A set of fine clothes, a disguise kit, tools of the con of your choice, and 15 gp.",
+    "featureName": "False Identity",
+    "featureDescription": "You have created a second identity that includes documentation, established acquaintances, and disguises that allow you to assume that persona.",
+    "description": "You have always had a way with people, knowing what makes them tick and thriving on fast talk and clever cons.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "entertainer",
+    "name": "Entertainer (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "acrobatics",
+      "performance"
+    ],
+    "toolProficiencies": [
+      "Disguise kit",
+      "One musical instrument"
+    ],
+    "equipmentText": "A musical instrument (one of your choice), the favor of an admirer, a costume, and 15 gp.",
+    "featureName": "By Popular Demand",
+    "featureDescription": "You can always find a place to perform in any inn, tavern, or city plaza, receiving free lodging and food of a modest or comfortable standard in return.",
+    "description": "You thrive in front of an audience—at Darkmoon Faire stages, tavern hearthfires, or grand festivals.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "folk_hero",
+    "name": "Folk Hero (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "animal_handling",
+      "survival"
+    ],
+    "toolProficiencies": [
+      "One type of artisan's tools",
+      "Vehicles (land)"
+    ],
+    "equipmentText": "A set of artisan's tools (one of your choice), a shovel, an iron pot, a set of common clothes, and 10 gp.",
+    "featureName": "Rustic Hospitality",
+    "featureDescription": "Since you come from the ranks of the common folk, you fit in among them with ease and can find a place to hide, rest, or recuperate among commoners.",
+    "description": "You come from a humble social rank, yet destiny called you to stand against raiders, monsters, or tyranny on Azeroth's frontiers.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "guild_artisan",
+    "name": "Guild Artisan (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "insight",
+      "persuasion"
+    ],
+    "toolProficiencies": [
+      "One type of artisan's tools"
+    ],
+    "languageChoices": 1,
+    "equipmentText": "A set of artisan's tools (one of your choice), a letter of introduction from your guild, a set of traveler's clothes, and 15 gp.",
+    "featureName": "Guild Membership",
+    "featureDescription": "Your guild offers lodging, food, and legal or commercial support when in towns with a guildhall, in exchange for modest monthly dues (5 gp).",
+    "description": "You are a skilled member of an artisans' guild—smiths of Ironforge, jewelcrafters of Silvermoon, or engineers of Gadgetzan.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "hermit",
+    "name": "Hermit (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "medicine",
+      "religion"
+    ],
+    "toolProficiencies": [
+      "Herbalism kit"
+    ],
+    "languageChoices": 1,
+    "equipmentText": "A scroll case stuffed with notes from your studies or prayers, a winter blanket, a set of common clothes, an herbalism kit, and 5 gp.",
+    "featureName": "Discovery",
+    "featureDescription": "The quiet seclusion of your extended hermitage gave you access to a unique and powerful discovery about Azeroth's cosmic forces, history, or hidden places.",
+    "description": "You lived in seclusion—in a mountain monastery, druid glade, or remote shrine—for a formative part of your life.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "sailor",
+    "name": "Sailor (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "athletics",
+      "perception"
+    ],
+    "toolProficiencies": [
+      "Navigator's tools",
+      "Vehicles (water)"
+    ],
+    "equipmentText": "A belaying pin (club), 50 feet of silk rope, a lucky charm, a set of common clothes, and 10 gp.",
+    "featureName": "Ship's Passage",
+    "featureDescription": "When you need to, you can secure free passage on a sailing ship for yourself and your adventuring companions in exchange for pitching in as crew.",
+    "description": "You sailed on a seagoing vessel across the Great Sea—serving Kul Tiran fleets, Booty Bay merchantmen, or goblin zeppelin-barges.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "urchin",
+    "name": "Urchin (5e Classic)",
+    "edition": "srd5e",
+    "extendedOnly": false,
+    "skillProficiencies": [
+      "sleight_of_hand",
+      "stealth"
+    ],
+    "toolProficiencies": [
+      "Disguise kit",
+      "Thieves' tools"
+    ],
+    "equipmentText": "A small knife, a map of the city you grew up in, a pet mouse, a token to remember your parents by, a set of common clothes, and 10 gp.",
+    "featureName": "City Secrets",
+    "featureDescription": "You know the secret patterns and flow to cities and can find passages through urban sprawl that others would miss, traveling twice as fast between city locations.",
+    "description": "You grew up on the streets alone, orphaned, and poor in the alleys of Stormwind, Orgrimmar, or Undercity.",
+    "source": {
+      "book": "5e PHB Classic",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  }
+]

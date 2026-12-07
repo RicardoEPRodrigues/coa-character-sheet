@@ -1,0 +1,3264 @@
+{
+  "races": [
+    {
+      "id": "human",
+      "name": "Human",
+      "edition": "v1.0",
+      "defaultFaction": "alliance",
+      "availableFactions": [
+        "alliance",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "languages": [
+        "common"
+      ],
+      "extraLanguageChoices": 1,
+      "asi": {
+        "choices": [
+          {
+            "count": 3,
+            "amount": 1,
+            "distinct": true
+          }
+        ],
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "human_spirit",
+          "name": "Human Spirit",
+          "description": "When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "stormwind_human",
+          "name": "Stormwind Human",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "fixed": {
+              "cha": 1
+            },
+            "supportsTashaCustom": true
+          },
+          "extraLanguageChoices": 1,
+          "traits": [
+            {
+              "id": "industrious",
+              "name": "Industrious",
+              "description": "You gain proficiency with one tool profiency of your choice."
+            },
+            {
+              "id": "diplomacy",
+              "name": "Diplomacy",
+              "description": "You gain proficiency with two of the following skills of your choice: Deception, History, Insight, Intimidation, and Persuasion. You can also speak, read, and write one extra language of your choice."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 134,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "dalaran_human",
+          "name": "Dalaran Human",
+          "edition": "v1.0",
+          "factions": [
+            "alliance",
+            "neutral"
+          ],
+          "asi": {
+            "fixed": {
+              "int": 1
+            },
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "learned",
+              "name": "Learned",
+              "description": "You gain proficiency in one of the following skills of your choice: Arcana, History, Nature, and Religion."
+            },
+            {
+              "id": "elementary_spellcasting",
+              "name": "Elementary Spellcasting",
+              "description": "You know the prestidigitation cantrip. You also choose two 1st-level mage spells with the ritual tag. You can cast these spells as rituals, or using any spell slots you have. Intelligence is your spellcasting ability for these spells Despite its inhospitable nature, some races have managed to survive---even thrive---in the icy wastes of Northrend. The taunka are relatives to the tauren who have adapted to the harsh environment in Northrend, and forcibly bend nature and the elements to their will in order to survive. The frostborn dwarves reside in the Storm Peaks, having once served the titanic keeper Thorim, and have recently befriended members of the Explorers' League. And the Drakkari tribe of ice trolls have created a mighty civilization in Zul'Drak, though they now turn to desperate and dark measures to protect their home from the growing threat of the Scourge. The frostborn subrace can be used for these races, or any race especially adapted to the cold and ice. The frostborn subrace can be applied to any race that has a subrace, and replaces that race's existing subrace options."
+            },
+            {
+              "id": "winter_lore",
+              "name": "Winter Lore",
+              "description": "You gain proficiency with one of the following skills of your choice: Athletics, Nature, Perception, and Survival."
+            },
+            {
+              "id": "tundra_walker",
+              "name": "Tundra Walker",
+              "description": "You have resistance to cold damage, and are naturally adapted to cold climates, as described in chapter 5 of the Dungeon Master's Guide. In addition, moving through difficult terrain related to ice, snow, or extreme cold costs you no extra movement."
+            },
+            {
+              "id": "big_game_hunter",
+              "name": "Big Game Hunter",
+              "description": "You are trained in fighting the colossal beasts and monsters of Northrend, When you damage a creature with an attack or a spell and the creature's size is larger than yours, you can cause the attack or spell to deal extra damage to the creature. The extra damage equals your level. Once you use this trait, you can't use it again until you finish a short or long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Northrend.md",
+            "line": 92,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "alterac_human",
+          "name": "Alterac Human",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "cha": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "alteraci_guile",
+              "name": "Alteraci Guile",
+              "description": "You gain the Alert or Lucky Origin feat."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 817,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "gilneas_human",
+          "name": "Gilneas Human",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "cha": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "gilnean_cunning",
+              "name": "Gilnean Cunning",
+              "description": "You gain the Alert or Savage Attacker Origin feat."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 835,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "kul_tiras_human",
+          "name": "Kul Tiras Human",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "cha": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "kul_tiran_vitality",
+              "name": "Kul Tiran Vitality",
+              "description": "You gain the Magic Initiate (Druid) or Tough Origin feat."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 841,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "lordaeron_human",
+          "name": "Lordaeron Human",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "cha": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "lordaeronian_faith",
+              "name": "Lordaeronian Faith",
+              "description": "You gain the Healer or Magic Initiate (Cleric) Origin feat."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 849,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "stromgarde_human",
+          "name": "Stromgarde Human",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "cha": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "stromgardian_fortitude",
+              "name": "Stromgardian Fortitude",
+              "description": "You gain the Savage Attacker or Tough Origin feat."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 861,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "arathi_human",
+          "name": "Arathi Empire Human",
+          "edition": "v2.0",
+          "extendedOnly": true,
+          "factions": [
+            "alliance",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "str": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "arathi_heritage",
+              "name": "Arathi Heritage",
+              "description": "##### Human Kingdoms Recommended | Kingdom | Known For | Origin Feats | | --- | --- | --- | | Alterac | Cunning, ambition, and a legacy of treachery | Alert or Lucky | | Arathi | Devotion, vigilance, and | Arathi Heritage or | | Empire | the Sacred Flame | Zealous Fervor | | Dalaran | Scholarship, arcane | Magic Initiate | | | mastery, and the Kirin Tor | (Wizard) or Skilled | | Gilneas | Independence, self- | Alert or Savage | | | reliance, and the Greymane Wall | Attacker | | Kul Tiras | Seafaring, hardiness, and | Child of the Sea or | | | a legendary navy | Tough | | Lordaeron | Faith, endurance, and the | Healer or Magic | | | ashes of a fallen kingdom | Initiate (Cleric) | | Stormwind | Courage, resilience, and | Lucky or Will to | | | the heart of the Alliance | Survive | | Stromgarde | Martial pride, fortitude, | Tough or Will to | | | and the legacy of Arathor | Survive | Feat in this expansion (see \"Feats of Legend\") D&D: World of Warcraft feat 36 --- ## Page 37"
+            }
+          ],
+          "source": {
+            "book": "CoA_ Medivh_s Codex of Champions.md",
+            "line": 1230,
+            "edition": "v2.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 130,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "edition": "v1.0",
+      "defaultFaction": "alliance",
+      "availableFactions": [
+        "alliance",
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 25,
+      "heavyArmorSpeedPenaltyImmune": true,
+      "darkvision": 60,
+      "languages": [
+        "common",
+        "dwarvish"
+      ],
+      "asi": {
+        "fixed": {
+          "con": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "earthen_ancestry",
+          "name": "Earthen Ancestry",
+          "description": "You have advantage on saving throws against transmutation magic, as well as spells or effects that would alter your form."
+        },
+        {
+          "id": "stonecunning",
+          "name": "Stonecunning",
+          "description": "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "bronzebeard_dwarf",
+          "name": "Bronzebeard Dwarf",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "resistances": [
+            "cold"
+          ],
+          "traits": [
+            {
+              "id": "frost_resistance",
+              "name": "Frost Resistance",
+              "description": "You have resistance to cold damage, and are naturally adapted to cold climates, as described in chapter 5 of the Dungeon Master's Guide."
+            },
+            {
+              "id": "tool_proficiency",
+              "name": "Tool Proficiency",
+              "description": "You gain proficiency with the artisan's tools of your choice: smith's tools or mason's tools."
+            },
+            {
+              "id": "stoneform",
+              "name": "Stoneform",
+              "description": "You can channel your Earthen heritage to temporarily harden your skin and shrug off injury. When you take damage, you can use your reaction to gain resistance to bludgeoning, piercing, and slashing damage until the beginning of your next turn. After you use this trait, you can't use it again until you finish a long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 148,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "dark_iron_dwarf",
+          "name": "Dark Iron Dwarf",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "int"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "str": 1
+            }
+          },
+          "resistances": [
+            "fire"
+          ],
+          "traits": [
+            {
+              "id": "fire_resistance",
+              "name": "Fire Resistance",
+              "description": "You have Resistance to Fire damage."
+            },
+            {
+              "id": "fireblood",
+              "name": "Fireblood",
+              "description": "As a Bonus Action, you can end the Charmed, Frightened, and Poisoned conditions on yourself. You also gain a number of Temporary Hit Points equal to 1d6 + your Proficiency Bonus. You can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 665,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "earthen_dwarf",
+          "name": "Earthen Dwarf",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance",
+            "horde",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "str": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "azerite_surge",
+              "name": "Azerite Surge",
+              "description": "When you take the Attack action on your turn, you can replace one of your attacks with a burst of titanic power in a 15-foot Cone. Roll 1d6. You and each ally in the area gain that many Temporary Hit Points. Each enemy in the area must make a Dexterity saving throw (DC = 8 + your Constitution modifier + your Proficiency Bonus). It takes Force damage equal to the amount rolled on a failed save, or half as much damage on a successful save. The amount you roll increases by 1d6 when you reach character levels 5 (2d6), 11 (3d6), and 17 (4d6). You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+            },
+            {
+              "id": "titan_wrought_frame",
+              "name": "Titan-Wrought Frame",
+              "description": "Any Bludgeoning, Piercing, and Slashing damage you take from attacks is reduced by 1."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 671,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "wildhammer_dwarf",
+          "name": "Wildhammer Dwarf",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "wis": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "stormcaller",
+              "name": "Stormcaller",
+              "description": "You know the Thunderclap cantrip. When you reach character level 3, you learn the Thunder Wave spell, and when you reach character level 5, you learn the Gust of Wind spell. You always have these spells prepared. You can cast each of these spells once without a spell slot or Material components, and you regain the ability to cast them in this way when you finish a Long Rest. You can also cast either of those spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (chosen when you select this heritage)."
+            },
+            {
+              "id": "windrider",
+              "name": "Windrider",
+              "description": "You gain proficiency with the Animal Handling, Athletics, Nature, or Survival skill."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 677,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "frostborn_clan_dwarf",
+          "name": "Frostborn Clan Dwarf",
+          "edition": "v2.0",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "con"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "str": 1
+            }
+          },
+          "resistances": [
+            "cold"
+          ],
+          "traits": [
+            {
+              "id": "rime_armor",
+              "name": "Frostborn Clan (Rime Armor)",
+              "description": "##### Dwarf Clans your wings to take to the air. While you're in your Clan Resilience Bonus Action natural form, you can take a action to give yourself a Fly Speed equal to twice your Speed until the end of your next turn. | Bronzebeard | Resistance to | Stoneform. Until the start of | | --- | --- | --- | | | Poison damage, | your next turn, any | | | and Advantage | Bludgeoning, Piercing, or | | | on saving | Slashing damage you take | | | throws to avoid | from attacks is reduced by an | | | or end the | amount equal to your | | | Poisoned condition. | Proficiency Bonus. | | Dark Iron | Resistance to | Fireblood. You gain Temporary | | | Fire damage, | Hit Points equal to your | | | and Advantage | Proficiency Bonus, and you | | | on saving | can end one of the following | | | throws to avoid | conditions on yourself: | | | or end the | Charmed, Frightened, or | | | Charmed condition. | Poisoned. | | Frostborn | Resistance to | Rime Armor. You gain | | | Cold damage, | Temporary Hit Points equal | | | and Advantage | to your Proficiency Bonus. | | | on saving | Until the end of your next | | | throws to avoid | turn, a creature that hits you | | | the Prone | with a melee attack roll takes | | | condition. | Cold damage equal to your | Proficiency Bonus, and its Speed is reduced by 10 feet until the start of its next turn. | Wildhammer Resistance to | Windrider. For 10 minutes, | | --- | --- | | Lightning | you have Resistance to | | damage, and | damage from falling, and | | Advantage on | once on each of your turns, | | saving throws to | you can jump up to 30 feet by | | avoid or end the | spending 10 feet of | | Frightened | movement. | condition."
+            }
+          ],
+          "source": {
+            "book": "CoA_ Medivh_s Codex of Champions.md",
+            "line": 1174,
+            "edition": "v2.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 144,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "night_elf",
+      "name": "Night Elf",
+      "edition": "v1.0",
+      "defaultFaction": "alliance",
+      "availableFactions": [
+        "alliance",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "darkvision": 60,
+      "ultravision": 60,
+      "languages": [
+        "common",
+        "darnassian"
+      ],
+      "asi": {
+        "fixed": {
+          "dex": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "ultravision",
+          "name": "Ultravision",
+          "description": "Night elves are blessed by the moon goddess Elune, and can see as well in darkness as in daylight. You can see in dim light and darkness within 60 feet of you as if it were bright light. You can't discern color in darkness, only shades of gray. Ultravision is treated as darkvision for the purposes of other features and traits that refer to darkvision."
+        },
+        {
+          "id": "shadowmeld",
+          "name": "Shadowmeld",
+          "description": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "darnassus_night_elf",
+          "name": "Darnassus Night Elf",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "wis",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 5,
+          "resistances": [
+            "poison"
+          ],
+          "traits": [
+            {
+              "id": "quickness",
+              "name": "Quickness",
+              "description": "Your base walking speed increases by 5 feet."
+            },
+            {
+              "id": "nature_resistance",
+              "name": "Nature Resistance",
+              "description": "You have advantage on saving throws against poison, and you have resistance against poison damage."
+            },
+            {
+              "id": "natural_affinity",
+              "name": "Natural Affinity",
+              "description": "You gain proficiency with one of the following skills of your choice: Animal Handling, Nature, Perception, Stealth, and Survival."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 162,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 158,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "gnome",
+      "name": "Gnome",
+      "edition": "v1.0",
+      "defaultFaction": "alliance",
+      "availableFactions": [
+        "alliance"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Small",
+      "baseSpeed": 25,
+      "languages": [
+        "common",
+        "gnomish"
+      ],
+      "asi": {
+        "fixed": {
+          "int": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "gnome_cunning",
+          "name": "Gnome Cunning",
+          "description": "You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic."
+        },
+        {
+          "id": "engineers_lore",
+          "name": "Engineer's Lore",
+          "description": "Whenever you make an Intelligence (History) check related to magic items, alchemical objects, or technological devices, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "gnomeregan_gnome",
+          "name": "Gnomeregan Gnome",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "tool_proficiency",
+              "name": "Tool Proficiency",
+              "description": "You gain proficiency with the artisan's tools of your choice: alchemist's supplies or tinker's tools."
+            },
+            {
+              "id": "escape_artist",
+              "name": "Escape Artist",
+              "description": "You can take the Disengage action as a bonus action on each of your turns. You also have advantage on rolls made to avoid being grappled or restrained, or to escape from those conditions."
+            },
+            {
+              "id": "expansive_mind",
+              "name": "Expansive Mind",
+              "description": "You can add half your proficiency bonus, rounded down, to any Intelligence check you make that doesn't already include your proficiency bonus."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 176,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "mechagnome",
+          "name": "Mechagnome",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "con"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "con": 1
+            }
+          },
+          "resistances": [
+            "poison"
+          ],
+          "traits": [
+            {
+              "id": "mastercraft",
+              "name": "Mastercraft",
+              "description": "You gain proficiency with Thieves' Tools. In addition, your mechanized body can function as any tool with which you are proficient."
+            },
+            {
+              "id": "mechanized",
+              "name": "Mechanized",
+              "description": "You have Resistance to Poison damage and Advantage on saving throws you make to avoid or end the Paralyzed and Poisoned conditions. When you take a Long Rest, you spend at least 6 hours in an inactive, motionless state, instead of sleeping. In this state, you appear inert, but you remain conscious."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 747,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 172,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "edition": "v1.0",
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "languages": [
+        "orcish"
+      ],
+      "extraLanguageChoices": 1,
+      "asi": {
+        "fixed": {
+          "str": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "hardiness",
+          "name": "Hardiness",
+          "description": "Whenever you would gain levels of exhaustion, you can reduce the number of levels gained by one. After you use this trait, you can't use it again until you finish a long rest."
+        },
+        {
+          "id": "relentless_endurance",
+          "name": "Relentless Endurance",
+          "description": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "durotar_orc",
+          "name": "Durotar Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "con",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "blood_fury",
+              "name": "Blood Fury",
+              "description": "Starting at 3rd level, you can use your action to give into your bloodlust. When you do so, other creatures within 10 feet of you that you can see you must each succeed on a Charisma saving throw (DC 8 + your proficiency bonus + your Strength or Charisma modifier) or become frightened of you until the end of your next turn. Your transformation lasts for 1 minute or until you end it as a bonus action. During it, once on each of your turns, you can deal extra damage to one target when you deal damage to it with an attack or a spell. The extra damage equals your level. Once you use this trait, you can't use it again until you finish a long rest."
+            },
+            {
+              "id": "rugged_survivalist",
+              "name": "Rugged Survivalist",
+              "description": "You gain proficiency with one of the following skills of your choice: Animal Handling, Athletics, Intimidation, and Survival."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 194,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "blackrock_orc",
+          "name": "Blackrock Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "con",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "blackrock_training",
+              "name": "Blackrock Training",
+              "description": "You have proficiency with light and medium armor. You also gain proficiency with smith's tools or one weapon of your choice."
+            },
+            {
+              "id": "blessing_of_blackrock",
+              "name": "Blessing of Blackrock",
+              "description": "Starting at 3rd level, at the end of a long rest, you can touch one nonmagical object that is a suit of armor or a simple or martial melee weapon. The item must be primarily composed of metal. Until the end of your next long rest or until you die, the object becomes a magic item, granting a +1 bonus to AC if it's armor or a +1 bonus to attack and damage rolls if it's a weapon. Once you use this feature, you can't use it again until you finish a long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 58,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "bleeding_hollow_orc",
+          "name": "Bleeding Hollow Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "bleeding_hollow_training",
+              "name": "Bleeding Hollow Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Intimidation, Nature, Stealth, and Survival."
+            },
+            {
+              "id": "fatalistic",
+              "name": "Fatalistic",
+              "description": "You have advantage on saving throws against being frightened."
+            },
+            {
+              "id": "blood_magic",
+              "name": "Blood Magic",
+              "description": "You can cast the cause fear spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 3rd level, you can also cast the phantasmal force spell once with this trait and regain the ability to do so when you finish a long rest. You can also cast these spells using any spells slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (chosen when you select this subrace)."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 62,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "bonechewer_orc",
+          "name": "Bonechewer Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "bleeding_hollow_training",
+              "name": "Bleeding Hollow Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Intimidation, Nature, Stealth, and Survival."
+            },
+            {
+              "id": "blood_magic",
+              "name": "Blood Magic",
+              "description": "You can cast the cause fear spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 3rd level, you can also cast the phantasmal force spell once with this trait and regain the ability to do so when you finish a long rest. You can also cast these spells using any spells slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (chosen when you select this subrace)."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 68,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "burning_blade_orc",
+          "name": "Burning Blade Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "con",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [
+            "fire"
+          ],
+          "traits": [
+            {
+              "id": "burning_blade_training",
+              "name": "Burning Blade Training",
+              "description": "You have proficiency with the scimitar, longsword, greatsword, and glaive."
+            },
+            {
+              "id": "fire_resistance",
+              "name": "Fire Resistance",
+              "description": "You have resistance to fire damage."
+            },
+            {
+              "id": "secrets_of_the_flame",
+              "name": "Secrets of the Flame",
+              "description": "You can cast the searing smite spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 3rd level, you can also cast the blur spell once with this trait and regain the ability to do so when you finish a long rest. You can also cast these spells using any spells slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (chosen when you select this subrace)."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 80,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "dragonmaw_orc",
+          "name": "Dragonmaw Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "str": 1
+            }
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "dragonmaw_training",
+              "name": "Dragonmaw Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Animal Handling, Athletics, Intimidation, and Survival."
+            },
+            {
+              "id": "fearless",
+              "name": "Fearless",
+              "description": "You have advantage on saving throws against being frightened."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 84,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "frostwolf_orc",
+          "name": "Frostwolf Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "con",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "frostwolf_training",
+              "name": "Frostwolf Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Animal Handling, Athletics, Nature, and Survival."
+            },
+            {
+              "id": "frostwolf_companion",
+              "name": "Frostwolf Companion",
+              "description": "You have a sworn frostwolf companion. It is friendly to you and your companions, and it obeys your commands. See this creature's game statistics in the Frostwolf Companion stat block. Skills Athletics +2 plus PB, Perception +2 plus PB Damage Resistance cold Senses passive Perception 12 + PB Languages understands the languages you speak Challenge — Proficiency Bonus (PB) equals your bonus Keen Hearing and Smell. The frostwolf has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+            },
+            {
+              "id": "frostwolf_bond",
+              "name": "Frostwolf Bond",
+              "description": "The frostwolf has advantage on attack rolls against creatures within 5 feet of its master, provided its master isn't incapacitated. Similarly, the frostwolf's master has advantage on attack rolls against creatures within 5 feet of the frostwolf, provided it isn't incapacitated."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 106,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "laughing_skull_orc",
+          "name": "Laughing Skull Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "laughing_skull_training",
+              "name": "Laughing Skull Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Nature, Perception, Stealth, and Survival."
+            },
+            {
+              "id": "stalker",
+              "name": "Stalker",
+              "description": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+            },
+            {
+              "id": "ambush",
+              "name": "Ambush",
+              "description": "If you surprise a creature and hit it with an attack on your first turn in combat, the attack deals an extra 1d6 damage to it. This extra damage increases by 1d6 whenever your proficiency bonus increases. Once you use this feature, you can't use it again until you finish a short or long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 126,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "shadowmoon_orc",
+          "name": "Shadowmoon Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "wis",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [
+            "necrotic"
+          ],
+          "traits": [
+            {
+              "id": "shadowmoon_training",
+              "name": "Shadowmoon Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Arcana, Insight, Nature, and Religion."
+            },
+            {
+              "id": "shadow_resistance",
+              "name": "Shadow Resistance",
+              "description": "You have resistance to necrotic damage."
+            },
+            {
+              "id": "mystic",
+              "name": "Mystic",
+              "description": "You can cast the augury spell once with this trait, requiring no material components, and regain the ability to do so when you finish a long rest. You can also cast this spell using any spells slots you have of the appropriate level."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 130,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "twilights_hammer_orc",
+          "name": "Twilight's Hammer Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "wis",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [
+            "psychic"
+          ],
+          "traits": [
+            {
+              "id": "shadow_resistance",
+              "name": "Shadow Resistance",
+              "description": "You have resistance to necrotic damage."
+            },
+            {
+              "id": "mystic",
+              "name": "Mystic",
+              "description": "You can cast the augury spell once with this trait, requiring no material components, and regain the ability to do so when you finish a long rest. You can also cast this spell using any spells slots you have of the appropriate level."
+            },
+            {
+              "id": "psychic_resistance",
+              "name": "Psychic Resistance",
+              "description": "Originally formed by the ogre mage Cho'gall and exiled pale orcs living underneath Oshu'gun, the Twilight's Hammer clan provided a home for those seduced by darkness and madness. To create an orc from the Twilight's Hammer clan, use the Shadowmoon Orc subrace, but replace the Shadowmoon Training trait with resistance to psychic damage."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 134,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "shattered_hand_orc",
+          "name": "Shattered Hand Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "con"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [
+            "poison"
+          ],
+          "traits": [
+            {
+              "id": "shattered_hand_training",
+              "name": "Shattered Hand Training",
+              "description": "You gain proficiency with either alchemist's supplies or the poisoner's kit."
+            },
+            {
+              "id": "poison_resistance",
+              "name": "Poison Resistance",
+              "description": "You have advantage on saving throws against poison, and you have resistance against poison damage."
+            },
+            {
+              "id": "ignore_pain",
+              "name": "Ignore Pain",
+              "description": "You can focus your resolve to shrug off injury. When you take damage, you can use your reaction to reduce the damage by 1d12 + half your level. After you use this trait, you can't use it again until you finish a short or long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 138,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "thunderlord_orc",
+          "name": "Thunderlord Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "con",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 0,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "thunderlord_training",
+              "name": "Thunderlord Training",
+              "description": "You gain proficiency with one of the following skills of your choice: Animal Handling, Athletics, Intimidation, and Survival."
+            },
+            {
+              "id": "pack_hunter",
+              "name": "Pack Hunter",
+              "description": "If you miss with an attack roll or fail an ability check or a saving throw, you can gain a bonus to the roll equal to the number of allies you can see within 30 feet of you (maximum bonus of +5). Once you use this trait, you can't use it again until you finish a short or long rest."
+            },
+            {
+              "id": "beast_tamer",
+              "name": "Beast Tamer",
+              "description": "You can cast the animal friendship spell once with this trait and regain the ability to do so when you finish a short or long rest. You can also cast this spell using any spells slots you have of the appropriate level. Strength, Wisdom, or Charisma is your spellcasting ability for this spell (chosen when you select this subrace)."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 142,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "warsong_orc",
+          "name": "Warsong Orc",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "con"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 5,
+          "resistances": [],
+          "traits": [
+            {
+              "id": "nomad",
+              "name": "Nomad",
+              "description": "Your base walking speed, and the base walking speed of a creature you have mounted, increases by 5 feet. You also have advantage on Constitution checks and saving throws to avoid exhaustion."
+            },
+            {
+              "id": "expert_rider",
+              "name": "Expert Rider",
+              "description": "The Warsong clan is known for its fearsome wolf riders. Mounting or dismounting a creature costs only 5 feet of movement. In addition, you have advantage on Dexterity saving throws to avoid falling off your mount."
+            },
+            {
+              "id": "warsong_battle_cry",
+              "name": "Warsong Battle Cry",
+              "description": "Starting at 3rd level, you can use your bonus action to unleash a fearsome battle cry that inspires your allies in combat. Up to ten other creatures of your choice within 60 feet of you that can hear you gain advantage on attack rolls and saving throws until the start of your next turn. A creature can't benefit from this feature again until it has finished a short or long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of the Clans.md",
+            "line": 154,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 190,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "undead",
+      "name": "Undead (Forsaken)",
+      "edition": "v1.0",
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid",
+        "Undead"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "darkvision": 60,
+      "languages": [
+        "orcish",
+        "gutterspeak"
+      ],
+      "asi": {
+        "fixed": {
+          "con": 1
+        },
+        "supportsTashaCustom": true
+      },
+      "resistances": [
+        "poison"
+      ],
+      "traits": [
+        {
+          "id": "undead_nature",
+          "name": "Undead Nature",
+          "description": "Your type is both humanoid and undead, meaning you are affected by any features or abilities that affect either of those types. For example, you can be targeted by hold person or affected by shackle undead. You also gain the following benefits: You have advantage on saving throws against disease and being poisoned, and you have resistance to poison damage. You have advantage on death saving throws. You don't need to eat, drink, or breathe. You don't need to sleep, and magic can't put you to sleep. You can finish a long rest in 4 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "undead_human",
+          "name": "Undead Human",
+          "edition": "v1.0",
+          "factions": [
+            "horde",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 3,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "the_human_spirit",
+              "name": "The Human Spirit",
+              "description": "When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 212,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 204,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "tauren",
+      "name": "Tauren",
+      "edition": "v1.0",
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "languages": [
+        "orcish",
+        "taur_ahe"
+      ],
+      "asi": {
+        "fixed": {
+          "con": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "brawn",
+          "name": "Brawn",
+          "description": "You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift."
+        },
+        {
+          "id": "horns",
+          "name": "Horns",
+          "description": "Your horns are natural weapons, which you can use to make unarmed strikes. They deal piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike."
+        },
+        {
+          "id": "hammering_horns",
+          "name": "Hammering Horns",
+          "description": "Immediately after you hit a creature with a melee attack as part of the Attack action on your turn, you can use a bonus action to attempt to shove that target with your horns. The target must be no more than one size larger than you and within 5 feet of you. Unless it succeeds on a Strength saving throw against a DC equal to 8 + your proficiency bonus + your Strength or Constitution modifier (your choice), you push it up to 10 feet away from you."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "mulgore_tauren",
+          "name": "Mulgore Tauren",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "hpPerLevelBonus": 1,
+          "traits": [
+            {
+              "id": "tool_proficiency",
+              "name": "Tool Proficiency",
+              "description": "You gain proficiency with either leatherworker's tools or the herbalism kit."
+            },
+            {
+              "id": "endurance",
+              "name": "Endurance",
+              "description": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+            },
+            {
+              "id": "war_stomp",
+              "name": "War Stomp",
+              "description": "You can cast earth tremor once, and regain the ability to do so when you finish a long rest. Strength or Constitution is your spellcasting ability for this spell. When you cast earth tremor with this feature, you add your level to its damage roll. You can also cast this spell using any spells slots you have."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 226,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "highmountain_tauren",
+          "name": "Highmountain Tauren",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "str": 1
+            }
+          },
+          "climbSpeed": "equal_to_walk",
+          "traits": [
+            {
+              "id": "bull_rush",
+              "name": "Bull Rush",
+              "description": "As a Bonus Action, you can immediately move up to your Speed, which doesn't count against your movement this turn. When you end this movement, one creature of your choice within 5 feet must succeed on a Strength saving throw (DC = 8 + your Constitution modifier + your Proficiency Bonus) or gain the Prone condition. If a creature is more than one size larger than you, it automatically succeeds on its saving throw. You can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+            },
+            {
+              "id": "mountaineer",
+              "name": "Mountaineer",
+              "description": "You have a Climb Speed equal to your Speed."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 1023,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 222,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "troll",
+      "name": "Troll",
+      "edition": "v1.0",
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "darkvision": 60,
+      "languages": [
+        "orcish",
+        "zandali"
+      ],
+      "asi": {
+        "fixed": {
+          "dex": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "regeneration",
+          "name": "Regeneration",
+          "description": "As a bonus action on your turn, you can spend one Hit Die to heal yourself. Roll the die, add your Constitution modifier, and regain a number of hit points equal to the total (minimum of 1). You are also able to naturally heal from grievous wounds, even regenerating lost limbs and organs. You heal such injuries after one full week of remaining above 1 hit point."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "jungle_troll",
+          "name": "Jungle Troll",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "wis",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 5,
+          "traits": [
+            {
+              "id": "da_voodoo_shuffle",
+              "name": "Da Voodoo Shuffle",
+              "description": "Your base walking speed increases by 5 feet, and moving through nonmagical difficult terrain costs you no extra movement."
+            },
+            {
+              "id": "headhunter",
+              "name": "Headhunter",
+              "description": "You gain proficiency with one of the following skills of your choice: Nature, Perception, Stealth, and Survival."
+            },
+            {
+              "id": "savage_attacks",
+              "name": "Savage Attacks",
+              "description": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth.md",
+            "line": 240,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "zandalari_troll",
+          "name": "Zandalari Troll",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "wis",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "wis": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "ancient_lore",
+              "name": "Ancient Lore",
+              "description": "You gain proficiency in the Animal Handling, History, Nature, or Religion skill."
+            },
+            {
+              "id": "embrace_of_the_loa",
+              "name": "Embrace of the Loa",
+              "description": "You can add a d4 to one attack roll, ability check, or saving throw you make, and you can do so after seeing the d20 roll but before the effects of the roll are resolved. You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 1057,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth.md",
+        "line": 236,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "worgen",
+      "name": "Worgen",
+      "edition": "v1.0",
+      "defaultFaction": "alliance",
+      "availableFactions": [
+        "alliance",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "languages": [
+        "common"
+      ],
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 2,
+            "from": [
+              "str",
+              "dex"
+            ]
+          }
+        ],
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "two_forms",
+          "name": "Two Forms",
+          "description": "As a bonus action, you can change between your native form and worgen form. While in worgen form, you gain several new traits, specified below."
+        },
+        {
+          "id": "natural_weapons",
+          "name": "Natural Weapons",
+          "description": "While in worgen form, you grow deadly claws and fangs. You have a climbing speed of 20 feet. In addition, your claws and bite are natural weapons, which you can use to make unarmed strikes. You can use Strength or Dexterity for attack and damage rolls when you make a weapon attack with them, and they deal piercing or slashing damage equal to 1d4 + your ability modifier, instead of the bludgeoning damage normal for an unarmed strike."
+        },
+        {
+          "id": "darkflight",
+          "name": "Darkflight",
+          "description": "While in worgen form, when you move on your turn in combat, you can double your speed until the end of the turn. Once you use this trait, you can't use it again until you move 0 feet on one of your turns."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "human_worgen",
+          "name": "Human Worgen",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "maxTotalRacial": 2
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "extraLanguageChoices": 1,
+          "resistances": [
+            "necrotic"
+          ],
+          "traits": [
+            {
+              "id": "tradesman",
+              "name": "Tradesman",
+              "description": "You gain proficiency in one skill and one artisan's tool of your choice."
+            },
+            {
+              "id": "cursed_blood",
+              "name": "Cursed Blood",
+              "description": "You have advantage on saving throws against poison and disease, and you have resistance to necrotic damage. If you die, you can't be raised as an undead creature except by exceptionally powerful methods, such as necromantic spells higher than 5th level."
+            },
+            {
+              "id": "viciousness",
+              "name": "Viciousness",
+              "description": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+            },
+            {
+              "id": "extra_language",
+              "name": "Extra Language",
+              "description": "You can speak, read, and write one extra language of your choice. Long ago, amid a brutal war between the night elves and the demonic satyrs in Kalimdor, a group of druids practiced a powerful yet unwieldy form that embodied the fury of the wolf Ancient, Goldrinn. Attempts to control the rage of this form transformed the druids into worgen: bestial humanoids enslaved by their own primal instincts. Blinded by allconsuming rage, the druids tore through friend and foe alike during battle with the satyrs, even spreading their condition through a virulent curse. Desperate to stanch the affliction's spread, the night elf worgen were banished to sleep within the Emerald Dream for all eternity. Now you have awaken--- how did this happen, and what will you do now?"
+            },
+            {
+              "id": "ultravision",
+              "name": "Ultravision",
+              "description": "You can see in dim light and darkness within 60 feet of you as if it were bright light. You can't discern color in darkness, only shades of gray. Ultravision is treated as darkvision for the purposes of other features and traits that refer to darkvision. While in worgen form, the range of your ultravision increases to 120 feet."
+            },
+            {
+              "id": "shadowmeld",
+              "name": "Shadowmeld",
+              "description": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+            },
+            {
+              "id": "quickness",
+              "name": "Quickness",
+              "description": "Your base walking speed increases by 5 feet."
+            },
+            {
+              "id": "untamed_fury",
+              "name": "Untamed Fury",
+              "description": "You have advantage on saving throws against being charmed, frightened, or paralyzed."
+            },
+            {
+              "id": "extra_language",
+              "name": "Extra Language",
+              "description": "You can speak, read, and write Darnassian."
+            }
+          ],
+          "source": {
+            "book": "Champions of Northrend.md",
+            "line": 122,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "night_elf_worgen",
+          "name": "Night Elf Worgen",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "wis",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "speedBonus": 5,
+          "ultravision": 60,
+          "languages": [
+            "darnassian"
+          ],
+          "traits": [
+            {
+              "id": "ultravision",
+              "name": "Ultravision",
+              "description": "You can see in dim light and darkness within 60 feet of you as if it were bright light. You can't discern color in darkness, only shades of gray. Ultravision is treated as darkvision for the purposes of other features and traits that refer to darkvision. While in worgen form, the range of your ultravision increases to 120 feet."
+            },
+            {
+              "id": "shadowmeld",
+              "name": "Shadowmeld",
+              "description": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+            },
+            {
+              "id": "quickness",
+              "name": "Quickness",
+              "description": "Your base walking speed increases by 5 feet."
+            },
+            {
+              "id": "untamed_fury",
+              "name": "Untamed Fury",
+              "description": "You have advantage on saving throws against being charmed, frightened, or paralyzed."
+            },
+            {
+              "id": "extra_language",
+              "name": "Extra Language",
+              "description": "You can speak, read, and write Darnassian."
+            }
+          ],
+          "source": {
+            "book": "Champions of Northrend.md",
+            "line": 124,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Northrend.md",
+        "line": 112,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "blood_elf",
+      "name": "Blood Elf",
+      "edition": "v1.0",
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde",
+        "alliance",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "darkvision": 60,
+      "languages": [
+        "orcish",
+        "thalassian"
+      ],
+      "asi": {
+        "fixed": {
+          "dex": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "elven_cunning",
+          "name": "Elven Cunning",
+          "description": "You have advantage on ability checks and saving throws made to resist the effects of enchantment and illusion magic."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "silvermoon_blood_elf",
+          "name": "Silvermoon Blood Elf",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "int",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "resistances": [
+            "force"
+          ],
+          "traits": [
+            {
+              "id": "arcane_resistance",
+              "name": "Arcane Resistance",
+              "description": "You have resistance against force damage."
+            },
+            {
+              "id": "learned",
+              "name": "Learned",
+              "description": "You gain proficiency in one of the following skills of your choice: Arcana, History, Nature, and Religion."
+            },
+            {
+              "id": "arcane_affinity",
+              "name": "Arcane Affinity",
+              "description": "You know one cantrip of your choice from the mage spell list. You can also cast the detect magic spell once with this trait, and regain the ability to do so when you finish a short or long rest. You can also cast these spells using any spells slots you have. Intelligence is your spellcasting ability for these spells."
+            }
+          ],
+          "source": {
+            "book": "Champions of Outland.md",
+            "line": 92,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "wretched_blood_elf",
+          "name": "Wretched Blood Elf",
+          "edition": "v1.0",
+          "factions": [
+            "horde",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "con"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "aggressive",
+              "name": "Aggressive",
+              "description": "As a bonus action, you can move up to your speed toward an enemy of your choice that you can see or hear. You must end this move closer to the enemy than you started."
+            },
+            {
+              "id": "smell_magic",
+              "name": "Smell Magic",
+              "description": "As an action, you can make an Intelligence (Investigation) or Wisdom (Perception) check to determine if a person or object within 30 feet bears magic. The DC of this check is 15, though the DM may decide that it's lower for especially powerful or obvious sources of magic, or higher for weak or concealed sources of magic."
+            },
+            {
+              "id": "mana_eater",
+              "name": "Mana Eater",
+              "description": "Before you make a saving throw against a spell, you can choose to give yourself advantage. If you succeed, the next time you damage a creature with an attack or spell, you can cause the attack or spell to deal extra force damage to the creature equal to your level. You must deal this extra damage before the end of your next turn. In addition, if you succeed on the saving throw, you absorb enough of the spell's mana to serve as a full day's sustenance. Once you use this trait, you can't use it again until you finish a short or long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Outland.md",
+            "line": 104,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "nightborne_elf",
+          "name": "Nightborne",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "int",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "int": 1
+            }
+          },
+          "resistances": [
+            "force"
+          ],
+          "traits": [
+            {
+              "id": "force_resistance",
+              "name": "Force Resistance",
+              "description": "You have Resistance to Force damage."
+            },
+            {
+              "id": "magical_affinity",
+              "name": "Magical Affinity",
+              "description": "You know the Prestidigitation cantrip. When you reach character level 3, you learn the Detect Magic spell, and when you reach character level 5, you learn the Misty Step spell. You always have these spells prepared. You can cast each of these spells once without a spell slot, and you regain the ability to cast them in this way when you finish a Long Rest. You can also cast either of those spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (chosen when you select this heritage)."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 717,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Outland.md",
+        "line": 86,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "draenei",
+      "name": "Draenei",
+      "edition": "v1.0",
+      "defaultFaction": "alliance",
+      "availableFactions": [
+        "alliance"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "languages": [
+        "common",
+        "draenei"
+      ],
+      "asi": {
+        "fixed": {
+          "cha": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "resistances": [
+        "necrotic"
+      ],
+      "traits": [
+        {
+          "id": "shadow_resistance",
+          "name": "Shadow Resistance",
+          "description": "You have resistance against necrotic damage."
+        },
+        {
+          "id": "heroic_presence",
+          "name": "Heroic Presence",
+          "description": "You have advantage on saving throws against being frightened, as do allies within 10 feet that can see you."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "exodar_draenei",
+          "name": "Exodar Draenei",
+          "edition": "v1.0",
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "int"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "gift_of_the_naaru",
+              "name": "Gift of the Naaru",
+              "description": "As an action, you can touch a creature and cause it to regain a number of hit points equal to your level. Once you use this trait, you can't use it again until you finish a long rest."
+            },
+            {
+              "id": "immortal_artisan",
+              "name": "Immortal Artisan",
+              "description": "You gain proficiency in one set of artisan's tools of your choice. Your proficiency bonus is doubled for any ability check you make using this proficiency."
+            },
+            {
+              "id": "light_blessed",
+              "name": "Light-Blessed",
+              "description": "You know the light cantrip. When you reach 3rd level, you can cast the bless spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the lesser restoration spell once with this trait and regain the ability to do so when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Charisma is your spellcasting ability for these spells."
+            }
+          ],
+          "source": {
+            "book": "Champions of Outland.md",
+            "line": 112,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "broken_draenei",
+          "name": "Broken Draenei",
+          "edition": "v1.0",
+          "factions": [
+            "alliance",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "con",
+                  "wis"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "cunning_artisan",
+              "name": "Cunning Artisan",
+              "description": "As part of a short rest, you can harvest bone and hide from a slain beast, construct, dragon, monstrosity, or plant creature of size Small or larger to create one of the following items: a shield, a club, a javelin, or 1d4 darts or blowgun needles. To use this trait, you need a blade, such as a dagger, or appropriate artisan's tools, such as the leatherworker's tools."
+            },
+            {
+              "id": "survivor",
+              "name": "Survivor",
+              "description": "You gain proficiency with one of the following skills of your choice: Nature, Perception, Stealth, and Survival."
+            },
+            {
+              "id": "shamanism",
+              "name": "Shamanism",
+              "description": "You know one cantrip of your choice from the shaman spell list. When you reach 3rd level, you can cast the absorb elements spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the protection from poison spell once with this trait and regain the ability to do so when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Wisdom is your spellcasting ability for these spells."
+            }
+          ],
+          "source": {
+            "book": "Champions of Outland.md",
+            "line": 120,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Outland.md",
+        "line": 102,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "pandaren",
+      "name": "Pandaren",
+      "edition": "v1.0",
+      "defaultFaction": "neutral",
+      "availableFactions": [
+        "alliance",
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "languages": [
+        "pandaren"
+      ],
+      "extraLanguageChoices": 1,
+      "asi": {
+        "fixed": {
+          "wis": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "inner_peace",
+          "name": "Inner Peace",
+          "description": "You have advantage on Wisdom saving throws."
+        },
+        {
+          "id": "bouncy",
+          "name": "Bouncy",
+          "description": "When you would take falling damage, you halve the distance you fell for the sake of calculating the damage rolled."
+        },
+        {
+          "id": "keen_smell_and_taste",
+          "name": "Keen Smell and Taste",
+          "description": "You have advantage on Wisdom (Perception) checks that rely on smell or taste."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "wandering_isle_pandaren",
+          "name": "Wandering Isle Pandaren",
+          "edition": "v1.0",
+          "factions": [
+            "alliance",
+            "horde",
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "dex",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "extraLanguageChoices": 1,
+          "traits": [
+            {
+              "id": "martial_arts_training",
+              "name": "Martial Arts Training",
+              "description": "You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes."
+            },
+            {
+              "id": "quaking_palm",
+              "name": "Quaking Palm",
+              "description": "When you hit another creature with an unarmed strike, you can attempt to disrupt its flow of chi. The target must succeed on a Constitution saving throw (DC equal to 8 + your proficiency bonus + your Wisdom modifier) or be stunned until the end of your next turn. Once you use this trait, you can't use it again until you finish a short or long rest."
+            },
+            {
+              "id": "tool_proficiency",
+              "name": "Tool Proficiency",
+              "description": "You gain proficiency with the artisan's tools of your choice: brewer's supplies or cook's utensils."
+            },
+            {
+              "id": "extra_language",
+              "name": "Extra Language",
+              "description": "You can speak, read, and write one extra language of your choice."
+            }
+          ],
+          "source": {
+            "book": "Champions of Pandaria.md",
+            "line": 90,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "imperial_pandaren",
+          "name": "Imperial Pandaren",
+          "edition": "v1.0",
+          "factions": [
+            "neutral",
+            "alliance",
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "int"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "tradesbear",
+              "name": "Tradesbear",
+              "description": "You gain proficiency in one skill and one artisan's tool of your choice."
+            },
+            {
+              "id": "celestial_blessings",
+              "name": "Celestial Blessings",
+              "description": "You can use your bonus action to beseech the August Celestials for aid, casting one of the following spells: divine favor (Xuen), healing word (Yu'lon), sanctuary (Chi-Ji), shield of faith (Niuzao). Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (chosen when you choose this race), and you ignore their components. Once you use this feature, you must finish a long rest to use it again."
+            }
+          ],
+          "source": {
+            "book": "Champions of Pandaria.md",
+            "line": 98,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Pandaria.md",
+        "line": 84,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "edition": "v1.0",
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Small",
+      "baseSpeed": 25,
+      "languages": [
+        "orcish",
+        "goblin"
+      ],
+      "asi": {
+        "fixed": {
+          "dex": 2
+        },
+        "supportsTashaCustom": true
+      },
+      "traits": [
+        {
+          "id": "time_is_money",
+          "name": "Time is Money",
+          "description": "You can take the Dash action as a bonus action on each of your turns."
+        },
+        {
+          "id": "saving_face",
+          "name": "Saving Face",
+          "description": "If you miss with an attack roll or fail an ability check or a saving throw, you can gain a bonus to the roll equal to the number of allies you can see within 30 feet of you (maximum bonus of +5). Once you use this trait, you can't use it again until you finish a short or long rest."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "bilgewater_goblin",
+          "name": "Bilgewater Cartel Goblin",
+          "edition": "v1.0",
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "int",
+                  "cha"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "traits": [
+            {
+              "id": "best_deals_anywhere",
+              "name": "Best Deals Anywhere",
+              "description": "Whenever you make a Charisma check related to haggling or negotiating, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply."
+            },
+            {
+              "id": "tool_proficiency",
+              "name": "Tool Proficiency",
+              "description": "You gain proficiency with the artisan's tools of your choice: alchemist's supplies or tinker's tools."
+            },
+            {
+              "id": "goblin_science",
+              "name": "Goblin Science",
+              "description": "Using goblin engineering and ingenuity, you can cast burning hands and jump. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (chosen when you choose this race), and you can use alchemist's supplies or tinker's tools as a spellcasting focus for them. You can cast any combination of spells using this feat a total number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+            },
+            {
+              "id": "gun_enthusiast",
+              "name": "Gun Enthusiast",
+              "description": "You have proficiency with firearms, and do not suffer disadvantage on attack rolls with heavy firearms because of your small size."
+            }
+          ],
+          "source": {
+            "book": "Champions of Pandaria.md",
+            "line": 110,
+            "edition": "v1.0"
+          }
+        },
+        {
+          "id": "hobgoblin",
+          "name": "Hobgoblin",
+          "edition": "v1.0",
+          "factions": [
+            "horde",
+            "neutral"
+          ],
+          "sizeOverride": "Medium",
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "from": [
+                  "str",
+                  "con"
+                ]
+              }
+            ],
+            "supportsTashaCustom": true
+          },
+          "resistances": [
+            "acid",
+            "poison"
+          ],
+          "traits": [
+            {
+              "id": "hulking",
+              "name": "Hulking",
+              "description": "Your size is Medium. You also count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift."
+            },
+            {
+              "id": "alchemically_mutated",
+              "name": "Alchemically Mutated",
+              "description": "You have resistance to acid damage and poison damage."
+            },
+            {
+              "id": "tireless",
+              "name": "Tireless",
+              "description": "Whenever you gain any levels of exhaustion, you can reduce the number of levels gained by one (minimum of no levels gained). Once you use this trait, you can't use it again until you finish a long rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Pandaria.md",
+            "line": 114,
+            "edition": "v1.0"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Pandaria.md",
+        "line": 104,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "dracthyr",
+      "name": "Dracthyr",
+      "edition": "v1.9",
+      "extendedOnly": true,
+      "defaultFaction": "neutral",
+      "availableFactions": [
+        "alliance",
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "darkvision": 60,
+      "languages": [
+        "common",
+        "draconic"
+      ],
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 2,
+            "distinct": true
+          }
+        ],
+        "supportsTashaCustom": true,
+        "tashaDefaultSuggested": {
+          "cha": 2
+        }
+      },
+      "traits": [
+        {
+          "id": "draconic_wings",
+          "name": "Draconic Wings",
+          "description": "You can use your wings to glide and, with experience, fly. When you fall while at least 10 feet above the ground, you can take a Reaction to glide horizontally a number of feet equal to your Speed, and you subtract your Speed from the distance you fell when determining damage you take from the fall. When you reach character level 5, you can take a action to give yourself a Flight Speed equal to twice your Speed until the end of your next turn."
+        },
+        {
+          "id": "visage",
+          "name": "Visage",
+          "description": "Once on each of your turns (no action required), you can change between your dracthyr form and a unique humanoid appearance called a visage. You choose the form of your visage when you first choose this species, and it has no effect on your game statistics."
+        },
+        {
+          "id": "dracthyr_heritage",
+          "name": "Dracthyr Heritage",
+          "description": "Choose one of the heritages listed below, or another with the permission of your DM."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "adamant_vigil_dracthyr",
+          "name": "Adamant Vigil Dracthyr",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "neutral",
+            "alliance",
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "con": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "adamant_arcanum",
+              "name": "Adamant Arcanum",
+              "description": "When you reach character level 3, you learn the Enhance Ability spell and always have it prepared. You can cast Enhance Ability once without a spell slot or Material components, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast this spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this trait (chosen when you select this heritage)."
+            },
+            {
+              "id": "eyes_of_neltharion",
+              "name": "Eyes of Neltharion",
+              "description": "Immediately after you roll Initiative, you can add 1d6 to the Initiative of a willing creature you can see within 30 feet. You can use this trait a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest. You can use this trait more than once when you roll Initiative to benefit multiple creatures."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 573,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "dark_talons_dracthyr",
+          "name": "Dark Talons Dracthyr",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "dex": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "claws_of_neltharion",
+              "name": "Claws of Neltharion",
+              "description": "Whenever another creature you can see within 30 feet misses with an attack roll, you can take a Reaction to add 1d6 to the roll, potentially causing the attack to hit. You can use this trait a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest."
+            },
+            {
+              "id": "dark_arcanum",
+              "name": "Dark Arcanum",
+              "description": "When you reach character level 3, you learn the Pass Without Trace spell and always have it prepared. You can cast Pass Without Trace once without a spell slot or Material components, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast this spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this trait (chosen when you select this heritage)."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 579,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "ebon_scales_dracthyr",
+          "name": "Ebon Scales Dracthyr",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "neutral"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "int": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "ebon_arcanum",
+              "name": "Ebon Arcanum",
+              "description": "When you reach character level 3, you learn the Darkness spell and always have it prepared. You can cast Darkness once without a spell slot or Material components, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast this spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this trait (chosen when you select this heritage)."
+            },
+            {
+              "id": "fangs_of_neltharion",
+              "name": "Fangs of Neltharion",
+              "description": "Whenever another creature you can see within 30 feet succeeds on a saving throw, you can take a Reaction to subtract 1d6 from the creature's roll, potentially turning it into a failure. You can use this trait a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 591,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "healing_wings_dracthyr",
+          "name": "Healing Wings Dracthyr",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "neutral",
+            "alliance",
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "wis": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "blood_of_neltharion",
+              "name": "Blood of Neltharion",
+              "description": "Whenever another creature you can see within 30 feet fails a saving throw, you can take a Reaction to add 1d6 to the creature's saving throw roll, potentially causing the saving throw to succeed. You can use this trait a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest."
+            },
+            {
+              "id": "healing_arcanum",
+              "name": "Healing Arcanum",
+              "description": "When you reach character level 3, you learn the Prayer of Healing spell and always have it prepared. You can cast Prayer of Healing once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast this spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this trait (chosen when you select this heritage)."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 599,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "obsidian_warders_dracthyr",
+          "name": "Obsidian Warders Dracthyr",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "alliance"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "con": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "obsidian_arcanum",
+              "name": "Obsidian Arcanum",
+              "description": "When you reach character level 3, you learn the Warding Bond spell and always have it prepared. You can cast Warding Bond once without a spell slot or Material components, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast this spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for this trait (chosen when you select this heritage)."
+            },
+            {
+              "id": "scales_of_neltharion",
+              "name": "Scales of Neltharion",
+              "description": "Whenever another creature you can see within 30 feet is hit with an attack, you can take a Reaction to add 1d6 to the creature's AC against that attack, potentially causing the attack to miss. You can use this trait a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 605,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth - Adventurer_s Guide.md",
+        "line": 559,
+        "edition": "v1.9"
+      }
+    },
+    {
+      "id": "haranir",
+      "name": "Haranir",
+      "edition": "v1.9",
+      "extendedOnly": true,
+      "defaultFaction": "neutral",
+      "availableFactions": [
+        "neutral",
+        "alliance",
+        "horde"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Medium",
+      "baseSpeed": 30,
+      "climbSpeed": 30,
+      "darkvision": 60,
+      "languages": [
+        "common"
+      ],
+      "extraLanguageChoices": 1,
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 2,
+            "distinct": true
+          }
+        ],
+        "supportsTashaCustom": true,
+        "tashaDefaultSuggested": {
+          "wis": 2
+        }
+      },
+      "traits": [
+        {
+          "id": "unseen_step",
+          "name": "Unseen Step",
+          "description": "When you make a Dexterity (Stealth) check, you can make the check with Advantage. You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+        },
+        {
+          "id": "haranir_heritage",
+          "name": "Haranir Heritage",
+          "description": "Choose one of the heritages listed below, or another with the permission of your DM."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "harati_haranir",
+          "name": "Hara'ti Haranir",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "con": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "one_with_nature",
+              "name": "One With Nature",
+              "description": "You gain proficiency in the Animal Handling, Medicine, Nature, or Survival skill."
+            },
+            {
+              "id": "root_magic",
+              "name": "Root Magic",
+              "description": "You know the Druidcraft cantrip. When you reach character level 3, you learn the Entangle spell, and when you reach character level 5, you learn the Spike Growth spell. You always have these spells prepared. You can cast each of these spells once without a spell slot or Material components, and you regain the ability to cast them in this way when you finish a Long Rest. You can also cast either of those spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (chosen when you select this heritage)."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 789,
+            "edition": "v1.9"
+          }
+        },
+        {
+          "id": "shulka_haranir",
+          "name": "Shul'ka Haranir",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "dex": 1
+            }
+          },
+          "traits": [
+            {
+              "id": "nightmare_hunter",
+              "name": "Nightmare Hunter",
+              "description": "You learn the Hunter's Mark spell, and always have it prepared. You can cast this spell once without a spell slot or Material components, and you regain the ability to do so when you finish a Short or Long Rest. Whenever you cast Hunter's Mark, you can modify it so that it no longer deals extra damage for that casting. Instead, when a creature marked by your Hunter's Mark hits you with an attack, you reduce the attack's damage by 1d6."
+            },
+            {
+              "id": "severed_soul",
+              "name": "Severed Soul",
+              "description": "You have Advantage on saving throws you make to avoid or end the Charmed and Frightened conditions."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 797,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth - Adventurer_s Guide.md",
+        "line": 779,
+        "edition": "v1.9"
+      }
+    },
+    {
+      "id": "vulpera",
+      "name": "Vulpera",
+      "edition": "v1.9",
+      "extendedOnly": true,
+      "defaultFaction": "horde",
+      "availableFactions": [
+        "horde",
+        "neutral"
+      ],
+      "creatureTypes": [
+        "Humanoid"
+      ],
+      "size": "Small",
+      "baseSpeed": 30,
+      "languages": [
+        "orcish"
+      ],
+      "extraLanguageChoices": 1,
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 2,
+            "distinct": true
+          }
+        ],
+        "supportsTashaCustom": true,
+        "tashaDefaultSuggested": {
+          "dex": 2
+        }
+      },
+      "traits": [
+        {
+          "id": "luck",
+          "name": "Luck",
+          "description": "When you roll a 1 on the d20 of a attack roll, ability check, or saving throw, you can reroll the die, and you must use the new roll."
+        },
+        {
+          "id": "nimbleness",
+          "name": "Nimbleness",
+          "description": "You can move through the space of any creature that is a size larger than you, but you can't stop in the same space."
+        },
+        {
+          "id": "scurry",
+          "name": "Scurry",
+          "description": "As a Bonus Action, you can move a number of feet equal to five times your Proficiency Bonus. This movement doesn't count against your movement this turn, and doesn't provoke Opportunity Attacks. You can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+        },
+        {
+          "id": "vulpera_heritage",
+          "name": "Vulpera Heritage",
+          "description": "Choose the Voldunai Vulpera heritage listed below, or another with the permission of your DM."
+        }
+      ],
+      "subraces": [
+        {
+          "id": "voldunai_vulpera",
+          "name": "Voldunai Vulpera",
+          "edition": "v1.9",
+          "extendedOnly": true,
+          "factions": [
+            "horde"
+          ],
+          "asi": {
+            "choices": [
+              {
+                "count": 1,
+                "amount": 1,
+                "distinct": true
+              }
+            ],
+            "supportsTashaCustom": true,
+            "tashaDefaultSuggested": {
+              "cha": 1
+            }
+          },
+          "resistances": [
+            "fire"
+          ],
+          "traits": [
+            {
+              "id": "fire_resistance",
+              "name": "Fire Resistance",
+              "description": "You have Resistance to Fire damage. Nose for Trouble. Whenever you roll Initiative, roll 1d6. Add the result to your Initiative, and to your Armor Class for the first round of combat."
+            }
+          ],
+          "source": {
+            "book": "Champions of Azeroth - Adventurer_s Guide.md",
+            "line": 1079,
+            "edition": "v1.9"
+          }
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth - Adventurer_s Guide.md",
+        "line": 1069,
+        "edition": "v1.9"
+      }
+    }
+  ],
+  "specialHeritages": [
+    {
+      "id": "frostborn",
+      "name": "Frostborn",
+      "edition": "v1.0",
+      "replacesSubrace": true,
+      "asi": {
+        "fixed": {
+          "con": 1
+        },
+        "supportsTashaCustom": true
+      },
+      "resistances": [
+        "cold"
+      ],
+      "traits": [
+        {
+          "id": "winter_lore",
+          "name": "Winter Lore",
+          "description": "You gain proficiency with one of the following skills of your choice: Athletics, Nature, Perception, and Survival."
+        },
+        {
+          "id": "tundra_walker",
+          "name": "Tundra Walker",
+          "description": "You have resistance to cold damage, and are naturally adapted to cold climates, as described in chapter 5 of the Dungeon Master's Guide. In addition, moving through difficult terrain related to ice, snow, or extreme cold costs you no extra movement."
+        },
+        {
+          "id": "big_game_hunter",
+          "name": "Big Game Hunter",
+          "description": "You are trained in fighting the colossal beasts and monsters of Northrend, When you damage a creature with an attack or a spell and the creature's size is larger than yours, you can cause the attack or spell to deal extra damage to the creature. The extra damage equals your level. Once you use this trait, you can't use it again until you finish a short or long rest."
+        }
+      ],
+      "source": {
+        "book": "Champions of Northrend.md",
+        "line": 102,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "undead",
+      "name": "Undead",
+      "edition": "v1.0",
+      "replacesSubrace": true,
+      "excludedBaseRaces": [
+        "undead"
+      ],
+      "creatureTypesAdded": [
+        "Undead"
+      ],
+      "asi": {
+        "fixed": {
+          "con": 1
+        },
+        "supportsTashaCustom": true
+      },
+      "darkvision": 60,
+      "darkvisionBonus": 30,
+      "resistances": [
+        "poison"
+      ],
+      "traits": [
+        {
+          "id": "extended_age",
+          "name": "Extended Age",
+          "description": "You remain at the age you originally died, sustained by the dark magic that raised you. If uncared for, however, your corpse will wither and decay over time."
+        },
+        {
+          "id": "undead_nature",
+          "name": "Undead Nature",
+          "description": "Your type is both humanoid and undead, meaning you are affected by any features or abilities that affect either of those types. For example, you can be targeted by hold person or affected by shackle undead. You also gain the following benefits: You have advantage on saving throws against disease and being poisoned, and you have resistance to poison damage. You have advantage on death saving throws. You don't need to eat, drink, or breathe. You don't need to sleep, and magic can't put you to sleep. You can finish a long rest in 4 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness. The stories of many heroes do not end in death. No rules are provided for being raised as a sentient undead, to allow DMs the flexibility to tailor such a significant event to their own games. If you don't wish to increase character power, you can replace a character's subrace with the undead subrace. If you do wish to increase character power, you can add on the undead subrace to a character without replacing anything; in this case, the undead subrace (without its racial Ability Score Increase) is roughly equivalent to a feat in power. DMs and players should work together to determine the circumstances of the character's new unlife."
+        }
+      ],
+      "source": {
+        "book": "Champions of Northrend.md",
+        "line": 136,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "felsworn",
+      "name": "Felsworn",
+      "edition": "v1.0",
+      "replacesSubrace": true,
+      "excludedBaseRaces": [
+        "undead"
+      ],
+      "creatureTypesAdded": [
+        "Fiend"
+      ],
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 1,
+            "maxTotalRacial": 2
+          }
+        ],
+        "supportsTashaCustom": true
+      },
+      "languages": [
+        "eredun"
+      ],
+      "resistanceChoices": {
+        "count": 1,
+        "from": [
+          "fire",
+          "necrotic"
+        ]
+      },
+      "traits": [
+        {
+          "id": "demonic_nature",
+          "name": "Demonic Nature",
+          "description": "Your type is both humanoid and fiend, meaning you are affected by any features or abilities that affect either of those types. For example, you can be targeted by hold person or detected by a paladin's Divine Sense."
+        },
+        {
+          "id": "fel_resistance",
+          "name": "Fel Resistance",
+          "description": "You have resistance against your choice of fire or necrotic damage. This choice determines the damage type for your Infernal Power trait."
+        },
+        {
+          "id": "additional_language",
+          "name": "Additional Language",
+          "description": "You can speak, read, and write Eredun. Characters being corrupted by demonic power is a prevalent theme in Warcraft. No rules are provided for this occurence, to allow DMs the flexibility to tailor such a significant event to their own games. If you don't wish to increase character power, you can replace a character's subrace with the felsworn subrace. If you do wish to increase character power, you can add on the felsworn subrace to a character without replacing anything; in this case, the felsworn subrace (without its racial Ability Score Increase) is roughly equivalent to a feat in power. The cost and consequences of such a transformation are left to the DM, though they should be significant."
+        },
+        {
+          "id": "infernal_power",
+          "name": "Infernal Power",
+          "description": "When you reach 3rd level, choose one of the abilities listed below. You can use your chosen ability as an action, and it lasts for 1 minute or until you end it as a bonus action. Once you use this trait, you can't use it again until you finish a long rest. All damage dealt by this trait is the same as the type chosen for your Fel Resistance trait."
+        },
+        {
+          "id": "blood_fury",
+          "name": "Blood Fury",
+          "description": "When you use this ability, other creatures within 10 feet of you that you can see you must each succeed on a Charisma saving throw (DC 8 + your proficiency bonus + your Strength or Charisma modifier) or become frightened of you until the end of your next turn. For the ability's duration, once on each of your turns, you can deal extra damage to one target when you deal damage to it with an attack or a spell. The extra damage equals your level."
+        },
+        {
+          "id": "chaos_aura",
+          "name": "Chaos Aura",
+          "description": "You unleash fel energy for the duration, searing everything around you---and yourself. You shed bright light in a 10-foot radius and dim light for an additional 10 feet, and at the end of each of your turns, you and each creature within 10 feet of you take damage equal to half your level (rounded up). In addition, once on each of your turns, you can deal extra damage to one target when you deal damage to it with an attack or a spell. The extra damage equals your level."
+        }
+      ],
+      "source": {
+        "book": "Champions of Outland.md",
+        "line": 124,
+        "edition": "v1.0"
+      }
+    },
+    {
+      "id": "lightforged",
+      "name": "Lightforged",
+      "edition": "v1.9",
+      "extendedOnly": true,
+      "replacesSubrace": true,
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 1,
+            "distinct": true
+          }
+        ],
+        "supportsTashaCustom": true,
+        "tashaDefaultSuggested": {
+          "cha": 1
+        }
+      },
+      "resistances": [
+        "radiant"
+      ],
+      "traits": [
+        {
+          "id": "radiant_resistance",
+          "name": "Radiant Resistance",
+          "description": "You have Resistance to Radiant damage."
+        },
+        {
+          "id": "soldier_of_the_light",
+          "name": "Soldier of the Light",
+          "description": "You know the Blade Ward cantrip. When you reach character level 3, you learn the Bless spell, and when you reach character level 5, you learn the Aid spell. You always have these spells prepared. You can cast each of these spells once without a spell slot or Material components, and you regain the ability to cast them in this way when you finish a Long Rest. You can also cast either of those spells using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (chosen when you select this heritage)."
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth - Adventurer_s Guide.md",
+        "line": 1113,
+        "edition": "v1.9"
+      }
+    },
+    {
+      "id": "voidwarped",
+      "name": "Voidwarped",
+      "edition": "v1.9",
+      "extendedOnly": true,
+      "replacesSubrace": true,
+      "asi": {
+        "choices": [
+          {
+            "count": 1,
+            "amount": 1,
+            "distinct": true
+          }
+        ],
+        "supportsTashaCustom": true,
+        "tashaDefaultSuggested": {
+          "int": 1
+        }
+      },
+      "darkvision": 60,
+      "darkvisionBonus": 30,
+      "resistances": [
+        "psychic"
+      ],
+      "traits": [
+        {
+          "id": "psychic_resistance",
+          "name": "Psychic Resistance",
+          "description": "You have Resistance to Psychic damage."
+        },
+        {
+          "id": "spatial_rift",
+          "name": "Spatial Rift",
+          "description": "As a Bonus Action, you can teleport up to 30 feet to an unoccupied space you can see. Anytime before the end of this turn, you can choose to teleport back to the space you occupied when you first used this trait this turn, if it's unoccupied. You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+        }
+      ],
+      "source": {
+        "book": "Champions of Azeroth - Adventurer_s Guide.md",
+        "line": 1133,
+        "edition": "v1.9"
+      }
+    }
+  ]
+}

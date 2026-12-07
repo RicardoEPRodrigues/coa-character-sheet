@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'WoW Display';
+  src: url('/images/ui/fonts/font-parchment.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'WoW UI';
+  src: url('/images/ui/fonts/font-titles.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'WoW UI';
+  src: url('/images/ui/fonts/fonte-titless-bold_and_italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'WoW UI';
+  src: url('/images/ui/fonts/fonte-titless-bold_and_italic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.font-sheet-serif,
+.font-wow-display {
+  font-family: 'WoW Display', 'WoW UI', 'Palatino Linotype', Georgia, serif;
+}
+
+.font-wow-ui {
+  font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+}
+
+[data-theme='base-simple'] .font-sheet-serif {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+}
+
+.wow-text-shadow {
+  text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+}
+
+.wow-level-orb {
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--ornament-metal) 45%, var(--banner-bg)) 0%,
+    var(--banner-bg) 75%
+  );
+  box-shadow:
+    0 3px 8px var(--wow-shadow-heavy),
+    inset 0 1px 2px var(--wow-bar-gloss-top);
+}

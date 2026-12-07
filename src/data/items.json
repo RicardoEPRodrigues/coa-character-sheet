@@ -1,0 +1,949 @@
+[
+  {
+    "id": "warclaw",
+    "name": "Warclaw",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "v1.0",
+    "costGp": 15,
+    "weightLb": 3,
+    "damageDice": "1d6",
+    "damageType": "slashing",
+    "properties": [
+      "Light",
+      "Special"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "#### Warclaw Ammo pouch 1 gp 1/2 lb. Warclaws are common among orcs, shaman, and others who revere the savage wilds. While most warclaws consist of Ammunition several curved talons extending from a simple grip or Firearm rounds (20) 4 gp 2 lb. gauntlet, some use a single long blade, a sharpened metal ring, or other exotic designs. Holy symbol Special. This weapon requires an action to don or doff. Libram 10 gp 5 lb. While donned, you can't be disarmed of it and that hand is considered empty for the purpose of using objects or performing somatic components for spells. You can't wield a weapon or hold a shield in the hand that is using a warclaw.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3518,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "blunderbuss",
+    "name": "Blunderbuss",
+    "category": "weapon",
+    "subcategory": "Simple Ranged (Firearm)",
+    "edition": "v1.0",
+    "costGp": 50,
+    "weightLb": 8,
+    "damageDice": "2d6",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Firearm",
+      "Loading",
+      "Special",
+      "Two-Handed"
+    ],
+    "rangeNormal": 40,
+    "rangeLong": 160,
+    "isFirearm": true,
+    "addsAbilityModToDamage": false,
+    "description": "#### Blunderbuss Common especially among dwarves, the blunderbuss is a firearm with a short, large caliber barrel which is flared at the muzzle. Blunderbusses are especially deadly at close range. Special. If you make an attack with a blunderbuss against a target that is within half its normal range, you deal 2d8 damage instead of its normal damage dice. In addition, being within 5 feet of a hostile creature doesn't impose disadvantage on ranged attack roll with a blunderbuss. Firearm: Do NOT add ability modifier to damage.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3522,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "pistol",
+    "name": "Pistol",
+    "category": "weapon",
+    "subcategory": "Simple Ranged (Firearm)",
+    "edition": "v1.0",
+    "costGp": 75,
+    "weightLb": 3,
+    "damageDice": "2d4",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Firearm",
+      "Light",
+      "Loading",
+      "Special"
+    ],
+    "rangeNormal": 30,
+    "rangeLong": 120,
+    "isFirearm": true,
+    "addsAbilityModToDamage": false,
+    "description": "#### Pistol Pistols are small firearms designed to be wielded in one hand, paired, or even adjunct to another melee weapon. Special. You can engage in two-weapon fighting with a pistol and another light weapon. When you do so, if you make your bonus action attack with a pistol, you subtract 2 from the damage roll of the bonus attack (minimum of 1). Firearm: Do NOT add ability modifier to damage.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3524,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "rifle",
+    "name": "Rifle",
+    "category": "weapon",
+    "subcategory": "Martial Ranged (Firearm)",
+    "edition": "v1.0",
+    "costGp": 150,
+    "weightLb": 8,
+    "damageDice": "2d8",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Firearm",
+      "Heavy",
+      "Loading",
+      "Two-Handed"
+    ],
+    "rangeNormal": 80,
+    "rangeLong": 320,
+    "isFirearm": true,
+    "addsAbilityModToDamage": false,
+    "description": "#### Rifle Rifles have longer barrels than pistols, making them more difficult to wield, but with greatly increased range and power. Firearm: Do NOT add ability modifier to damage.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3538,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "throwing_glaive",
+    "name": "Throwing Glaive",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "v1.0",
+    "costGp": 25,
+    "weightLb": 3,
+    "damageDice": "1d6",
+    "damageType": "slashing",
+    "properties": [
+      "Finesse",
+      "Light",
+      "Returning",
+      "Thrown"
+    ],
+    "rangeNormal": 30,
+    "rangeLong": 90,
+    "returning": true,
+    "addsAbilityModToDamage": true,
+    "description": "#### Throwing Glaive Not to be confused with the polearm of the same name, these versatile blades can be used in melee or thrown at enemies, where they return to their wielder seconds later. Throwing glaives are especially favored by night elf warriors, though other elven races and trolls are known to use them as well.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3534,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "twinblade",
+    "name": "Twinblade",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "v1.0",
+    "costGp": 100,
+    "weightLb": 6,
+    "damageDice": "2d4",
+    "damageType": "slashing",
+    "properties": [
+      "Two-Handed",
+      "Special"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "#### Twinblade Twinblades are elegant, double-bladed weapons that are nonetheless surprisingly light for their size. While they are most commonly associated with blood elf spellbreakers, twinblades are sometimes used by troll shadowhunters. Special. If you attack with a twinblade as part of the Attack action on your turn, you can use a bonus action immediately after to make a melee attack with it. This attack deals 1d4 slashing damage on a hit, instead of 2d4.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 485,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "warglaive",
+    "name": "Warglaive",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "v1.0",
+    "costGp": 50,
+    "weightLb": 4,
+    "damageDice": "1d8",
+    "damageType": "slashing",
+    "properties": [
+      "Returning",
+      "Thrown"
+    ],
+    "rangeNormal": 20,
+    "rangeLong": 60,
+    "returning": true,
+    "addsAbilityModToDamage": true,
+    "description": "#### Warglaive Larger than throwing glaives but more deadly, warglaives are Ravenspeech Arakkoa most famous as the signature weapons of demon hunters. Thalassian Blood elves #### New Weapons Troll shadowhunters are also known to wield these weapons, however, singly or paired---some scholars even believe that the use of warglaives may have begun among ancient trolls.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 487,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "hand_blade",
+    "name": "Hand Blade",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "costGp": 5,
+    "weightLb": 1,
+    "damageDice": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      "Free-Handed",
+      "Light"
+    ],
+    "masteryProperty": "Nick",
+    "addsAbilityModToDamage": true,
+    "description": "Free-Handed: You can perform the Somatic components of spells using the hand wielding this weapon.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1423,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "crescent_blade",
+    "name": "Crescent Blade",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "costGp": 30,
+    "weightLb": 6,
+    "damageDice": "1d8",
+    "damageType": "slashing",
+    "properties": [
+      "Finesse"
+    ],
+    "masteryProperty": "Slow",
+    "addsAbilityModToDamage": true,
+    "description": "Curved elven/night-elf melee blade usable with Dexterity via Finesse.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1427,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "ammo_pouch",
+    "name": "Ammo Pouch",
+    "category": "gear",
+    "edition": "v1.0",
+    "costGp": 1,
+    "weightLb": 0.5,
+    "description": "Leather pouch holding up to 20 rounds of firearm ammunition.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3562,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "firearm_rounds_20",
+    "name": "Firearm Rounds (20)",
+    "category": "ammunition",
+    "edition": "v1.0",
+    "costGp": 4,
+    "weightLb": 2,
+    "description": "20 firearm bullets/shot (2 sp per shot; unrecoverable once fired).",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3574,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "libram",
+    "name": "Libram",
+    "category": "gear",
+    "edition": "v1.0",
+    "costGp": 10,
+    "weightLb": 5,
+    "description": "Sacred paladin holy symbol tome.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3580,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "shamanic_totem",
+    "name": "Shamanic Totem",
+    "category": "gear",
+    "edition": "v1.0",
+    "costGp": 5,
+    "weightLb": 3,
+    "description": "Carved wood/bone/stone totem usable as a shaman spellcasting focus.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3584,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "club",
+    "name": "Club",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "srd5e",
+    "costGp": 0.1,
+    "weightLb": 2,
+    "damageDice": "1d4",
+    "damageType": "bludgeoning",
+    "properties": [
+      "Light"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple melee weapon (1d4 bludgeoning).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "dagger",
+    "name": "Dagger",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "srd5e",
+    "costGp": 2,
+    "weightLb": 1,
+    "damageDice": "1d4",
+    "damageType": "piercing",
+    "properties": [
+      "Finesse",
+      "Light",
+      "Thrown"
+    ],
+    "rangeNormal": 20,
+    "rangeLong": 60,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple melee weapon (1d4 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "handaxe",
+    "name": "Handaxe",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "srd5e",
+    "costGp": 5,
+    "weightLb": 2,
+    "damageDice": "1d6",
+    "damageType": "slashing",
+    "properties": [
+      "Light",
+      "Thrown"
+    ],
+    "rangeNormal": 20,
+    "rangeLong": 60,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple melee weapon (1d6 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "javelin",
+    "name": "Javelin",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "srd5e",
+    "costGp": 0.5,
+    "weightLb": 2,
+    "damageDice": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      "Thrown"
+    ],
+    "rangeNormal": 30,
+    "rangeLong": 120,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple melee weapon (1d6 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "mace",
+    "name": "Mace",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "srd5e",
+    "costGp": 5,
+    "weightLb": 4,
+    "damageDice": "1d6",
+    "damageType": "bludgeoning",
+    "properties": [],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple melee weapon (1d6 bludgeoning).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "quarterstaff",
+    "name": "Quarterstaff",
+    "category": "weapon",
+    "subcategory": "Simple Melee",
+    "edition": "srd5e",
+    "costGp": 0.2,
+    "weightLb": 4,
+    "damageDice": "1d6",
+    "damageType": "bludgeoning",
+    "properties": [
+      "Versatile (1d8)"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple melee weapon (1d6 bludgeoning).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "light_crossbow",
+    "name": "Light Crossbow",
+    "category": "weapon",
+    "subcategory": "Simple Ranged",
+    "edition": "srd5e",
+    "costGp": 25,
+    "weightLb": 5,
+    "damageDice": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Loading",
+      "Two-Handed"
+    ],
+    "rangeNormal": 80,
+    "rangeLong": 320,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple ranged weapon (1d8 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "shortbow",
+    "name": "Shortbow",
+    "category": "weapon",
+    "subcategory": "Simple Ranged",
+    "edition": "srd5e",
+    "costGp": 25,
+    "weightLb": 2,
+    "damageDice": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Two-Handed"
+    ],
+    "rangeNormal": 80,
+    "rangeLong": 320,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e simple ranged weapon (1d6 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "battleaxe",
+    "name": "Battleaxe",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 10,
+    "weightLb": 4,
+    "damageDice": "1d8",
+    "damageType": "slashing",
+    "properties": [
+      "Versatile (1d10)"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d8 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "glaive",
+    "name": "Glaive",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 20,
+    "weightLb": 6,
+    "damageDice": "1d10",
+    "damageType": "slashing",
+    "properties": [
+      "Heavy",
+      "Reach",
+      "Two-Handed"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d10 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "greataxe",
+    "name": "Greataxe",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 30,
+    "weightLb": 7,
+    "damageDice": "1d12",
+    "damageType": "slashing",
+    "properties": [
+      "Heavy",
+      "Two-Handed"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d12 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "greatsword",
+    "name": "Greatsword",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 50,
+    "weightLb": 6,
+    "damageDice": "2d6",
+    "damageType": "slashing",
+    "properties": [
+      "Heavy",
+      "Two-Handed"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (2d6 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "longsword",
+    "name": "Longsword",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 15,
+    "weightLb": 3,
+    "damageDice": "1d8",
+    "damageType": "slashing",
+    "properties": [
+      "Versatile (1d10)"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d8 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "rapier",
+    "name": "Rapier",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 25,
+    "weightLb": 2,
+    "damageDice": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      "Finesse"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d8 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "scimitar",
+    "name": "Scimitar",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 25,
+    "weightLb": 3,
+    "damageDice": "1d6",
+    "damageType": "slashing",
+    "properties": [
+      "Finesse",
+      "Light"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d6 slashing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "shortsword",
+    "name": "Shortsword",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 10,
+    "weightLb": 2,
+    "damageDice": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      "Finesse",
+      "Light"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d6 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "warhammer",
+    "name": "Warhammer",
+    "category": "weapon",
+    "subcategory": "Martial Melee",
+    "edition": "srd5e",
+    "costGp": 15,
+    "weightLb": 2,
+    "damageDice": "1d8",
+    "damageType": "bludgeoning",
+    "properties": [
+      "Versatile (1d10)"
+    ],
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial melee weapon (1d8 bludgeoning).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "hand_crossbow",
+    "name": "Hand Crossbow",
+    "category": "weapon",
+    "subcategory": "Martial Ranged",
+    "edition": "srd5e",
+    "costGp": 75,
+    "weightLb": 3,
+    "damageDice": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Light",
+      "Loading"
+    ],
+    "rangeNormal": 30,
+    "rangeLong": 120,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial ranged weapon (1d6 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "longbow",
+    "name": "Longbow",
+    "category": "weapon",
+    "subcategory": "Martial Ranged",
+    "edition": "srd5e",
+    "costGp": 50,
+    "weightLb": 2,
+    "damageDice": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      "Ammunition",
+      "Heavy",
+      "Two-Handed"
+    ],
+    "rangeNormal": 150,
+    "rangeLong": 600,
+    "addsAbilityModToDamage": true,
+    "description": "Standard 5e martial ranged weapon (1d8 piercing).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "padded_armor",
+    "name": "Padded Armor",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 5,
+    "weightLb": 8,
+    "armorType": "light",
+    "baseAc": 11,
+    "dexCap": null,
+    "stealthDisadvantage": true,
+    "description": "Light armor (Base AC 11 + DEX).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "leather_armor",
+    "name": "Leather Armor",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 10,
+    "weightLb": 10,
+    "armorType": "light",
+    "baseAc": 11,
+    "dexCap": null,
+    "stealthDisadvantage": false,
+    "description": "Light armor (Base AC 11 + DEX).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "studded_leather_armor",
+    "name": "Studded Leather Armor",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 45,
+    "weightLb": 13,
+    "armorType": "light",
+    "baseAc": 12,
+    "dexCap": null,
+    "stealthDisadvantage": false,
+    "description": "Light armor (Base AC 12 + DEX).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "hide_armor",
+    "name": "Hide Armor",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 10,
+    "weightLb": 12,
+    "armorType": "medium",
+    "baseAc": 12,
+    "dexCap": 2,
+    "stealthDisadvantage": false,
+    "description": "Medium armor (Base AC 12 + DEX (max 2)).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "chain_shirt",
+    "name": "Chain Shirt",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 50,
+    "weightLb": 20,
+    "armorType": "medium",
+    "baseAc": 13,
+    "dexCap": 2,
+    "stealthDisadvantage": false,
+    "description": "Medium armor (Base AC 13 + DEX (max 2)).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "scale_mail",
+    "name": "Scale Mail",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 50,
+    "weightLb": 45,
+    "armorType": "medium",
+    "baseAc": 14,
+    "dexCap": 2,
+    "stealthDisadvantage": true,
+    "description": "Medium armor (Base AC 14 + DEX (max 2)).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "breastplate",
+    "name": "Breastplate",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 400,
+    "weightLb": 20,
+    "armorType": "medium",
+    "baseAc": 14,
+    "dexCap": 2,
+    "stealthDisadvantage": false,
+    "description": "Medium armor (Base AC 14 + DEX (max 2)).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "half_plate",
+    "name": "Half Plate",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 750,
+    "weightLb": 40,
+    "armorType": "medium",
+    "baseAc": 15,
+    "dexCap": 2,
+    "stealthDisadvantage": true,
+    "description": "Medium armor (Base AC 15 + DEX (max 2)).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "ring_mail",
+    "name": "Ring Mail",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 30,
+    "weightLb": 40,
+    "armorType": "heavy",
+    "baseAc": 14,
+    "dexCap": 0,
+    "stealthDisadvantage": true,
+    "description": "Heavy armor (Base AC 14).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "chain_mail",
+    "name": "Chain Mail",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 75,
+    "weightLb": 55,
+    "armorType": "heavy",
+    "baseAc": 16,
+    "dexCap": 0,
+    "strRequirement": 13,
+    "stealthDisadvantage": true,
+    "description": "Heavy armor (Base AC 16).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "splint_armor",
+    "name": "Splint Armor",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 200,
+    "weightLb": 60,
+    "armorType": "heavy",
+    "baseAc": 17,
+    "dexCap": 0,
+    "strRequirement": 15,
+    "stealthDisadvantage": true,
+    "description": "Heavy armor (Base AC 17).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "plate_armor",
+    "name": "Plate Armor",
+    "category": "armor",
+    "edition": "srd5e",
+    "costGp": 1500,
+    "weightLb": 65,
+    "armorType": "heavy",
+    "baseAc": 18,
+    "dexCap": 0,
+    "strRequirement": 15,
+    "stealthDisadvantage": true,
+    "description": "Heavy armor (Base AC 18).",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "category": "shield",
+    "edition": "srd5e",
+    "costGp": 10,
+    "weightLb": 6,
+    "armorType": "shield",
+    "baseAc": 2,
+    "dexCap": null,
+    "stealthDisadvantage": false,
+    "description": "Wielding a shield increases your Armor Class by +2.",
+    "source": {
+      "book": "5e SRD 5.1",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  }
+]

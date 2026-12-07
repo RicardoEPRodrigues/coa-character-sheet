@@ -1,0 +1,254 @@
+@media screen {
+  /* Sculpted Blizzard section plaques & collapsible bars (skipped on base-simple) */
+  [data-theme]:not([data-theme='base-simple']) .wow-header-plaque {
+    min-height: 38px;
+    padding: 3px 10px;
+    background-color: transparent;
+    color: var(--wow-plaque-text);
+    border-style: solid;
+    border-width: 8px 20px;
+    border-color: transparent;
+    border-image: url('/images/ui/wow-header-ribbon.png') 20 34 20 34 fill / 11px 22px / 0 stretch;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+    box-shadow: 0 3px 7px var(--wow-shadow-soft);
+  }
+
+  [data-theme]:not([data-theme='base-simple']) .wow-section-bar {
+    min-height: 32px;
+    padding: 2px 10px;
+    background-color: transparent;
+    color: var(--wow-plaque-text);
+    border-style: solid;
+    border-width: 5px 16px;
+    border-color: transparent;
+    border-image: url('/images/ui/wow-section-bar.png') 6 24 6 24 fill / 7px 18px / 0 stretch;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+    box-shadow: 0 2px 5px var(--wow-shadow-soft);
+  }
+
+  /* Authentic Blizzard primary, secondary, and dark-gold buttons (solid opaque center across Stone & Parchment) */
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-primary {
+    font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+    min-height: 36px;
+    padding: 3px 12px !important;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    background-color: var(--wow-btn-primary-bg) !important;
+    background-image: linear-gradient(180deg, var(--wow-btn-primary-bg) 0%, var(--wow-btn-primary-bg-end) 100%) !important;
+    color: var(--wow-btn-primary-text) !important;
+    border-style: solid !important;
+    border-width: 6px 12px !important;
+    border-color: var(--wow-btn-primary-border) !important;
+    border-image: url('/images/ui/wow-btn-primary-up.png') 10 22 10 22 / 8px 16px / 0 stretch;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy), 0 0 1px var(--wow-shadow-heavy);
+    box-shadow: 0 2px 6px var(--wow-shadow-soft);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-primary:active:not(:disabled) {
+    border-image: url('/images/ui/wow-btn-primary-down.png') 10 22 10 22 / 8px 16px / 0 stretch;
+  }
+
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-secondary {
+    font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+    min-height: 34px;
+    padding: 3px 10px !important;
+    letter-spacing: 0.025em;
+    line-height: 1.15;
+    background-color: var(--wow-btn-secondary-bg) !important;
+    background-image: linear-gradient(180deg, var(--wow-btn-secondary-bg) 0%, var(--wow-btn-secondary-bg-end) 100%) !important;
+    color: var(--wow-btn-secondary-text) !important;
+    border-style: solid !important;
+    border-width: 6px 11px !important;
+    border-color: var(--wow-btn-secondary-border) !important;
+    border-image: url('/images/ui/wow-btn-secondary-up.png') 12 20 12 20 / 7px 14px / 0 stretch;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy), 0 0 1px var(--wow-shadow-heavy);
+    box-shadow: 0 2px 5px var(--wow-shadow-soft);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-secondary:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-secondary:active:not(:disabled) {
+    border-image: url('/images/ui/wow-btn-secondary-down.png') 12 20 12 20 / 7px 14px / 0 stretch;
+  }
+
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-dark-gold {
+    font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+    min-height: 34px;
+    padding: 3px 10px !important;
+    letter-spacing: 0.025em;
+    line-height: 1.15;
+    background-color: var(--wow-btn-dark-gold-bg) !important;
+    background-image: linear-gradient(180deg, var(--wow-btn-dark-gold-bg) 0%, var(--wow-btn-dark-gold-bg-end) 100%) !important;
+    color: var(--wow-btn-dark-gold-text) !important;
+    border-style: solid !important;
+    border-width: 6px 11px !important;
+    border-color: var(--wow-btn-dark-gold-border) !important;
+    border-image: url('/images/ui/wow-dark-gold-btn.png') 10 18 10 18 / 7px 14px / 0 stretch;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+    box-shadow: 0 2px 5px var(--wow-shadow-soft);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-btn-dark-gold:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  /* Blizzard Character / Spellbook Top-Bar Page Tabs */
+  [data-theme]:not([data-theme='base-simple']) .wow-tab-bar {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-tab {
+    font-family: 'WoW Display', 'WoW UI', Georgia, serif;
+    min-height: 36px;
+    padding: 3px 10px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    background-color: transparent !important;
+    border-style: solid !important;
+    border-color: transparent !important;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-tab-active {
+    color: var(--wow-tab-active-text) !important;
+    border-width: 4px 10px 7px 10px !important;
+    border-image: url('/images/ui/wow-tab-active.png') 8 22 24 22 fill / 4px 10px 10px 10px / 0 stretch;
+    box-shadow: 0 2px 5px var(--wow-shadow-soft);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-tab-inactive {
+    color: var(--wow-tab-inactive-text) !important;
+    border-width: 4px 9px 6px 9px !important;
+    border-image: url('/images/ui/wow-tab-inactive.png') 6 20 18 20 fill / 3px 9px 8px 9px / 0 stretch;
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-tab-inactive:hover:not(:disabled) {
+    color: var(--wow-plaque-text) !important;
+    filter: brightness(1.15);
+  }
+  [data-theme]:not([data-theme='base-simple']) .wow-tab:disabled {
+    background-color: var(--wow-btn-disabled-bg) !important;
+    color: var(--wow-btn-disabled-text) !important;
+    border-image: none !important;
+    border-width: 1.5px !important;
+    border-color: var(--wow-btn-disabled-border) !important;
+    text-shadow: none !important;
+    cursor: not-allowed !important;
+  }
+
+  /* Recessed game-style input & select frame */
+  [data-surface='stone']:not([data-theme='base-simple']) .wow-input,
+  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) .wow-input {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-style: solid;
+    border-width: 4px 6px;
+    border-color: transparent;
+    border-image: url('/images/ui/wow-input-border.png') 8 14 8 14 fill / 6px 10px / 0 stretch;
+  }
+  [data-surface='parchment']:not([data-theme='base-simple']) .wow-input,
+  [data-surface='parchment'] [data-theme]:not([data-theme='base-simple']) .wow-input {
+    background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    color: var(--text-primary);
+    border-style: solid;
+    border-width: 4px 6px;
+    border-color: transparent;
+    border-image: url('/images/ui/wow-input-border.png') 8 14 8 14 / 6px 10px / 0 stretch;
+  }
+
+  /* Blizzard Gold-Trimmed Money Frame (Page 2 Coinage Bar) */
+  [data-theme]:not([data-theme='base-simple']) .wow-money-frame {
+    background-color: transparent;
+    color: var(--wow-plaque-text);
+    border-style: solid;
+    border-width: 5px 12px;
+    border-color: transparent;
+    border-image: url('/images/ui/wow-money-frame.png') 8 16 8 16 fill / 7px 14px / 0 stretch;
+    text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+    box-shadow: 0 2px 5px var(--wow-shadow-soft);
+  }
+
+  /* Weathered iron divider strip */
+  [data-theme]:not([data-theme='base-simple']) .wow-divider-strip {
+    height: 10px;
+    background-image: url('/images/ui/wow-divider.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 0.96;
+    filter: drop-shadow(0 1px 2px var(--wow-shadow-soft));
+  }
+}
+
+.wow-btn-primary {
+  font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+  min-height: 36px;
+  padding: 6px 14px;
+  background-color: var(--wow-btn-primary-bg);
+  background-image: linear-gradient(180deg, var(--wow-btn-primary-bg) 0%, var(--wow-btn-primary-bg-end) 100%);
+  color: var(--wow-btn-primary-text);
+  border: 1.5px solid var(--wow-btn-primary-border);
+  text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+}
+
+.wow-btn-secondary {
+  font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+  min-height: 34px;
+  padding: 5px 12px;
+  background-color: var(--wow-btn-secondary-bg);
+  background-image: linear-gradient(180deg, var(--wow-btn-secondary-bg) 0%, var(--wow-btn-secondary-bg-end) 100%);
+  color: var(--wow-btn-secondary-text);
+  border: 1.5px solid var(--wow-btn-secondary-border);
+  text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+}
+
+.wow-btn-dark-gold {
+  font-family: 'WoW UI', 'WoW Display', Georgia, serif;
+  min-height: 34px;
+  padding: 5px 12px;
+  background-color: var(--wow-btn-dark-gold-bg);
+  background-image: linear-gradient(180deg, var(--wow-btn-dark-gold-bg) 0%, var(--wow-btn-dark-gold-bg-end) 100%);
+  color: var(--wow-btn-dark-gold-text);
+  border: 1.5px solid var(--wow-btn-dark-gold-border);
+  text-shadow: 0 1px 2px var(--wow-shadow-heavy);
+}
+
+.wow-btn-primary:disabled,
+.wow-btn-secondary:disabled,
+.wow-btn-dark-gold:disabled,
+[data-theme]:not([data-theme='base-simple']) .wow-btn-primary:disabled,
+[data-theme]:not([data-theme='base-simple']) .wow-btn-secondary:disabled,
+[data-theme]:not([data-theme='base-simple']) .wow-btn-dark-gold:disabled {
+  opacity: 1 !important;
+  background-color: var(--wow-btn-disabled-bg) !important;
+  background-image: none !important;
+  color: var(--wow-btn-disabled-text) !important;
+  border-image: none !important;
+  border-style: solid !important;
+  border-width: 1.5px !important;
+  border-color: var(--wow-btn-disabled-border) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  cursor: not-allowed !important;
+}
+
+/* Restrained metallic channels & WoW bar shading (no neon bloom) */
+.wow-bar-track {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 2px 4px var(--wow-shadow-soft);
+}
+
+.wow-bar-fill {
+  background-image: linear-gradient(
+    180deg,
+    var(--wow-bar-gloss-top) 0%,
+    var(--wow-bar-gloss-mid) 45%,
+    var(--wow-bar-shade-bot) 100%
+  );
+  box-shadow: inset 0 -1px 0 var(--wow-shadow-soft);
+}
+
+.wow-pip {
+  box-shadow: inset 0 1px 1px var(--wow-bar-gloss-top), inset 0 -1px 2px var(--wow-shadow-soft);
+}
+

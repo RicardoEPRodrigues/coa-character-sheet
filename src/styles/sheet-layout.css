@@ -1,0 +1,237 @@
+.sheet-scale-root {
+  zoom: var(--sheet-scale, 1);
+}
+
+/* Container-query responsive grids (adapt seamlessly to window size & open RuleInspectorDrawer) */
+.sheet-grid-scope {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  container-name: sheet-inner;
+}
+
+.sheet-header-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@container sheet-inner (min-width: 880px) {
+  .sheet-header-grid {
+    grid-template-columns: minmax(430px, 520px) minmax(0, 1fr);
+  }
+}
+
+@container sheet-inner (min-width: 1160px) {
+  .sheet-header-grid {
+    grid-template-columns: minmax(470px, 570px) minmax(0, 1fr);
+  }
+}
+
+.sheet-core-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.sheet-core-right-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+@container sheet-inner (min-width: 760px) {
+  .sheet-core-grid {
+    grid-template-columns: minmax(330px, 0.96fr) minmax(0, 1.24fr);
+  }
+  .sheet-core-right {
+    grid-column: 1 / -1;
+  }
+  .sheet-core-right-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+}
+
+@container sheet-inner (min-width: 1080px) {
+  .sheet-core-grid {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(400px, 1.38fr) minmax(290px, 0.9fr);
+    align-items: stretch;
+  }
+  .sheet-core-right {
+    grid-column: auto;
+  }
+  .sheet-core-right-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    height: 100%;
+  }
+}
+
+@container sheet-inner (min-width: 1220px) {
+  .sheet-core-grid {
+    grid-template-columns: minmax(350px, 0.96fr) minmax(440px, 1.34fr) minmax(310px, 0.9fr);
+  }
+}
+
+.sheet-gear-artifacts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.sheet-gear-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@container sheet-inner (min-width: 760px) {
+  .sheet-gear-artifacts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet-gear-bottom-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  }
+}
+
+.sheet-powers-features-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.sheet-powers-spells-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@container sheet-inner (min-width: 760px) {
+  .sheet-powers-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet-powers-spells-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container sheet-inner (min-width: 1080px) {
+  .sheet-powers-spells-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sheet-bio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.sheet-bio-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@container sheet-inner (min-width: 760px) {
+  .sheet-bio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet-bio-right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@container sheet-inner (min-width: 1080px) {
+  .sheet-bio-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+  .sheet-bio-right {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Fantasy ability card frames, modifier medallions & metallic divider rules */
+.ability-card-frame {
+  position: relative;
+}
+
+[data-theme='base-simple'] .ability-card-frame {
+  border-top: 2px solid var(--border-subtle);
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.stat-number-input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.stat-number-input::-webkit-outer-spin-button,
+.stat-number-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ability-mod-medallion {
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--ornament-metal, var(--border-strong));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-subtle) 70%, transparent);
+}
+
+[data-theme='base-simple'] .ability-mod-medallion {
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.grimoire-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ornament-metal, var(--border-subtle)) 75%, transparent),
+    transparent
+  );
+}
+
+[data-theme='base-simple'] .grimoire-rule {
+  background: var(--border-subtle);
+}
+
+/* Subtle theme corner ornamentation (hidden on base-simple) */
+.sheet-ornament {
+  position: relative;
+}
+[data-theme]:not([data-theme='base-simple']) .sheet-ornament::before,
+[data-theme]:not([data-theme='base-simple']) .sheet-ornament::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: var(--ornament-metal, var(--banner-trim));
+  opacity: 0.9;
+}
+[data-theme]:not([data-theme='base-simple']) .sheet-ornament::before {
+  top: 4px;
+  left: 4px;
+  border-top: 2px solid var(--ornament-metal, var(--banner-trim));
+  border-left: 2px solid var(--ornament-metal, var(--banner-trim));
+}
+[data-theme]:not([data-theme='base-simple']) .sheet-ornament::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 2px solid var(--ornament-metal, var(--banner-trim));
+  border-right: 2px solid var(--ornament-metal, var(--banner-trim));
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "common",
+    "name": "Common",
+    "category": "common",
+    "typicalSpeakers": "Humans, Alliance races",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3600,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "darnassian",
+    "name": "Darnassian",
+    "category": "common",
+    "typicalSpeakers": "Night elves",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3605,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "dwarvish",
+    "name": "Dwarvish",
+    "category": "common",
+    "typicalSpeakers": "Dwarves (also called Dwarven)",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3606,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "gnomish",
+    "name": "Gnomish",
+    "category": "common",
+    "typicalSpeakers": "Gnomes",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3607,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "gutterspeak",
+    "name": "Gutterspeak",
+    "category": "common",
+    "typicalSpeakers": "Forsaken undead",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3608,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "orcish",
+    "name": "Orcish",
+    "category": "common",
+    "typicalSpeakers": "Orcs, Horde races",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3626,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "taur_ahe",
+    "name": "Taur-ahe",
+    "category": "common",
+    "typicalSpeakers": "Tauren",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3628,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "zandali",
+    "name": "Zandali",
+    "category": "common",
+    "typicalSpeakers": "Trolls",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3632,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "draconic",
+    "name": "Draconic",
+    "category": "rare",
+    "typicalSpeakers": "Dragons, Dracthyr",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3642,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "eredun",
+    "name": "Eredun",
+    "category": "rare",
+    "typicalSpeakers": "Demons, Felsworn, Warlocks",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3644,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "kalimag",
+    "name": "Kalimag",
+    "category": "rare",
+    "typicalSpeakers": "Elementals, Shamans",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3646,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "nerglish",
+    "name": "Nerglish",
+    "category": "rare",
+    "typicalSpeakers": "Murlocs",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3648,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "ogre",
+    "name": "Ogre",
+    "category": "rare",
+    "typicalSpeakers": "Ogres",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3649,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "titan",
+    "name": "Titan",
+    "category": "rare",
+    "typicalSpeakers": "Titans, Titan-forged",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3653,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "druidic",
+    "name": "Druidic",
+    "category": "secret",
+    "typicalSpeakers": "Druids",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 409,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "thieves_cant",
+    "name": "Thieves' Cant",
+    "category": "secret",
+    "typicalSpeakers": "Rogues",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 2291,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "draenei",
+    "name": "Draenei",
+    "category": "expansion",
+    "typicalSpeakers": "Draenei",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 456,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "nazja",
+    "name": "Nazja",
+    "category": "expansion",
+    "typicalSpeakers": "Naga",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 457,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "ravenspeech",
+    "name": "Ravenspeech",
+    "category": "expansion",
+    "typicalSpeakers": "Arakkoa",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 473,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "thalassian",
+    "name": "Thalassian",
+    "category": "expansion",
+    "typicalSpeakers": "Blood elves, High elves, Void elves",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 475,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "nerubian",
+    "name": "Nerubian",
+    "category": "expansion",
+    "typicalSpeakers": "Nerubians",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 562,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "tuskarr",
+    "name": "Tuskarr",
+    "category": "expansion",
+    "typicalSpeakers": "Tuskarrs",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 563,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "vrykul",
+    "name": "Vrykul",
+    "category": "expansion",
+    "typicalSpeakers": "Vrykuls",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 564,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "hozen",
+    "name": "Hozen",
+    "category": "expansion",
+    "typicalSpeakers": "Hozen",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 446,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "mantid",
+    "name": "Mantid",
+    "category": "expansion",
+    "typicalSpeakers": "Mantid",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 447,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "mogu",
+    "name": "Mogu",
+    "category": "expansion",
+    "typicalSpeakers": "Mogu, Pandarian natives",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 454,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "pandaren",
+    "name": "Pandaren",
+    "category": "expansion",
+    "typicalSpeakers": "Pandaren, Pandarian natives",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 455,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "category": "expansion",
+    "typicalSpeakers": "Goblins",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 108,
+      "edition": "v1.0"
+    }
+  }
+]

@@ -1,0 +1,1958 @@
+[
+  {
+    "id": "close_combat_spellcaster",
+    "name": "Close Combat Spellcaster",
+    "category": "general",
+    "edition": "v1.0",
+    "prerequisiteText": "The ability to cast at least one spell You're adept at casting spells in the thick of combat",
+    "description": "Prerequisite: The ability to cast at least one spell You're adept at casting spells in the thick of combat. You gain the following benefits: Being within 5 feet of a hostile creature doesn't impose Class Proficiencies Gained disadvantage on your ranged spell attack rolls. Druid Light armor Light armor, medium armor, shields, Your spell attacks ignore half cover and three-quarters cover against targets within 30 feet of you. You learn one cantrip that requires an attack roll from the Hunter simple weapons, martial weapons, druid, mage, priest, shaman, or warlock spell list. Your one skill from the class's skill list Mage — Light armor, medium armor, shields, Paladin simple weapons, martial weapons spellcasting ability for this cantrip depends on the spell list you choose from: Intelligence for mage or warlock; Wisdom for druid or shaman; or Charisma for priest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3703,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "close_quarters_shooter",
+    "name": "Close Quarters Shooter",
+    "category": "general",
+    "edition": "v1.0",
+    "description": "Priest — You are trained in making ranged attacks at close quarters. Light armor, one skill from the class's Rogue skill list, thieves' tools Light armor, medium armor, shields, Shaman simple weapons Warlock — Light armor, medium armor, shields, Warrior simple weapons, martial weapons Note that multiclassing is not encouraged for Warcraft 5E: Champions content. Even moreso than in standard 5th Edition, these classes tend to have significant, impactful features in their early levels, making multiclass \"dips\" disproportionately powerful. Instead, the Multiclass Feats section of this chapter presents an alternative approach to obtaining features from other classes.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3729,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "heavy_ranged_expert",
+    "name": "Heavy Ranged Expert",
+    "category": "general",
+    "edition": "v1.0",
+    "description": "You can use the strength and range of heavy ranged weapons to dispatch your foes. You gain the following benefits: Attacking a prone creature doesn't impose disadvantage on your ranged weapon attack rolls. Your ranged weapon attacks ignore half cover and threequarters cover against targets greater than 30 feet away from you. Once per turn, when you make a successful ranged attack with a heavy ranged weapon against a target greater than 30 feet away from you and roll damage, you can roll one of the weapon's damage dice an additional time and add it as extra damage of the weapon's damage type.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3751,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "light_ranged_expert",
+    "name": "Light Ranged Expert",
+    "category": "general",
+    "edition": "v1.0",
+    "description": "You are practiced in the use of light ranged weapons, and can use them to strike quickly and unexpectedly in combat. You gain the following benefits: You can draw a hand crossbow, pistol, or shortbow as part of an attack you make with the weapon. Once per turn when you make a ranged weapon attack, you can move up to 5 feet as part of the attack, before you make your attack roll. This movement doesn't provoke opportunity attacks. When you use the Attack action on your turn, you can use a bonus action to attack with a hand crossbow, pistol, or shortbow you are holding. If you make this attack with a pistol while engaging in two-weapon fighting, you do not subtract 2 from its damage roll.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3763,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "metamagic_initiate",
+    "name": "Metamagic Initiate",
+    "category": "general",
+    "edition": "v1.0",
+    "prerequisiteText": "Spellcasting or Pact Magic feature Through innate talent or arduous practice, you have learned how to twist and augment your spells in potent ways",
+    "description": "Prerequisite: Spellcasting or Pact Magic feature Through innate talent or arduous practice, you have learned how to twist and augment your spells in potent ways. You gain the following benefits: You learn two Metamagic options of your choice from the sorcerer class (detailed in the Player's Handbook and Tasha's Cauldron of Everything). You can use only one Metamagic option on a spell when you cast it, unless the option says otherwise. Whenever you reach a level that grants the Ability Score Improvement feature, you can replace one of these Metamagic options with another one from the sorcerer class. You gain a number of sorcery points to spend on Metamagic equal to your proficiency bonus (these points are added to any sorcery points you have from another source but can be used only on Metamagic). You regain all spent sorcery points when you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3769,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "stronger_than_you_look",
+    "name": "Stronger Than You Look",
+    "category": "general",
+    "edition": "v1.0",
+    "prerequisiteText": "Small size You are able to wield massive weapons despite your small stature, to the surprise of your enemies",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Small size You are able to wield massive weapons despite your small stature, to the surprise of your enemies. You gain the following benefits: Increase your Strength or Constitution score by 1, to a maximum of 20. You do not have disadvantage on attack rolls with heavy weapons as a result of your size. You have advantage on your first attack roll made with a heavy weapon during combat.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3783,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "thrown_weapon_master",
+    "name": "Thrown Weapon Master",
+    "category": "general",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "dex"
+      ]
+    },
+    "description": "You are an expert at the techniques of throwing weapons, and their application in combat. You gain the following benefits: Increase your Strength or Dexterity score by 1, to a maximum of 20. Attacking at long range doesn't impose disadvantage on your ranged weapon attack rolls with thrown weapons. When you hit a creature with a ranged weapon attack with a thrown weapon, you have advantage on your next melee weapon attack against it before the end of your next turn. You can engage in two-weapon fighting even when the one-handed melee weapons you are wielding aren't light, if at least one of them has the thrown property.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3791,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "versatile_weapon_master",
+    "name": "Versatile Weapon Master",
+    "category": "general",
+    "edition": "v1.0",
+    "description": "You've mastered the art of using weapons in different ways, altering your attack patterns mid-swing. While you are wielding a melee weapon with the versatile property with which you are proficient and no other weapons, you gain the following benefits: You can don or doff a shield as a bonus action. If you miss a melee weapon attack you make on your turn while wielding your weapon with two hands, you can immediately make a new melee weapon attack against the same target using your weapon with one hand. You can only make this attack once per turn. If you miss a melee weapon attack you make on your turn while wielding your weapon with one hand, you can immediately attempt to shove that creature. You can only make this attempt once per turn.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3801,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "blessings_of_the_loa",
+    "name": "Blessings of the Loa",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Troll You are favored by one or more of the great loa spirits",
+    "description": "Prerequisite: Troll You are favored by one or more of the great loa spirits. You learn one priest cantrip of your choice. You also learn the bless and enhance ability spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Charisma is your spellcasting ability for all three spells.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3815,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "boon_companion",
+    "name": "Boon Companion",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Human You're an inspiration to everyone",
+    "description": "Prerequisite: Human You're an inspiration to everyone. When an ally you can see within 30 feet of you rolls a 1 on the d20 for an attack roll, an ability check, or a saving throw, you can use your reaction to let the ally reroll the die. The ally must use the new roll. When you use this ability, you can't use your Human Spirit racial trait before the end of your next turn.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3821,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "demonic_resilience",
+    "name": "Demonic Resilience",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Orc Your past exposure to demonic power has made you resistant to fel energies",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Orc Your past exposure to demonic power has made you resistant to fel energies. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. You have resistance to fire damage and necrotic damage. Whenever a fiend forces you to make a Wisdom saving throw, you have advantage on the roll.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3827,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "dwarven_fortitude",
+    "name": "Dwarven Fortitude",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Dwarf You have the blood of dwarf heroes flowing through your veins",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Dwarf You have the blood of dwarf heroes flowing through your veins. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. Whenever you take the Dodge action in combat, you can spend one Hit Die to heal yourself. Roll the die, add your Constitution modifier, and regain a number of hit points equal to the total (minimum of 1).",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3835,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "earthen_heritage",
+    "name": "Earthen Heritage",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Dwarf You are especially attuned to your earthen ancestry",
+    "description": "Prerequisite: Dwarf You are especially attuned to your earthen ancestry. You learn the mold earth cantrip. You also learn the absorb elements and earthbind spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Wisdom is your spellcasting ability for all three spells.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3843,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "gnomish_ingenuity",
+    "name": "Gnomish Ingenuity",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Gnome You have a natural aptitude with artifice and magic",
+    "description": "Prerequisite: Gnome You have a natural aptitude with artifice and magic. You learn the identify spell and can cast it at will, without expending a spell slot or requiring material components. You also learn knock and dispel magic, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Intelligence is your spellcasting ability for all three spells.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3847,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "human_determination",
+    "name": "Human Determination",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Human You are filled with a determination that can draw the unreachable within your reach",
+    "description": "Prerequisite: Human You are filled with a determination that can draw the unreachable within your reach. You gain the following benefits: Increase one ability score of your choice by 1, to a maximum of 20. When you make an attack roll, an ability check, or a saving throw, you can do so with advantage. Once you use this ability, you can't use it again until you finish a short or long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3853,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "i_can_fix_that",
+    "name": "I Can Fix That!",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Gnome You have a knack for fixing things",
+    "description": "Prerequisite: Gnome You have a knack for fixing things. You learn the mending cantrip. You also learn the cure wounds and lesser restoration spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Intelligence is your spellcasting ability for these spells. In addition, constructs can benefit from your spells that restore hit points, even if the spell normally has no effect on such creatures.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3867,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "natures_blessings",
+    "name": "Nature's Blessings",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Night elf You learn the magic of the primeval woods, which are revered and protected by your people",
+    "description": "Prerequisite: Night elf You learn the magic of the primeval woods, which are revered and protected by your people. You learn one druid cantrip of your choice. You also learn the longstrider and pass without trace spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. Wisdom is your spellcasting ability for all three spells.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3873,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "orcish_fury",
+    "name": "Orcish Fury",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Orc Your inner fury burns tirelessly",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Orc Your inner fury burns tirelessly. You gain the following benefits: Increase your Strength or Constitution score by 1, to a maximum of 20. When you hit with an attack using a simple or martial weapon, you can roll one of the weapon's damage dice an additional time and add it as extra damage of the weapon's damage type. Once you use this ability, you can't use it again until you finish a short or long rest. Immediately after you use your Relentless Endurance trait, you can use your reaction to make one weapon attack.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3879,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "strength_of_the_earth_mother",
+    "name": "Strength of the Earth Mother",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Tauren The Earth Mother has granted you great strength and hardiness",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "con"
+      ]
+    },
+    "unarmoredAcFormula": "13 + your Constitution modifier",
+    "description": "Prerequisite: Tauren The Earth Mother has granted you great strength and hardiness. You gain the following benefits: Increase your Strength or Constitution score by 1, to a maximum of 20. Your hide is tough enough to turn blades. While you are not wearing any armor, your Armor Class equals 13 + your Constitution modifier. You can use a shield and still gain this benefit. When you successfully shove a creature with your Hammering Horns racial trait, the target also takes damage as if hit by your horns unarmed strike.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3885,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "superior_regeneration",
+    "name": "Superior Regeneration",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Troll You possess more powerful regenerative capabilities",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Troll You possess more powerful regenerative capabilities. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. You regain all spent Hit Dice at the end long rest. Whenever you would roll Hit Dice to regain hit points, you use the highest number possible for each die.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3893,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "superior_shadowmeld",
+    "name": "Superior Shadowmeld",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Night elf With Elune's blessings, you can easily fade into the shadows",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex",
+        "wis",
+        "cha"
+      ]
+    },
+    "description": "Prerequisite: Night elf With Elune's blessings, you can easily fade into the shadows. You gain the following benefits: Increase your Dexterity, Wisdom, or Charisma score by 1, to a maximum of 20. When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3903,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "tauren_reincarnation",
+    "name": "Tauren Reincarnation",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Tauren The Earth Mother can bring you back from the brink of death",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Tauren The Earth Mother can bring you back from the brink of death. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. When you begin your turn with 0 hit points, before making your death saving throw you can choose to gain a number of hit points equal to your level plus your Constitution modifier. Once you use this ability, you can't use it again until you finish a long rest. If a spell, such as raise dead, has the sole effect of restoring you to life (but not undeath), the caster doesn't need material components to cast the spell on you.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3911,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "touch_of_the_grave",
+    "name": "Touch of the Grave",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Undead You surge with the dark magic used to reanimate you",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "int",
+        "cha"
+      ]
+    },
+    "description": "Prerequisite: Undead You surge with the dark magic used to reanimate you. You gain the following benefits: Increase your Intelligence or Charisma score by 1, to a maximum of 20. You gain resistance to necrotic damage. You learn one cantrip and one 1st level spell of your choice, both of which must be from the necromancy school of magic. You can cast the 1st level spell without expending a spell slot, and regain the ability to do so when you finish a long rest. You can also cast this spell using any spell slots you have. The spells' spellcasting ability is the ability increased by this feat.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3923,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "will_of_the_forsaken",
+    "name": "Will of the Forsaken",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Undead Increase your Strength or Constitution score by 1, to a maximum of 20",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "con"
+      ]
+    },
+    "description": "Prerequisite: Undead Increase your Strength or Constitution score by 1, to a maximum of 20. You gain proficiency with smith's tools. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. When you craft a nonmagical item using smith's tools, it requires half the amount of materials and time to craft. With 10 minutes of work, you can temporarily improve a melee weapon's balance or sharpness, giving it the ability to deal fierce damage when needed the most. To use this benefit, you must have smith's tools with you, and the weapon must be within reach. When this weapon deals damage, its wielder can expend the improvement to roll one of the weapon's damage dice an additional time and add it as extra damage of the weapon's damage type. You must finish a short or long rest before you can improve a weapon again, and any weapons you have modified lose this improvement when you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3931,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "enchanter",
+    "name": "Enchanter",
+    "category": "racial",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "con"
+      ]
+    },
+    "description": "You have learned how to channel your suffering into unwavering resolve. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. You can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a short or long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3937,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "alchemist",
+    "name": "Alchemist",
+    "category": "profession",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "int",
+        "wis"
+      ]
+    },
+    "description": "You have studied the secrets of alchemy and are an expert in its practice. You gain the following benefits: Increase your Intelligence or Wisdom score by 1, to a maximum of 20. You gain proficiency with alchemist's supplies. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. As an action, you can identify one potion within 5 feet of you, as if you had tasted it. You must see the liquid for this benefit to work. With 10 minutes of work, you can improve the potency of one potion of healing of any rarity. To use this benefit, you must have alchemist's supplies with you, and the potion must be within reach. The creature drinking the potion can forgo the potion's die roll and regains the maximum number of hit points that the potion can restore. You must finish a short or long rest to use this ability again, and any potions you have modified lose their improved potency You have studied the mystical art of enchanting, giving you greater facility with magic and magical items. You gain the following benefits: Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20. You gain proficiency in the Arcana skill. If you're already proficient in Arcana, you instead double your proficiency bonus for any ability check you make with this skill. You learn the detect magic spell, and can cast it once without expending a spell slot. You regain the ability to do so when you finish a short or long rest. You can also cast this spell using any spell slots you have. Magic items with charges can never be destroyed as a result of you expending their last charge. In addition, when such items regain expended charges, they regain one additional charge. You must be attuned to the magic item to gain this benefit, or touching them if they do not require attunement.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3947,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "category": "profession",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex",
+        "int"
+      ]
+    },
+    "description": "You are an expert at constructing dangerous devices---and avoiding their dangerous effects! You gain the following benefits: Increase your Dexterity or Intelligence score by 1, to a maximum of 20. You gain proficiency with tinker's tools. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. When you craft a nonmagical item using tinker's tools, it requires half the amount of materials and time to craft. You have advantage on Dexterity saving throws against effects that you can see, such as traps and spells. To gain this benefit, you can't be blinded, deafened, or incapacitated.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3957,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "herbalist",
+    "name": "Herbalist",
+    "category": "profession",
+    "edition": "v1.0",
+    "description": "when you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3963,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "blacksmith",
+    "name": "Blacksmith",
+    "category": "profession",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "int",
+        "wis"
+      ]
+    },
+    "description": "You are a master blacksmith, able to more easily create powerful weapons and armor. You gain the following benefits: You are adept at harnessing the useful properties of herbs and other plants. You gain the following benefits: Increase your Intelligence or Wisdom score by 1, to a maximum of 20. You gain proficiency with herbalism kits. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. You automatically succeed on checks made to determine whether plants are edible or poisonous using your herbalism kit. You can apply herbal remedies to help yourself or your allies recover from maladies. During a short or long rest, you can remove one poison or disease from a friendly creature within reach. You must have an herbalism kit and either a component pouch or access to local herbs to use this benefit.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3967,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "leatherworker",
+    "name": "Leatherworker",
+    "category": "profession",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex",
+        "wis"
+      ]
+    },
+    "description": "You have mastered the art of working with leather and hide, and can use such materials to reinforce armor. You gain the following benefits: Increase your Dexterity or Wisdom score by 1, to a maximum of 20. You gain proficiency with leatherworker's tools. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. When you craft a nonmagical item using leatherworker's tools, it requires half the amount of materials and time to craft. With 10 minutes of work, you can reinforce armor with leather or hide, giving it the ability to lessen a terrible blow. To use this benefit, you must have leatherworker's tools with you, and the armor must be within reach. When the armor's wearer is hit by an attack, they can expend the improvement to gain resistance to any bludgeoning, piercing, and slashing damage dealt by that attack. You must finish a short or long rest before you can improve armor again, and any armor you have modified lose this improvement when you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3983,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "miner",
+    "name": "Miner",
+    "category": "profession",
+    "edition": "v1.0",
+    "description": "You have spent extensive time in the darkness of caves and other underground environments. You gain the following benefits: If you spend at least 1 minute observing or interacting with another creature outside combat, you can learn certain information about its anatomy. You learn its creature type and its damage vulnerabilities, damage resistances, damage immunities, and condition immunities. In addition, you have advantage on the next attack roll you make against that creature before you finish your next long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3989,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "tailor",
+    "name": "Tailor",
+    "category": "profession",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex",
+        "int",
+        "cha"
+      ]
+    },
+    "description": "You are a master tailor, and even know how to weave protective properties into clothing. You gain the following benefits: Increase your Dexterity, Intelligence, or Charisma score by 1, to a maximum of 20. You gain proficiency with weaver's tools. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. When you craft a nonmagical item using weaver's tools, it requires half the amount of materials and time to craft. With 10 minutes of work, you can line a cloak or clothing with a special weave that is resistant to elemental energy. To use this benefit, you must have weaver's tools with you, and the cloth item must be within reach. When the item's wearer takes acid, cold, fire, lightning, or thunder damage, they can expend the improvement to gain resistance to that damage. You must finish a short or long rest before you can improve a cloth item again, and any items you have modified lose this improvement when you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 3995,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "druid_adept",
+    "name": "Druid Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "con",
+        "wis"
+      ]
+    },
+    "description": "Increase your Strength, Constitution, or Wisdom score by 1, to a maximum of 20. When you make an Intelligence or Wisdom check related to underground environments, your proficiency bonus is doubled if you are using a skill that you're proficient in. You also can't become lost while underground, except by magical means. You gain tremorsense out to a range of 10 feet.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4005,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "skinner",
+    "name": "Skinner",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex",
+        "wis"
+      ]
+    },
+    "description": "Your experience hunting and skinning beasts has made you knowledgeable about the anatomy of all manner of creatures. You gain the following benefits: Increase your Dexterity or Wisdom score by 1, to a maximum of 20. You gain proficiency in the Survival skill. If you're already proficient in Survival, you instead double your proficiency bonus for any ability check you make with this skill. Prerequisite: Wisdom 13 You have learned some of a druid's natural magic and affinity for the wilds, and gain the following benefits: You learn one cantrip of your choice from the druid spell list, and you learn one 1st-level spell of your choice from that list. Wisdom is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of the same level from the druid spell list. You can cast this feat's 1st-level spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have. You learn one Wild Gift option with no prerequisites from the druid class. Wisdom is the spellcasting ability for any spells granted by a wild gift. You can replace this gift with another one whenever you gain a level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4009,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "druid_mastery",
+    "name": "Druid Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Druid Adept feat You have continued your druid training, and gain the following benefits: You learn another cantrip of your choice from the druid spell list, and you learn one spell of level at most half your proficiency bonus from that list",
+    "description": "Prerequisite: Druid Adept feat You have continued your druid training, and gain the following benefits: You learn another cantrip of your choice from the druid spell list, and you learn one spell of level at most half your proficiency bonus from that list. Wisdom is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of level at most half your proficiency bonus from the druid spell list. You can cast this feat's leveled spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4027,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "hunter_adept",
+    "name": "Hunter Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Dexterity 13 and Wisdom 13 You have learned the wilderness lore of hunters, and gain the following benefits: Moving through nonmagical difficult terrain costs you no extra movement",
+    "description": "Prerequisite: Dexterity 13 and Wisdom 13 You have learned the wilderness lore of hunters, and gain the following benefits: Moving through nonmagical difficult terrain costs you no extra movement. You learn two focus techniques of your choice, detailed at the end of the hunter class description. If a technique you use requires your target to make a saving throw to resist its effects, the saving throw DC equals 8 + your proficiency bonus + your Wisdom modifier. You can replace one of these techniques when you gain a level. You gain one focus die, which is a d6, which is used to fuel your techniques. A focus die is expended when you use it. You regain your expended focus die when you finish a short or long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4035,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "hunter_mastery",
+    "name": "Hunter Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Hunter Adept feat You have continued your hunter training, and gain the following benefits: You learn an additional focus technique of your choice",
+    "description": "Prerequisite: Hunter Adept feat You have continued your hunter training, and gain the following benefits: You learn an additional focus technique of your choice. You can replace one of your techniques whenever you gain a level. Your number of focus dice increases to half your proficiency bonus (rounded up). A focus die is expended when you use it, and you regain all expended focus dice when you finish a short or long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4043,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "mage_adept",
+    "name": "Mage Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Intelligence 13 You have unlocked some of a mage's mastery of the arcane, and gain the following benefits: You learn one cantrip of your choice from the mage spell list, and you learn one 1st-level spell of your choice from that list",
+    "description": "Prerequisite: Intelligence 13 You have unlocked some of a mage's mastery of the arcane, and gain the following benefits: You learn one cantrip of your choice from the mage spell list, and you learn one 1st-level spell of your choice from that list. Intelligence is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of the same level from the mage spell list. You can cast this feat's 1st-level spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have. When you finish a short rest, you can regain the free use of this feat's spell, or regain a spell slot of 1st level. After you use this benefit, you can't do so again until you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4051,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "mage_mastery",
+    "name": "Mage Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Mage Adept feat You have continued your mage training, and gain the following benefits: You learn another cantrip of your choice from the mage spell list, and you learn one spell of level at most half your proficiency bonus from that list",
+    "description": "Prerequisite: Mage Adept feat You have continued your mage training, and gain the following benefits: You learn another cantrip of your choice from the mage spell list, and you learn one spell of level at most half your proficiency bonus from that list. Intelligence is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of level at most half your proficiency bonus from the mage spell list. You can cast this feat's leveled spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4065,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "paladin_adept",
+    "name": "Paladin Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Strength 13 and Charisma 13 You are bolstered with righteous might like a paladin, and gain the following benefits You can use the paladin's Lay on Hands feature, with a pool of hit points equal to your level",
+    "description": "Prerequisite: Strength 13 and Charisma 13 You are bolstered with righteous might like a paladin, and gain the following benefits You can use the paladin's Lay on Hands feature, with a pool of hit points equal to your level. When you hit a creature with a melee weapon attack, you can deal an additional 2d8 radiant damage. The damage increases by 1d8 if the target is an undead or a fiend. Once you deal this damage, you must finish a long rest to do so again.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4073,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "paladin_mastery",
+    "name": "Paladin Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Paladin Adept feat You have continued your paladin training, and gain the following benefits: The pool of hit points for your Lay on Hands ability increases to twice your level",
+    "description": "Prerequisite: Paladin Adept feat You have continued your paladin training, and gain the following benefits: The pool of hit points for your Lay on Hands ability increases to twice your level. You can deal extra radiant damage with your Paladin Adept a feat a number of times equal to your level divided by 4 (rounded up). You regain all uses of this feature when you finish a long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4081,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "priest_adept",
+    "name": "Priest Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "description": "You learn one of the following Words of Power options from the priest class: Holy Word: Serenity, Power Word: Shield, or Shadow Word: Pain. You can use this word once without cost, and regain the ability to do so when you finish a long rest. You can replace this word with another of these three whenever you gain a level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4089,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "priest_mastery",
+    "name": "Priest Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Priest Adept feat You have continued your priest training, and gain the following benefits: You learn another cantrip of your choice from the priest spell list, and you learn one spell of level at most half your proficiency bonus from that list",
+    "description": "Prerequisite: Priest Adept feat You have continued your priest training, and gain the following benefits: You learn another cantrip of your choice from the priest spell list, and you learn one spell of level at most half your proficiency bonus from that list. Charisma is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of level at most half your proficiency bonus from the priest spell list. You can cast this feat's leveled spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4093,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "rogue_adept",
+    "name": "Rogue Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Dexterity 13 You have learned some of a rogue's skill and cunning, and gain the following benefits: Choose one of the following actions: Dash, Disengage, or Hide",
+    "description": "Prerequisite: Dexterity 13 You have learned some of a rogue's skill and cunning, and gain the following benefits: Choose one of the following actions: Dash, Disengage, or Hide. You can perform the chosen action as a bonus action on your turn. You can change the chosen action whenever you gain a level. Choose one of your skill proficiencies. Your proficiency bonus is doubled for any ability check you make that uses this proficiency. You can deal an extra 1d6 damage when you hit a target with a finesse or ranged weapon attack and have advantage on the attack roll, or when another enemy of the target is within 5 feet of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll. Once you use deal this damage, you must finish a short or long rest to do so again.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4101,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "rogue_mastery",
+    "name": "Rogue Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Charisma 13 Like a priest, you have dedicated yourself to a higher power, an gain the following benefits: You learn one cantrip of your choice from the priest spell list, and you learn one 1st-level spell of your choice from that list",
+    "description": "Prerequisite: Charisma 13 Like a priest, you have dedicated yourself to a higher power, an gain the following benefits: You learn one cantrip of your choice from the priest spell list, and you learn one 1st-level spell of your choice from that list. Charisma is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of the same level from the priest spell list. You can cast this feat's 1st-level spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have. Prerequisite: Rogue Adept feat You have continued your rogue training, and gain the following benefits: You can take a bonus action on each of your turns in combat. This action can be used only to take the Dash, Disengage, or Hide action. The extra damage dealt by your Rogue Adept feat increases to a number of d6s equal to your level divided by 4 (rounded up).",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4109,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "shaman_adept",
+    "name": "Shaman Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Wisdom 13 You have learned to invoke the elements like a shaman, and gain the following benefits: You learn one cantrip of your choice from the shaman",
+    "description": "Prerequisite: Wisdom 13 You have learned to invoke the elements like a shaman, and gain the following benefits: You learn one cantrip of your choice from the shaman",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4125,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "warlock_mastery",
+    "name": "Warlock Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "description": "spell list, and you learn one 1st-level spell of your choice from that list. Wisdom is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of the same level from the shaman spell list. You can cast this feat's 1st-level spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have. As a bonus action, you can use one of the Elemental Attunements listed in the shaman class description. The attunement lasts for 10 minutes. Once you use this ability, you must finish a long rest before you can do so again.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4137,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "shaman_mastery",
+    "name": "Shaman Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Shaman Adept feat You have continued your shaman training, and gain the following benefits: You learn another cantrip of your choice from the shaman spell list, and you learn one spell of level at most half your proficiency bonus from that list",
+    "description": "Prerequisite: Shaman Adept feat You have continued your shaman training, and gain the following benefits: You learn another cantrip of your choice from the shaman spell list, and you learn one spell of level at most half your proficiency bonus from that list. Wisdom is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of level at most half your proficiency bonus from the shaman spell list. You can cast this feat's leveled spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4141,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "warlock_adept",
+    "name": "Warlock Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Intelligence 13 You have delved into the dark mysteries of the warlocks, and gain the following benefits: Prerequisite: Warlock Adept feat You have continued your warlock training, and gain the following benefits: You learn another cantrip of your choice from the warlock spell list, and you learn one spell of level at most half your proficiency bonus from that list",
+    "description": "Prerequisite: Intelligence 13 You have delved into the dark mysteries of the warlocks, and gain the following benefits: Prerequisite: Warlock Adept feat You have continued your warlock training, and gain the following benefits: You learn another cantrip of your choice from the warlock spell list, and you learn one spell of level at most half your proficiency bonus from that list. Intelligence is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of level at most half your proficiency bonus from the warlock spell list. You can cast this feat's leveled spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4149,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "warrior_adept",
+    "name": "Warrior Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Strength 13 or Dexterity 13 You have the martial training of a warrior, and gain the following benefits: When you make a weapon attack on your turn, you can make an additional weapon attack",
+    "description": "Prerequisite: Strength 13 or Dexterity 13 You have the martial training of a warrior, and gain the following benefits: When you make a weapon attack on your turn, you can make an additional weapon attack. Once you use this ability, you must finish a long rest before you use it again. You learn two Rage Maneuvers, detailed at the end of the warrior class description. You can use one of these maneuvers once without cost, and regain the ability to do so when you finish a short or long rest. If a maneuver you use requires your target to make a saving throw to resist its effects, the saving throw DC equals 8 + your proficiency bonus + your Strength or Dexterity modifier (your choice). You can replace one of these maneuvers with another one whenever you gain a level.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4161,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "warrior_mastery",
+    "name": "Warrior Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "description": "You learn one cantrip of your choice from the warlock spell list, and you learn one 1st-level spell of your choice from that list. Intelligence is your spellcasting ability for these spells. Whenever you gain a level, you can replace one of these spells with another spell of the same level from the warlock spell list. You can cast this feat's 1st-level spell without a spell slot, and you must finish a long rest before you can cast it in this way again. You can also cast the spell using any spell slots you have. When you cast a damaging spell, you can add your proficiency bonus to one damage roll of that spell. Once you deal this damage, you must finish a short or long rest to do so again. Prerequisite: Warrior Adept feat You have continued your warrior training, and gain the following benefits: You learn an additional rage maneuver of your choice. You can replace one of your maneuvers whenever you gain a level. You can use your rage maneuvers a number of times equal to half your proficiency bonus (rounded up). You can use at most one rage maneuver in a turn, and regain all uses of this ability when you finish a short or long rest.",
+    "source": {
+      "book": "Champions of Azeroth.md",
+      "line": 4169,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "lifelike",
+    "name": "Lifelike",
+    "category": "racial",
+    "edition": "v1.0",
+    "description": "As detailed in chapter 6 of the Player's Handbook, feats are an optional way of enhancing your character. The following feats relate to the content of Champions of Northrend, to add to the many feats found in Champions of Azeroth and other 5E sources.",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 568,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "death_knight_adept",
+    "name": "Death Knight Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Strength 13 and Charisma 13, not a death knight You have been touched by the icy hand of death, and gain the following benefits: Prerequisite: Undead Whether from magic, excellent embalming, or a gentle death, your undead nature is less pronounced",
+    "description": "Prerequisites: Strength 13 and Charisma 13, not a death knight You have been touched by the icy hand of death, and gain the following benefits: Prerequisite: Undead Whether from magic, excellent embalming, or a gentle death, your undead nature is less pronounced. Rolls made to discern your undead nature have disadvantage, and you have advantage on saving throws against effects that can affect you only because of your undead type. In addition, choose one subrace for your race (likely your subrace before becoming undead). You gain that subrace's traits, except for its Ability Score Increase.",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 572,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "scribe",
+    "name": "Scribe",
+    "category": "profession",
+    "edition": "v1.0",
+    "description": "You gain the Undead Nature racial trait of the Undead subrace. If you already have this trait, you gain immunity to disease and the poisoned condition. When you damage a creature with an attack or a spell, you can cause the attack or spell to deal an additional 1d8 necrotic damage to the creature. Once you use this trait, you can't use it again until you finish a short or long rest.",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 582,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "death_knight_mastery",
+    "name": "Death Knight Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Death Knight Adept feat You have continued down the dark path of the death knight, and gain the following benefits: The additional necrotic damage dealt by this feature increases to 2d8",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "description": "Prerequisite: Death Knight Adept feat You have continued down the dark path of the death knight, and gain the following benefits: The additional necrotic damage dealt by this feature increases to 2d8. As a bonus action, you can gain the benefits of one of the 6th-level Runeforging enchantments listed in the death knight class description. The enchantment lasts for 10 minutes. Once you use this ability, you must finish a long rest before you can do so again. You are an expert in the art of inscription, and are especially proficient with spell scrolls. You gain the following benefits: Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20. You gain proficiency with calligrapher's supplies. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. When you craft a nonmagical item using calligrapher's supplies, it requires half the amount of materials and time to craft. You can use a spell scroll even if its spell is not on your class's spell list, but otherwise using the normal rules for using a spell scroll. If your class doesn't allow you to cast spells, you can attempt to use a spell scroll anyway, using the normal rules for casting a spell from a scroll of a level higher than you can normally cast. In this case you choose whether to use Intelligence, Wisdom, or Charisma as your spellcasting ability. When you cast a spell from a spell scroll, you can use your spell save DC and spell attack bonus, instead of those provided by the spell scroll.",
+    "source": {
+      "book": "Champions of Northrend.md",
+      "line": 586,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "arcane_teleportation",
+    "name": "Arcane Teleportation",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Blood elf Your study of high elven lore has unlocked magical power that few other elves possess",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "int",
+        "cha"
+      ]
+    },
+    "description": "Prerequisite: Blood elf Your study of high elven lore has unlocked magical power that few other elves possess. Drawing on this knowledge, you can momentarily stride through the Twisting Nether to shorten your path from one place to another. You gain the following benefits: Increase your Intelligence or Charisma score by 1, to a maximum of 20. You learn the misty step spell and can cast it once without expending a spell slot. You regain the ability to cast it in this way when you finish a short or long rest. You can also cast this spell using spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 499,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "arcane_torrent",
+    "name": "Arcane Torrent",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Blood elf Blood elves have a natural ability to manipulate arcane energy, thanks to their exposure to the magical Sunwell",
+    "description": "Prerequisite: Blood elf Blood elves have a natural ability to manipulate arcane energy, thanks to their exposure to the magical Sunwell. You learn the spell dispel magic, which you can cast once without expending a spell slot. You regain the ability to cast this spell in this way when you finish a long rest. If your dispel magic is successful, you receive one of the following benefits: You regain an expended spell slot of level at most half your proficiency bonus. You gain temporary hit points equal to your level + your Intelligence modifier. You can also cast dispel magic using spell slots you have of the appropriate level, though if you do so, you don't receive this feat's additional benefit. Intelligence is your spellcasting ability for this spell.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 507,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "demon_hunter_adept",
+    "name": "Demon Hunter Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Dexterity 13, not a demon hunter You have been initiated into the dark rites of the demon hunters, and gain the following benefits: You gain the demon hunter's Spectral Sight ability",
+    "description": "Prerequisite: Dexterity 13, not a demon hunter You have been initiated into the dark rites of the demon hunters, and gain the following benefits: You gain the demon hunter's Spectral Sight ability. When you take the Attack action on your turn, you can move up to your movement before making one of its attacks, which doesn't provoke opportunity attacks. If this attack hits, it deals additional felfire damage equal to your proficiency bonus. This additional damage is doubled if your target is a fiend. Once you use this ability, you must finish a short or long rest before you can do so again.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 517,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "demon_hunter_mastery",
+    "name": "Demon Hunter Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Demon Hunter Adept feat You have continued your demon hunter training, and gain the following benefits: Choose a fel mutation, detailed at the end of the demon hunter class description",
+    "description": "Prerequisite: Demon Hunter Adept feat You have continued your demon hunter training, and gain the following benefits: Choose a fel mutation, detailed at the end of the demon hunter class description. You gain this fel mutation's base benefit. As a bonus action, you can gain the Greater Mutation benefit of your chosen fel mutation for 1 minute. Once you use this ability, you must finish a long rest before you can do so again. You have a d6 chaos die for this mutation.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 525,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "glaive_master",
+    "name": "Glaive Master",
+    "category": "general",
+    "edition": "v1.0",
+    "description": "You are an expert in the use of throwing glaives and warglaives, favored by night elf huntresses and troll shadowhunters alike. You gain the following benefits: Attacking at long range doesn't impose disadvantage on your ranged weapon attack rolls with throwing glaives or warglaives. If you attack with a throwing glaive as part of the Attack action on your turn, you can use a bonus action immediately after to make another attack with it. You can engage in two-weapon fighting with warglaives even though the weapons aren't light. While doing so, you gain a +1 bonus to AC.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 535,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "greater_corruption",
+    "name": "Greater Corruption",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Felsworn Your demonic corruption has twisted your body and spirit",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "con"
+      ]
+    },
+    "unarmoredAcFormula": "13 + your Constitution modifier",
+    "description": "Prerequisite: Felsworn Your demonic corruption has twisted your body and spirit. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. You have resistance to fire and necrotic damage, and your Infernal Power trait can use either damage type, chosen whenever you use it. Your skin hardens and toughens, becoming covered in fel hide or demonic scales. While you are not wearing any armor, your Armor Class equals 13 + your Constitution modifier. You can use a shield and still gain this benefit.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 545,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "jewelcrafter",
+    "name": "Jewelcrafter",
+    "category": "profession",
+    "edition": "v1.0",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex",
+        "int"
+      ]
+    },
+    "description": "You are a practiced jewelcrafter, capable of making jewelry of great beauty and power. You gain the following benefits: Increase your Dexterity or Intelligence score by 1, to a maximum of 20. You gain proficiency with jeweler's tools. If you are already proficient with them, you add double your proficiency bonus to checks you make with them. When you craft a nonmagical item using jeweler's tools, it requires half the amount of materials and time to craft. With 10 minutes of work, you can use your jeweler's tools to craft a small trinket that can restore one's strength. You can keep this trinket or give it away. As an action, a creature can use this trinket to regain hit points equal to 1d6 + your level. A trinket can only be used once, at which point it loses its potency. You must complete a short or long rest before you can create another trinket, and any unused trinkets lose their potency when you complete a long rest.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 553,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "sight_of_the_prophet",
+    "name": "Sight of the Prophet",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Draenei You have been granted the gift of Sight",
+    "description": "Prerequisite: Draenei You have been granted the gift of Sight. You learn the comprehend languages spell and can cast it at will, without expending a spell slot. You also learn the spells augury and clairvoyance, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 565,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "soldier_of_the_light",
+    "name": "Soldier of the Light",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Draenei The Light has granted you the strength to fight against the forces of evil, wherever they can be found",
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "con",
+        "int"
+      ]
+    },
+    "description": "Prerequisite: Draenei The Light has granted you the strength to fight against the forces of evil, wherever they can be found. You gain the following benefits: Increase your Strength, Constitution, or Intelligence score by 1, to a maximum of 20. You learn the spells detect evil and good and protection from evil and good, each of which you can cast once without expending a spell slot. You regain the ability to cast those spells in this way when you finish a short or long rest. You can also cast these spells using spell slots you have of the appropriate level.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 571,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "twinblade_master",
+    "name": "Twinblade Master",
+    "category": "general",
+    "edition": "v1.0",
+    "description": "You have mastered the twinblade, favored by spellbreakers and other elven warriors. You gain the following benefits: While you wield a twinblade, it gains the finesse property. In addition, its two-handed property is replaced by versatile (2d6), allowing it to be wielded with one or two hands. While you are wielding a twinblade with two hands, you gain a +1 bonus to AC.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 579,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "uncorrupted",
+    "name": "Uncorrupted",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Felsworn Your fel corruption is less prominent or easily concealed",
+    "description": "Prerequisite: Felsworn Your fel corruption is less prominent or easily concealed. Rolls made to discern your demonic nature have disadvantage, and you have advantage on saving throws against effects that can affect you only because of your fiend type. In addition, choose one subrace for your race (likely your subrace before becoming felsworn). You gain that subrace's traits, except for its Ability Score Increase.",
+    "source": {
+      "book": "Champions of Outland.md",
+      "line": 585,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "monk_adept",
+    "name": "Monk Adept",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "prerequisiteText": "Dexterity 13 and Wisdom 13, not a monk You have trained in the martial arts, and gain the following benefits: Your speed increases by 10 feet",
+    "description": "Prerequisite: Dexterity 13 and Wisdom 13, not a monk You have trained in the martial arts, and gain the following benefits: Your speed increases by 10 feet. You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes, and you can roll a d4 in place of their normal damage. When you use Hozen Hozen the Attack action with an unarmed strike on your turn, you Mantid Mantid can make one unarmed strike as a bonus action. You can use a bonus action on your turn to take the Dash, Mogu Mogu, other Pandarian natives Disengage, or Dodge action. Once you use this bonus Pandaren Pandaren, other Pandarian natives action, you must finish a short or long rest to use it again.",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 446,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "monk_mastery",
+    "name": "Monk Mastery",
+    "category": "multiclass",
+    "edition": "v1.0",
+    "description": "### Feats As detailed in chapter 6 of the Player's Handbook, feats are an optional way of enhancing your character. The following feats relate to the content of Champions of Pandaria, to add to the many feats found in Champions of Azeroth and other 5E sources.",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 466,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "advanced_goblin_science",
+    "name": "Advanced Goblin Science",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Goblin You can prepare more advanced engineering devices or alchemical potions in your spare time",
+    "description": "Prerequisite: Goblin You can prepare more advanced engineering devices or alchemical potions in your spare time... though beware possible side effects! You can cast the spells invisibility, levitate, and spider climb on yourself. You can cast each spell once, and regain the ability to do so when you finish a long rest. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (chosen when you choose this feat), and you can use alchemist's supplies or tinker's tools as a spellcasting focus for them. If you roll a natural 1 on a Constitution saving throw to maintain concentration on a spell cast using this feat, you are immediately knocked prone as your invention fails violently.",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 472,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "built_to_blast",
+    "name": "Built to Blast",
+    "category": "general",
+    "edition": "v1.0",
+    "prerequisiteText": "Goblin Exposure and training has made you extremely good at mishandling explosives without blowing yourself up",
+    "description": "Prerequisite: Goblin Exposure and training has made you extremely good at mishandling explosives without blowing yourself up. You gain the following benefits: You have resistance against the damage caused by explosives. You automatically succeed on any save related to avoiding damage from explosives. Prerequisite: Monk Adept feat You have continued your monk training, and gain the following benefits: The damage die of your unarmed strikes increases to a d6. When you make an unarmed strike as a bonus action, you can make an additional unarmed strike as part of the same bonus action. You must finish a short or long rest before making this additional unarmed strike again.",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 478,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "preserve_balance",
+    "name": "Preserve Balance",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Pandaren Pandaren fight to preserve the balance and harmony of the natural world---and you have the power to do just that",
+    "description": "Prerequisite: Pandaren Pandaren fight to preserve the balance and harmony of the natural world---and you have the power to do just that. When a creature you can see within 30 feet rolls a 1 or 20 on the d20 for an attack roll, an ability check, or a saving throw, you can use your reaction to make the creature reroll the die. The creature must use the new roll. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 492,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "rotund_defense",
+    "name": "Rotund Defense",
+    "category": "racial",
+    "edition": "v1.0",
+    "prerequisiteText": "Pandaren Your thick fur and bear-like bulk help protect you from harm",
+    "description": "Prerequisite: Pandaren Your thick fur and bear-like bulk help protect you from harm. You gain the following benefits while not wearing any armor: Your AC equals 10 + your Dexterity modifier + your Constitution modifier. Bludgeoning, piercing, and slashing damage that you take from nonmagical weapons is reduced by 3. You can use a shield and still gain these benefits.",
+    "source": {
+      "book": "Champions of Pandaria.md",
+      "line": 498,
+      "edition": "v1.0"
+    }
+  },
+  {
+    "id": "dual_heritage_v19",
+    "name": "Dual Heritage",
+    "category": "origin",
+    "edition": "v1.9",
+    "extendedOnly": true,
+    "description": "Origin Feat (Prerequisite: DM Permission) You gain the benefits of an additional heritage. Your DM must approve the selected heritage, to ensure that it makes sense for your character and the story.",
+    "source": {
+      "book": "Champions of Azeroth - Adventurer_s Guide.md",
+      "line": 1177,
+      "edition": "v1.9"
+    }
+  },
+  {
+    "id": "swift_v19",
+    "name": "Swift",
+    "category": "fighting_style",
+    "edition": "v1.9",
+    "extendedOnly": true,
+    "speedBonus": 10,
+    "description": "Fighting Style Feat (Prerequisite: Fighting Style Feature) Your Speed increases by 10 feet.",
+    "source": {
+      "book": "Champions of Azeroth - Adventurer_s Guide.md",
+      "line": 1225,
+      "edition": "v1.9"
+    }
+  },
+  {
+    "id": "crafter_revised_v20",
+    "name": "Crafter (Revised)",
+    "category": "origin",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "description": "Origin Feat You gain the following benefits. Tool Proficiency. You gain proficiency with three different Artisan's Tools of your choice. Discount. Whenever you craft a nonmagical item, you treat its purchase cost as 80 percent of the listed value for the purposes of determining the cost of raw materials and crafting time. Fast Crafting. With 10 minutes of work, you can make 1 day's worth of progress toward crafting a nonmagical item, provided you have the required Artisan's Tools and materials. Once you use this benefit, you can't use it again until you finish a Long Rest.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1317,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "dark_accord_v20",
+    "name": "Dark Accord",
+    "category": "origin",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "description": "Origin Feat You gain the following benefits. Dark Familiar. You learn your choice of the Pact of the Chain or Pact of the Legion Eldritch Invocation from the Warlock class. Forbidden Magic. You learn a cantrip of your choice from the Warlock spell list. Whenever you gain a new level, you can replace this cantrip with a different Warlock cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells granted by this feat (choose when you select this feat).",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1329,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "dungeon_delver_v20",
+    "name": "Dungeon Delver",
+    "category": "origin",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "description": "Origin Feat You gain the following benefits. Field Training. You gain proficiency with one skill and one tool of your choice. Treasure Lore. You always have the Detect Magic and Identify spells prepared and can cast them with any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat). When you cast Detect Magic as a ritual, its duration is 1 hour; when you cast Identify as a ritual, it doesn't require a Material component.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1335,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "mystic_technique_v20",
+    "name": "Mystic Technique",
+    "category": "origin",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "description": "Origin Feat You gain the following benefits. Level 2 Spell. Choose a level 2 spell from the Divination or Illusion school of magic. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spell (choose when you select this feat). Repeatable. You can take this feat more than once, but you must choose a different spell each time.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1343,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "zealous_fervor_v20",
+    "name": "Zealous Fervor",
+    "category": "origin",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "description": "Origin Feat You gain the following benefits. Sacred Vow. Choose one level 1 spell from the Paladin spell list. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spell (choose when you select this feat). Whenever you finish a Long Rest, you can replace this spell with a different level 1 Paladin spell. Fervent Inspiration. When you cast the spell without a spell slot using this feat, you can choose yourself or one ally within 30 feet of yourself who can see you. That creature gains Inspiration.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1349,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "glaive_master_v20",
+    "name": "Glaive Master (v2.0)",
+    "category": "general",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "dex"
+      ]
+    },
+    "description": "General Feat (Prerequisite: Level 4+, Dexterity 13+) You gain the following benefits. Ability Score Increase. Increase your Dexterity score by 1, to a maximum of 20. Bouncing Glaives. Once on each of your turns when you make an attack with a Throwing Glaive or Warglaive, you can make another attack with the same weapon against a different creature that is within 10 feet of the original target and that is within the weapon's range. Superior Range. When you wield a Throwing Glaive, its range increases to 50/100. When you wield a Warglaive, it gains the Returning and Thrown (30/60) properties.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1363,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "profession_artisan_v20",
+    "name": "Profession Artisan",
+    "category": "general",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "description": "General Feat (Prerequisite: Level 4+, Proficiency with a kind of Artisan's Tools) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 20. Artisan's Expertise. Choose a kind of Artisan's Tools with which you have proficiency. You add double your Proficiency Bonus to any ability check you make that uses that tool. Faster Crafting. Whenever you make a day's worth of progress toward crafting an item using this feat's chosen tool, you instead complete a number of days of progress equal to your Proficiency Bonus. Inspired Craftwork. When you use this feat's chosen tool to craft an item or make a successful ability check, you can gain Inspiration. Once you use this benefit, you can't use it again until you finish a Short or Long Rest.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1369,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "twinblade_master_v20",
+    "name": "Twinblade Master (v2.0)",
+    "category": "general",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "asiOptions": {
+      "amount": 1,
+      "from": [
+        "str",
+        "dex"
+      ]
+    },
+    "description": "General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+) You gain the following benefits. Ability Score Increase. Increase your Strength or Dexterity score by 1, to a maximum of 20. Blade Dancer. Whenever you use two hands to make a melee attack with a Twinblade, you can give it your choice of the Finesse or Heavy property for that attack. Twin Strike. Immediately after you take the Attack action and attack with a Twinblade, you can make one melee attack with its other blade as a Bonus Action. The weapon's damage die for this attack is a d6, or a d8 if you're holding the Twinblade with two hands.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1375,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "quick_draw_v20",
+    "name": "Quick Draw",
+    "category": "fighting_style",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "initiativeBonus": 2,
+    "description": "Fighting Style Feat (Prerequisite: Fighting Style Feature) You gain a +2 bonus to your Initiative rolls, and you ignore the Loading property of weapons. You can load one-handed weapons that you're holding even if you lack a free hand.",
+    "source": {
+      "book": "CoA_ Medivh_s Codex of Champions.md",
+      "line": 1385,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "hunters_instincts_tt",
+    "name": "Hunter's Instincts",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 2,
+    "prerequisiteText": "Level 2+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 2+ Ranger) You gain the following benefits. Primal Awareness. When you reach a Ranger level specified in the Primal Awareness Spells table, you thereafter always have the listed spell prepared. You can cast each of these spells once without expending a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest. Ranger Level Spell",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 62,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "steady_focus_tt",
+    "name": "Steady Focus",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 2,
+    "prerequisiteText": "Level 2+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 6+ Ranger) When you cast a spell whose casting time is a Bonus Action taken immediately after an attack, such as Lightning Arrow or Serpent Sting, you can first mark that attack's target as part of the same Bonus Action. If a creature is already marked by your Hunter's Mark, you move your mark to the target. Otherwise, you can expend a use of your Favored Enemy feature to cast Hunter's Mark on the target. That attack benefits from the bonus damage of Hunter's Mark.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 72,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "trap_mastery_tt",
+    "name": "Trap Mastery",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 2,
+    "prerequisiteText": "Level 2+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 6+ Ranger) When a creature you can see ends its turn within 5 feet of you, you can take a Reaction to cast a trap spell that has a casting time of an action, such as Freezing Trap. The trap appears in that creature's space and triggers 2 Speak with Animals against it immediately. If the spell requires 5 Beast Sense Concentration until the trap triggers, it doesn't require Concentration when cast in this way. Neither the trap | 9 | Speak with Plants | nor any area it creates affects you. | | --- | --- | --- | | 13 | Locate Creature | |",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 78,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "kill_command_tt",
+    "name": "Kill Command",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 6+ Ranger) When a Beast you summoned hits a creature with an attack roll, you can take a Reaction and expend a spell slot to deal an extra 2d8 Force damage to the target, plus 1d8 for each spell slot level above 1.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 102,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "aspect_of_the_eagle_tt",
+    "name": "Aspect of the Eagle",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 10+ Ranger) Rather than gaining Temporary Hit Points when you use your Tireless feature, you can take on the Aspect of the Eagle for 1 hour. For the duration, when you make a melee attack on your turn, your reach for it is 5 feet greater than normal.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 108,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "aspect_of_the_pack_tt",
+    "name": "Aspect of the Pack",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 10+ Ranger) Rather than gaining Temporary Hit Points when you use your Tireless feature, you can take on the Aspect of the Pack for 1 hour. When you do, choose a number of creatures within 30 feet of you up to your Wisdom modifier (minimum of one). For the duration, you and the chosen creatures have a Speed 10 feet greater than normal.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 114,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "aspect_of_the_viper_tt",
+    "name": "Aspect of the Viper",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 10+ Ranger) Rather than gaining Temporary Hit Points when you use your Tireless feature, you can take on the Aspect of the Viper for 1 hour. For the duration, when you make a Constitution saving throw to maintain Concentration, you add your Wisdom modifier (minimum of +1) to the roll.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 124,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "bestial_wrath_tt",
+    "name": "Bestial Wrath",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 14+ Ranger) When you take the Attack action on your turn, you can expend a use of your Nature's Veil to send one Beast you summoned into a frenzy until the start of your next turn. For the duration, it has Advantage on attack rolls, ability checks, and saving throws, and whenever it hits a creature, it deals an extra 3d6 Force damage to that creature.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 132,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "coordinated_assault_tt",
+    "name": "Coordinated Assault",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 14+ Ranger) When you take the Attack action on your turn, you can expend a use of your Nature's Veil to choose one creature you can see as the target of a coordinated assault. When you do so, choose a willing creature within 30 feet of you who can see or hear you. That creature can immediately take a Reaction to make one attack against the target. Until the start of your next turn, you and the chosen creature have Advantage on attack rolls against the target.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 138,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "trueshot_tt",
+    "name": "Trueshot",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 14+ Ranger) When you cast a spell whose casting time is a Bonus Action taken immediately after an attack, such as Lightning Arrow or Serpent Sting, you can expend a use of your Nature's Veil to deal maximum damage with that spell on the turn you cast it.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 144,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "huntmaster_tt",
+    "name": "Huntmaster",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "hunter",
+    "prerequisiteLevel": 18,
+    "prerequisiteText": "Level 18+ Hunter",
+    "description": "Talent Feat (Prerequisite: Level 18+ Ranger) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Hunter Mastery. When you roll the bonus damage of your Hunter's Mark for an attack you make, you can roll the die twice and use either roll.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 152,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "mages_brilliance_tt",
+    "name": "Mage's Brilliance",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 2,
+    "prerequisiteText": "Level 2+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 2+ Wizard) You gain one of the following feats of your choice from D&D: World of Warcraft: Clearcasting, Fingers of Frost, or Hot Streak. You don't gain the feat's Ability Score Increase, and you gain the feat even if you don't meet its prerequisites. Whenever you gain a Wizard level, you can replace the feat with another feat from this list.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 164,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "phantasmal_image_tt",
+    "name": "Phantasmal Image",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 6+ Wizard) You always have the Mirror Image spell prepared, and you gain the following benefits. Additional Duplicates. When you cast Mirror Image using a spell slot of level 3 or higher, you create one additional duplicate for each spell slot level above 2. Mirrored Bolts. Immediately after each of your turns, if you have at least one duplicate from Mirror Image, one duplicate hurls a bolt at a creature you can see within 60 feet of yourself. Make a ranged spell attack against it. On a hit, the target takes Cold, Fire, or Force damage (your choice) equal to 1d6 plus the spell's level.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 172,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "prismatic_barrier_tt",
+    "name": "Prismatic Barrier",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 6+ Wizard) You always have the Mage Armor spell prepared, and you can cast it as a Bonus Action. Whenever you cast it on yourself, choose Cold, Fire, or Force damage. You gain Temporary Hit Points equal to your Wizard level plus your Intelligence modifier, plus 5 for each spell slot level above 1. While you have these Temporary Hit Points, you have Resistance to the chosen damage type, and whenever a creature within 5 feet of you hits you with a melee attack roll, it takes 1d8 damage of the chosen type.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 178,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "shimmer_tt",
+    "name": "Shimmer",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 6+ Wizard) You always have the Misty Step spell prepared. When you cast it, its magic lingers for 1 minute. Until it ends, you can take a Bonus Action to teleport again as the spell allows. The total number of times you can teleport with a single casting, including the first, equals the spell's level.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 188,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "flame_patch_tt",
+    "name": "Flame Patch",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 10+ Wizard) You always have the Flame Strike spell prepared. When you cast it, the ground in its area keeps burning until the end of your next turn. A creature that enters the burning area or ends its turn there starts burning.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 196,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "improved_counterspell_tt",
+    "name": "Improved Counterspell",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 10+ Wizard) You always have the Counterspell spell prepared. When you cast it using a spell slot of a level equal to or higher than the level of the spell you're countering, the creature has Disadvantage on the saving throw.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 202,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "unbound_elemental_tt",
+    "name": "Unbound Elemental",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 10+ Wizard) You always have the Conjure Elemental spell prepared. Whenever you cast it, the spirit is unbound: as a Bonus Action on your later turns, you can move the spirit up to 30 feet if it has no creature Restrained. If you move the spirit into a creature's space, you can force that creature to make the spell's saving throw, and the spirit stops moving for the turn.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 208,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "deep_freeze_tt",
+    "name": "Deep Freeze",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 14+ Wizard) As a Bonus Action, you can expend a spell slot of level 3 or higher to encase a creature you can see within 60 feet of yourself in ice. The creature makes a Constitution saving throw, with Disadvantage if it has the Restrained condition. On a failed save, it takes 3d6 Cold damage, plus 1d6 for each spell slot level above 3, and it has the Stunned condition and a Speed of 0 until the start of your next turn. On a successful save, it takes half as much damage only, and its Speed is halved until the start of your next turn.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 216,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "phoenix_flames_tt",
+    "name": "Phoenix Flames",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 14+ Wizard) As a Bonus Action, you can expend a spell slot of level 3 or higher to call forth a number of phoenix flames equal to the slot's level, which circle you for 1 minute or until you've hurled them all. When you call them, and as a Bonus Action on each of your later turns, you can hurl one flame at a creature you can see within 60 feet of yourself. Make a ranged spell attack against it. On a hit, the target takes 2d6 Fire damage. Then, if the target is burning, the flames flare up, and it immediately takes its burning damage.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 222,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "presence_of_mind_tt",
+    "name": "Presence of Mind",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 14+ Wizard) When you cast a Wizard spell that has a casting time of an action, you can expend a spell slot one level higher than the one you would otherwise use. If you do, you cast the spell as a Bonus Action, and it has the effects it would have if you'd used the lower slot.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 228,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "archmage_tt",
+    "name": "Archmage",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "mage",
+    "prerequisiteLevel": 18,
+    "prerequisiteText": "Level 18+ Mage",
+    "description": "Talent Feat (Prerequisite: Level 18+ Wizard) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Mage Mastery. The feat you gained from Mage's Brilliance improves as follows: Clearcasting. Force Adept lets you treat any 1 or 2 on a damage die as a 3. Fingers of Frost. Cold Mastery also lets your spells ignore Immunity to Cold damage. Hot Streak. Fire Mastery also lets your spells ignore Immunity to Fire damage.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 236,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "roguish_cunning_tt",
+    "name": "Roguish Cunning",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 2,
+    "prerequisiteText": "Level 2+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 2+ Rogue) You gain the following benefits. Combo Points. You have a pool of Combo Points, which can hold a number of points equal to your Dexterity modifier (minimum of 1). After you deal Sneak Attack damage to a creature, you gain 1 Combo Point. If you go 1 minute without gaining a Combo Point, you lose all your Combo Points. When you deal Sneak Attack damage to a creature, you can spend all your Combo Points before rolling the damage. For each Combo Point spent, roll one additional Sneak Attack die as part of that damage. Tools of the Trade. You gain proficiency with the Disguise Kit, Forgery Kit, or Poisoner's Kit.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 252,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "combat_potency_tt",
+    "name": "Combat Potency",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 6+ Rogue)",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 260,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "riposte_tt",
+    "name": "Riposte",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 10+ Rogue) When you use Uncanny Dodge, or as a Reaction when an attacker you can see misses you with an attack roll, you can make one melee attack against the attacker if it's within 5 feet of you. This attack can't deal Sneak Attack damage.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 266,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "turn_the_tables_tt",
+    "name": "Turn the Tables",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 10+ Rogue) When you use Uncanny Dodge, or as a Reaction when an attacker you can see misses you with an attack roll, you can use the Poison or Trip option of your Cunning Strike against the attacker if it's within 5 feet of you, without expending any Sneak Attack dice.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 272,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "vanish_tt",
+    "name": "Vanish",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 10+ Rogue) When you use Uncanny Dodge, or as a Reaction when an attacker you can see misses you with an attack roll, you have the Invisible condition until the end of the current turn.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 278,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "premeditation_tt",
+    "name": "Premeditation",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 6+ Rogue) During combat, once per turn when you gain the Invisible condition, you gain 1 Combo Point.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 288,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "seal_fate_tt",
+    "name": "Seal Fate",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 6+ Rogue) Once per turn, when a creature makes a saving throw against one of your Cunning Strike options, you gain 1 Combo Point.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 294,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "gloomblade_tt",
+    "name": "Gloomblade",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 14+ Rogue) The following effect is now among your Cunning Strike options. Gloomblade (Cost: 2d6). If you add another Cunning Strike effect to this Sneak Attack, the target has Disadvantage on any saving throw that effect forces it to make. In addition, shadow clings to your weapons; until the end of your next turn, your attacks using a weapon deal an extra 1d6 Necrotic or Psychic damage (your choice) on a hit.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 300,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "killing_spree_tt",
+    "name": "Killing Spree",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 14+ Rogue) The following effect is now among your Cunning Strike options. Killing Spree (Cost: 1d6 to 5d6). You can use this effect only when you deal Sneak Attack damage with a melee attack. You vanish and strike like a whirlwind: for each d6 you spend, choose a different creature you can see within 30 feet of yourself, other than the target, and make a melee attack against it with the same weapon, even if it isn't within your reach. You can then teleport to an unoccupied space you can see within 5 feet of one of the creatures you attacked with this effect.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 310,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "marked_for_death_tt",
+    "name": "Marked for Death",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 14,
+    "prerequisiteText": "Level 14+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 14+ Rogue) The following effect is now among your Cunning Strike options. Marked for Death (Cost: 2d6). You mark the target for death for 1 minute. The next time you deal Sneak Attack damage to the marked creature, the mark ends, and you roll 5 additional Sneak Attack dice. If the marked creature drops to 0 Hit Points before the mark ends, you gain 2 Combo Points. While a creature is marked by you, you can't use this effect, and you can't use it with the Sneak Attack that ends a mark.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 316,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "shadowblade_tt",
+    "name": "Shadowblade",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "rogue",
+    "prerequisiteLevel": 18,
+    "prerequisiteText": "Level 18+ Rogue",
+    "description": "Talent Feat (Prerequisite: Level 18+ Rogue) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Rogue Mastery. When you roll Sneak Attack dice and roll a 6 on a die, you can roll another d6 and add it to",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 324,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "warriors_rage_tt",
+    "name": "Warrior's Rage",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 2,
+    "prerequisiteText": "Level 2+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 2+ Fighter) Whenever you hit a creature with an attack roll using a weapon or an Unarmed Strike as part of the Attack action on your turn, you gain 1 Rage Point. You can't have more Rage Points than your Strength or Dexterity modifier (your choice; minimum of 2). If you go 1 minute without gaining a Rage Point, you lose all your Rage Points. You can spend 2 or more Rage Points (no action required) on the following options. Whenever you do, roll 1d6, plus 1d6 for each Rage Point spent beyond 2. Block. When you take damage, you can spend Rage Points to reduce the damage by the total rolled plus your Strength or Dexterity modifier (your choice). Heroic Strike. When you deal damage to a creature with an attack using a weapon or an Unarmed Strike, you can spend Rage Points to deal extra damage equal to the total rolled. The extra damage is the same type as the attack's damage. In addition, the next attack roll made against that creature by a creature other than you before the start of your next turn has Advantage. Pummel. When you force a creature within your weapon's range to make a saving throw on your turn, you can spend Rage Points before it rolls. The creature has Disadvantage on the saving throw, and if it fails, it takes Bludgeoning damage equal to the total rolled.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 336,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "combat_stances_tt",
+    "name": "Combat Stances",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 6+ Fighter) At the start of each of your turns, you can enter one of the following stances (no action required). The stance lasts for 1 minute or until you enter a different stance. Battle Stance. Your attacks grant you Rage Points from Warrior's Rage whether they hit or miss. Defensive Stance. You don't gain Rage Points for hitting with attacks. Instead, you gain 1 Rage Point whenever an enemy makes an attack roll against you.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 348,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "strength_of_the_mountain_tt",
+    "name": "Strength of the Mountain",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 6+ Fighter) Choose one of the following benefits. Whenever you gain a Fighter level, you can replace your choice with the other benefit. Single-Minded Fury. Melee weapons that lack the Two-Handed property count as Light weapons for you while you wield them in one hand. When you attack with one of these weapons and can use its mastery property, you can use the Nick property instead. In addition, the first time on each of your turns that you gain Rage Points, you gain 1 additional Rage Point. Titan's Grip. Two-Handed Melee weapons require only one hand for you. While you wield one in one hand, it counts as a Light weapon and lacks the Heavy and Two-Handed properties, and when you attack with it and can use its mastery property, you can use the Nick property instead. Your ability modifier is halved (round up) for any damage you deal with a weapon wielded this way, including damage from its mastery property.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 358,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "tactician_tt",
+    "name": "Tactician",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 6+ Fighter)",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 364,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "intervene_tt",
+    "name": "Intervene",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 10+ Fighter) When an ally you can see is targeted by an attack roll, you can take a Reaction and expend a use of your Second Wind to move up to half your Speed to an unoccupied space within 5 feet of that ally without provoking Opportunity Attacks. The attack targets you instead. Rather than regaining Hit Points, you reduce the damage you take from the attack by 1d10 plus your Fighter level if it hits.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 368,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "rallying_cry_tt",
+    "name": "Rallying Cry",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 6,
+    "prerequisiteText": "Level 6+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 10+ Fighter) As a Bonus Action, you can expend a use of your Second Wind to let out a rallying cry. Rather than regaining Hit Points, choose up to ten other creatures within 30 feet of you that can hear you, and roll 1d10. Each of them gains Temporary Hit Points equal to the number rolled plus half your Fighter level (round down). These Temporary Hit Points vanish if any remain after 1 minute.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 374,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "enrage_tt",
+    "name": "Enrage",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 10+ Fighter) As a Bonus Action, you can expend a use of your Second Wind to become enraged. Rather than regaining Hit Points, you roll 1d10 and gain a number of Rage Points equal to the number rolled (losing any in excess of your maximum), and the Charmed and Frightened conditions end on you.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 386,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "avatar_tt",
+    "name": "Avatar",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 14+ Fighter) When you use your Action Surge, you can transform into a towering avatar of war until the end of your next turn instead of taking an additional action. When you do so, the Grappled and Restrained conditions end on you, and if you're smaller than Large, you become Large; if there isn't enough room, you instead become the largest size that fits. For the duration, you have Immunity to the Grappled and Restrained conditions, you can't be moved against your will, and when you hit with an attack using a weapon, you roll the weapon's damage dice one additional time and add them to the damage.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 392,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "bladestorm_tt",
+    "name": "Bladestorm",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 14+ Fighter) When you use your Action Surge, you can become a whirling storm of steel until the start of your next turn instead of taking an additional action. For the duration, a 10-foot radius aura centered on you originates from you, and your movement doesn't provoke Opportunity Attacks. When you do so, you can make one melee attack with a weapon against each creature of your choice in the aura, even if it isn't within your reach. You can also make one such attack (no action required) against a creature of your choice whenever the aura enters its space and whenever it enters the aura or ends its turn there. You can attack a creature in this way only once per turn, and you gain 1 Rage Point whenever one of these attacks hits.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 402,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "recklessness_tt",
+    "name": "Recklessness",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 10,
+    "prerequisiteText": "Level 10+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 14+ Fighter) When you use your Action Surge, you can go berserk with reckless fury until the end of your next turn instead of taking an additional action. For the duration, you have Advantage on attack rolls, your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20, and whenever you gain Rage Points, you gain 1 additional Rage Point.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 408,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "battlelord_tt",
+    "name": "Battlelord",
+    "category": "talent_feat",
+    "edition": "v2.0",
+    "extendedOnly": true,
+    "prerequisiteClassId": "warrior",
+    "prerequisiteLevel": 18,
+    "prerequisiteText": "Level 18+ Warrior",
+    "description": "Talent Feat (Prerequisite: Level 18+ Fighter) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Warrior Mastery. When you spend Rage Points, you can treat any 1 or 2 on the dice you roll as a 3.",
+    "source": {
+      "book": "Preview - CoA_ Thrall_s Tome of Talents.md",
+      "line": 416,
+      "edition": "v2.0"
+    }
+  },
+  {
+    "id": "tough",
+    "name": "Tough (5e Core)",
+    "category": "general",
+    "edition": "srd5e",
+    "hpPerLevelBonus": 2,
+    "description": "Your hit point maximum increases by an amount equal to twice your level when you gain this feat, and by an additional 2 hit points every time you gain a level thereafter.",
+    "source": {
+      "book": "5e Core",
+      "line": 1,
+      "edition": "srd5e"
+    }
+  }
+]
