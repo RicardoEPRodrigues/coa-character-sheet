@@ -13,6 +13,7 @@ Modular, offline-capable character builder and interactive sheet for *Champions 
 - `src/components/` — Reusable UI components (`compendium/`, `homebrew/`, `layout/`, `shared/`, `sheet/`, `wizard/`).
 - `src/styles/` — Modular stylesheets (`index.css`, `fonts.css`, `theme-map.css`, `base.css`, `surfaces.css`, `wow-controls.css`, `sheet-layout.css`, `print.css`).
 - `src/themes/`, `src/store/`, `src/services/`, `src/types/` — Semantic tokens (`tokens.css`), 3-layer `themeRegistry.ts`, `assetResolver.ts`, Zustand stores, `imageUtils.ts`, `backupStorage.ts`, `importValidation.ts`, and `localStorageUtils.ts`.
+- `.github/workflows/deploy-pages.yml` — GitHub Actions CI: runs `data:validate`, `typecheck`, `test` and `build` on pushes and PRs to `main`, and deploys `dist/` to GitHub Pages on `main`. Keep asset URLs relative (`base: './'`) so the site works under the `/coa-character-sheet/` sub-path.
 - `scripts/` — Data validation (`validate_data.mjs`), asset sync (`sync_images.mjs`), modular Vite build (`build.mjs`), and local HTTP headless Chromium verifier (`verify_build.mjs`).
 
 ## Current Architecture (`v1.1.0`)

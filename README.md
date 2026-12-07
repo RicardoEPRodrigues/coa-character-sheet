@@ -34,6 +34,7 @@ A modular, local-first interactive character builder and play sheet for **Champi
 ├── LICENSE                     # GNU General Public License v3.0 (GPL-3.0-only)
 ├── public/                     # Static favicon & synced UI images/fonts (public/images/)
 ├── scripts/                    # Data validation, image sync, Vite build, and E2E verification
+├── .github/workflows/          # GitHub Actions: validate, test, build & deploy to GitHub Pages
 └── src/
     ├── main.tsx                # React root bootstrap
     ├── App.tsx                 # Top-level view shell, global shortcuts, wizards & drawers
@@ -219,6 +220,19 @@ npm test
 npm run build
 HOA_BROWSER_PATH="$(command -v chromium || command -v google-chrome)" npm run verify:build
 ```
+
+---
+
+## Deployment (GitHub Pages)
+
+The site is built and published by the GitHub Actions workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml):
+
+- **Push to `main`** (or a manual run from the **Actions** tab): runs `data:validate`, `typecheck`, `test`, and `build`, then deploys `dist/` to GitHub Pages.
+- **Pull requests to `main`**: run the same checks and build, but don't deploy.
+
+The site is served at `https://<user>.github.io/coa-character-sheet/`. Vite is configured with `base: './'`, so every asset URL in the build is relative and the app works under that sub-path without further configuration.
+
+**One-time setup:** in the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 
 ---
 
