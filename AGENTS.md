@@ -5,7 +5,7 @@ Modular, offline-capable character builder and interactive sheet for *Champions 
 ## Folder Map
 - `index.html` — Root HTML launching point for development and Vite production builds.
 - `README.md` & `LICENSE` — Project overview, dev/build/usage documentation, CoA acknowledgements, and verbatim GNU GPL v3 (`GPL-3.0-only`) license.
-- External archive (`../01_Materiais/`) — Outside-repo source materials (`handbooks/`, `extracted/`, `wow-raw/`, `wow-converted/`).
+- `handbooks/` & `extracted/` — Local, gitignored source materials at the repo root: CoA handbook PDF/DOCX files (`handbooks/`) and their Markdown conversions (`extracted/*.md`) produced by `scripts/extract_pdfs.mjs` and consumed by `scripts/extract/*.mjs` (`npm.cmd run data:extract`). Not committed; see README "Scripts & Data Pipeline". Raw WoW UI assets (`wow-raw/`, `wow-converted/`) are likewise local-only and gitignored.
 - `public/images/` & `public/favicon.png` — 260+ local Blizzard UI assets (crests, 9-slice frames, stone/parchment textures) and 3 custom `.ttf` Warcraft fonts (`font-parchment.ttf`, `font-titles.ttf`, `fonte-titless-bold_and_italic.ttf`) served statically from `./images/`.
 - `src/data/*.json` — 10 statically bundled, validated handbook datasets (`races`, `classes`, `progression`, `talents`, `spells`, `items`, `backgrounds`, `conditions`, `companions`, `languages`).
 - `src/engine/` — Pure TypeScript rules & math engine (`computeCharacter.ts`, `attacksAndSpells.ts`, `modifiers.ts`, `resourcesAndRest.ts`, `levelUp.ts`, etc.) + Vitest suite in `src/engine/__tests__/`.
@@ -23,7 +23,7 @@ Modular, offline-capable character builder and interactive sheet for *Champions 
 - **Persistence & Portable Backups**: Resilient `localStorage` with automatic `SecurityError` in-memory fallback (`localStorageUtils.ts`), direct `Save Backup` / `Load Backup` (`.json`) buttons in `TopBar`, portrait/weapon image compression (`imageUtils.ts`), and `CP`/`SP`/`GP` coinage only.
 
 ## Hard Rules for Agents
-1. **NEVER read `/handbooks` or `/extracted`** (`extracted/*.md`) unless explicitly instructed by the user. All canonical game data lives in `src/data/*.json`.
+1. **NEVER read `handbooks/` or `extracted/`** (`extracted/*.md`) unless explicitly instructed by the user. All canonical game data lives in `src/data/*.json`.
 2. **100% Profile Backward Compatibility**: Never break existing `v1.0.0` character JSON exports. New `CharacterState` or `CustomItemEntry` fields must be optional or safely normalized (`src/services/importValidation.ts` & `src/services/profileStorage.ts`).
 3. **Zero Hardcoded Theme Colors Outside `tokens.css`**: Define palette variables exclusively in `src/themes/tokens.css` (mirrored only in `src/themes/themeRegistry.ts` swatch metadata) and consume semantic classes (`bg-banner`, `text-banner-muted`, `border-rarity-heirloom-border`, etc.).
 4. **Preserve Directory Structure**: Do not move or reorganize existing files across `src/`, `scripts/`, or `public/` unless explicitly asked.
