@@ -29,6 +29,7 @@ Modular, offline-capable character builder and interactive sheet for *Champions 
 3. **Zero Hardcoded Theme Colors Outside `tokens.css`**: Define palette variables exclusively in `src/themes/tokens.css` (mirrored only in `src/themes/themeRegistry.ts` swatch metadata) and consume semantic classes (`bg-banner`, `text-banner-muted`, `border-rarity-heirloom-border`, etc.).
 4. **Preserve Directory Structure**: Do not move or reorganize existing files across `src/`, `scripts/`, or `public/` unless explicitly asked.
 5. **Regular Git Commit & Push Reminders**: Whenever you finish making changes to the project, remind the user to commit and push their changes to GitHub (`origin/main`).
+6. **Always `git pull` Before Making Changes**: Before making any edits to the project, always run `git pull` (using `& 'C:\Program Files\Git\cmd\git.exe' pull` if `git` is not on `PATH`) to sync the latest changes from `origin/main`.
 
 ## Verification & Build Commands
 Run on Windows PowerShell via `npm.cmd`:
