@@ -45,7 +45,12 @@ export function OverridePopover({
   }, [open]);
 
   return (
-    <div ref={ref} className="relative inline-flex items-center">
+    <div
+      ref={ref}
+      className={`relative items-center ${
+        compact && !isOverridden && !open ? 'hidden group-hover:inline-flex group-focus-within:inline-flex' : 'inline-flex'
+      }`}
+    >
       <button
         type="button"
         onClick={(e) => {

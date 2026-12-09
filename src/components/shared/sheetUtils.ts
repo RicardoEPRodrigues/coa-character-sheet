@@ -214,3 +214,18 @@ export function sumAbilityBonuses(
   }
   return out;
 }
+
+/** Standard 5e experience thresholds: XP_THRESHOLDS[level - 1] is the XP needed to reach that level. */
+export const XP_THRESHOLDS = [
+  0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000,
+  225000, 265000, 305000, 355000,
+] as const;
+
+/** Progress from the current level's threshold towards the next one (ratio is clamped to 0..1). */
+export function xpProgress(xp: number, level: number): { next: number | null; ratio: number } {
+  const lvl = Math.max(1, Math.min(20, level));
+  if (lvl >= 20) return { next: null, ratio: 1 };
+  const floor = XP_THRESHOLDS[lvl - 1];
+  const next = XP_THRESHOLDS[lvl];
+  return { next, ratio: Math.max(0, Math.min(1, (xp - floor) / (next - floor))) };
+}

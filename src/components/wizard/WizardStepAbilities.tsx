@@ -1,4 +1,4 @@
-import { Dices, RefreshCw } from 'lucide-react';
+import { Dices, Minus, Plus, Wand2 } from 'lucide-react';
 import { ABILITIES, ABILITY_LABELS, type AbilityScoreMethod, type AbilityKey } from '../../types/index.js';
 import {
   getAbilityModifier,
@@ -14,6 +14,7 @@ export function WizardStepAbilities({
   baseAbilities,
   racialBonuses,
   primaryAbilities,
+  className,
   onChangeMethod,
   onChangeScores,
 }: {
@@ -21,6 +22,7 @@ export function WizardStepAbilities({
   baseAbilities: Record<AbilityKey, number>;
   racialBonuses: Partial<Record<AbilityKey, number>>;
   primaryAbilities: AbilityKey[];
+  className?: string;
   onChangeMethod: (m: AbilityScoreMethod) => void;
   onChangeScores: (scores: Record<AbilityKey, number>) => void;
 }) {
@@ -56,18 +58,23 @@ export function WizardStepAbilities({
     onChangeScores(next);
   };
 
+  const pbUsed = 27 - pbStatus.remaining;
+  const stepper = 'flex h-8 w-8 items-center justify-center text-text-muted hover:text-text disabled:cursor-not-allowed disabled:opacity-40';
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-subtle bg-elevated p-3">
-        <div className="flex items-center gap-1.5">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="seg" role="group" aria-label="Ability score method">
           {[
-            { id: 'standard_array' as const, label: 'Standard Array (15,14,13,12,10,8)' },
-            { id: 'point_buy' as const, label: 'Point Buy (27 pts)' },
+            { id: 'standard_array' as const, label: 'Standard array' },
+            { id: 'point_buy' as const, label: 'Point buy (27)' },
             { id: 'manual_roll' as const, label: 'Roll 4d6 / Manual' },
           ].map((m) => (
             <button
               key={m.id}
               type="button"
+              aria-pressed={method === m.id}
+              className="seg-item"
               onClick={() => {
                 onChangeMethod(m.id);
                 if (m.id === 'standard_array' && !validateStandardArray(baseAbilities)) {
@@ -76,132 +83,165 @@ export function WizardStepAbilities({
                   onChangeScores({ str: 15, dex: 14, con: 13, int: 12, wis: 10, cha: 8 });
                 }
               }}
-              className={
-                method === m.id
-                  ? 'wow-btn-primary text-xs font-bold'
-                  : 'wow-btn-secondary text-xs font-semibold'
-              }
             >
               {m.label}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-2 text-xs">
-          {method === 'standard_array' && (
-            <button
-              type="button"
-              onClick={assignStandardPriority}
-              className="wow-btn-secondary inline-flex items-center gap-1 text-xs font-semibold"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>Auto-Assign for Class</span>
-            </button>
-          )}
-          {method === 'point_buy' && (
-            <span className={`font-bold ${pbStatus.valid ? 'text-success' : 'text-danger'}`}>
-              Remaining: {pbStatus.remaining} / 27 pts
-            </span>
-          )}
-          {method === 'manual_roll' && (
-            <button
-              type="button"
-              onClick={() => onChangeScores(roll4d6DropLowest())}
-              className="wow-btn-primary inline-flex items-center gap-1 text-xs font-bold"
-            >
-              <Dices className="h-3.5 w-3.5" />
-              <span>Roll 4d6 Drop Lowest</span>
-            </button>
-          )}
-        </div>
+        {method === 'manual_roll' ? (
+          <button
+            type="button"
+            onClick={() => onChangeScores(roll4d6DropLowest())}
+            className="topbar-btn border-accent text-accent-text"
+          >
+            <Dices className="h-3.5 w-3.5" /> Roll 4d6 drop lowest
+          </button>
+        ) : (
+          <button type="button" onClick={assignStandardPriority} className="topbar-btn">
+            <Wand2 className="h-3.5 w-3.5" /> Auto-assign for {className ?? 'class'}
+          </button>
+        )}
       </div>
 
-      {method === 'standard_array' && !stdValid && (
-        <p className="text-xs font-semibold text-danger">
-          Standard Array must contain exact values 15, 14, 13, 12, 10, 8.
-        </p>
+      {method === 'point_buy' && (
+        <div className="flex items-center gap-4 rounded-md border border-border bg-surface px-4 py-3">
+          <span className="text-[13px] text-text-muted">Points remaining</span>
+          <span className={`text-xl font-bold ${pbStatus.valid ? 'text-text' : 'text-danger'}`}>
+            {pbStatus.remaining} / 27
+          </span>
+          <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
+            <span
+              className={`block h-full rounded-full ${pbStatus.valid ? 'bg-accent' : 'bg-danger'}`}
+              style={{ width: `${Math.max(0, Math.min(100, (pbUsed / 27) * 100))}%` }}
+            />
+          </span>
+        </div>
+      )}
+      {method === 'standard_array' && (
+        <div
+          className={`rounded-md border bg-surface px-4 py-3 text-[13px] ${
+            stdValid ? 'border-border text-text-muted' : 'border-danger text-danger'
+          }`}
+        >
+          Assign each of {STANDARD_ARRAY.join(', ')} once. Picking a value already in use swaps the two.
+        </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {ABILITIES.map((ab) => {
-          const base = baseAbilities[ab];
-          const racial = racialBonuses[ab] ?? 0;
-          const total = base + racial;
-          const mod = getAbilityModifier(total);
-          const isPrimary = primaryAbilities.includes(ab);
-
-          return (
-            <div
-              key={ab}
-              className={`sheet-card flex flex-col items-center rounded-lg p-3 ${
-                isPrimary ? 'border-class-vibrant ring-1 ring-ornament' : ''
-              }`}
-            >
-              <div className="font-sheet-serif text-xs font-bold uppercase text-ink">
-                {ABILITY_LABELS[ab]}
-              </div>
-              {isPrimary && (
-                <span className="mt-0.5 rounded border border-ornament bg-banner px-1.5 py-0.5 text-[10px] font-bold uppercase text-banner-ink">
-                  Primary
-                </span>
-              )}
-
-              <div className="my-2 font-sheet-serif text-2xl font-bold text-ink">
-                {formatSigned(mod)}
-              </div>
-              <div className="mb-2 text-xs font-semibold text-ink-secondary">
-                Total: <strong className="text-ink">{total}</strong>{' '}
-                {racial > 0 && <span className="text-success">(+{racial})</span>}
-              </div>
-
-              {method === 'standard_array' ? (
-                <select
-                  value={base}
-                  onChange={(e) => swapStandardValue(ab, Number(e.target.value))}
-                  className="w-full rounded border border-border-subtle bg-canvas px-2 py-1 text-center text-xs font-bold text-ink"
-                >
-                  {STANDARD_ARRAY.map((v) => (
-                    <option key={v} value={v}>Base {v}</option>
-                  ))}
-                </select>
-              ) : method === 'point_buy' ? (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => adjustPointBuy(ab, -1)}
-                    disabled={base <= 8}
-                    className="h-6 w-6 rounded border border-border-strong bg-canvas text-xs font-bold text-ink disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-elevated disabled:text-ink-muted"
-                  >
-                    -
-                  </button>
-                  <span className="w-6 text-center text-xs font-bold text-ink">{base}</span>
-                  <button
-                    type="button"
-                    onClick={() => adjustPointBuy(ab, 1)}
-                    disabled={base >= 15}
-                    className="h-6 w-6 rounded border border-border-strong bg-canvas text-xs font-bold text-ink disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-elevated disabled:text-ink-muted"
-                  >
-                    +
-                  </button>
-                </div>
-              ) : (
-                <input
-                  type="number"
-                  min={3}
-                  max={20}
-                  value={base}
-                  onChange={(e) =>
-                    onChangeScores({
-                      ...baseAbilities,
-                      [ab]: Math.max(3, Math.min(20, Number(e.target.value) || 10)),
-                    })
-                  }
-                  className="w-16 rounded border border-border-subtle bg-canvas px-2 py-1 text-center text-xs font-bold text-ink"
-                />
-              )}
-            </div>
-          );
-        })}
+      <div className="overflow-hidden rounded-md border border-border">
+        <table className="w-full text-[13px]">
+          <thead className="bg-surface-2">
+            <tr className="text-left">
+              <th className="tile-label px-4 py-2.5 font-normal">Ability</th>
+              <th className="tile-label w-[170px] px-3 py-2.5 font-normal">Base</th>
+              <th className="tile-label w-[90px] px-3 py-2.5 font-normal">Racial</th>
+              <th className="tile-label w-[70px] px-3 py-2.5 font-normal">Total</th>
+              <th className="tile-label w-[70px] px-3 py-2.5 font-normal">Mod</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ABILITIES.map((ab) => {
+              const base = baseAbilities[ab];
+              const racial = racialBonuses[ab] ?? 0;
+              const total = base + racial;
+              const mod = getAbilityModifier(total);
+              const isPrimary = primaryAbilities.includes(ab);
+              return (
+                <tr key={ab} className="border-t border-border bg-surface">
+                  <td className="px-4 py-2">
+                    <span className="flex items-center gap-3">
+                      <span className="w-9 font-display text-xs font-bold tracking-[0.12em] text-accent-text">
+                        {ab.toUpperCase()}
+                      </span>
+                      <span className="font-medium text-text">{ABILITY_LABELS[ab]}</span>
+                      {isPrimary && (
+                        <span className="rounded border border-accent px-1.5 py-px font-display text-[9px] font-bold uppercase tracking-[0.12em] text-accent-text">
+                          Primary
+                        </span>
+                      )}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2">
+                    {method === 'standard_array' ? (
+                      <select
+                        value={base}
+                        aria-label={`${ABILITY_LABELS[ab]} base`}
+                        onChange={(e) => swapStandardValue(ab, Number(e.target.value))}
+                        className="wow-input h-8 w-[150px] font-semibold"
+                      >
+                        {STANDARD_ARRAY.map((v) => (
+                          <option key={v} value={v}>
+                            {v}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className="flex h-8 w-[150px] items-center overflow-hidden rounded-md border border-border-strong bg-surface-2">
+                        <button
+                          type="button"
+                          aria-label={`Decrease ${ABILITY_LABELS[ab]}`}
+                          onClick={() =>
+                            method === 'point_buy'
+                              ? adjustPointBuy(ab, -1)
+                              : onChangeScores({ ...baseAbilities, [ab]: Math.max(3, base - 1) })
+                          }
+                          disabled={method === 'point_buy' ? base <= 8 : base <= 3}
+                          className={stepper}
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        {method === 'point_buy' ? (
+                          <span className="flex h-full flex-1 items-center justify-center border-x border-border-strong bg-surface font-semibold text-text">
+                            {base}
+                          </span>
+                        ) : (
+                          <input
+                            type="number"
+                            min={3}
+                            max={20}
+                            value={base}
+                            aria-label={`${ABILITY_LABELS[ab]} base`}
+                            onChange={(e) =>
+                              onChangeScores({
+                                ...baseAbilities,
+                                [ab]: Math.max(3, Math.min(20, Number(e.target.value) || 10)),
+                              })
+                            }
+                            className="bare-input h-full w-0 flex-1 border-x border-border-strong bg-surface text-center font-semibold"
+                          />
+                        )}
+                        <button
+                          type="button"
+                          aria-label={`Increase ${ABILITY_LABELS[ab]}`}
+                          onClick={() =>
+                            method === 'point_buy'
+                              ? adjustPointBuy(ab, 1)
+                              : onChangeScores({ ...baseAbilities, [ab]: Math.min(20, base + 1) })
+                          }
+                          disabled={method === 'point_buy' ? base >= 15 : base >= 20}
+                          className={stepper}
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-3 py-2">
+                    {racial !== 0 ? (
+                      <span className="rounded-full border border-accent bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
+                        {formatSigned(racial)}
+                      </span>
+                    ) : (
+                      <span className="text-text-muted">—</span>
+                    )}
+                  </td>
+                  <td className="px-3 py-2 text-base font-semibold text-text">{total}</td>
+                  <td className="px-3 py-2 text-base font-bold text-accent-text">{formatSigned(mod)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );

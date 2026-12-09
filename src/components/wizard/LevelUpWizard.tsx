@@ -1,8 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpCircle, ChevronLeft, ChevronRight, Dices, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Dices,
+  Dumbbell,
+  Heart,
+  Info,
+  Search,
+  Sparkles,
+  Swords,
+  Target,
+  TrendingUp,
+  XCircle,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 import {
   ABILITIES,
   ABILITY_LABELS,
+  SKILLS,
+  SKILL_LABELS,
   type AbilityKey,
   type LevelUpChoice,
 } from '../../types/index.js';
@@ -12,6 +30,7 @@ import {
   computeCharacterStats,
   getClassById,
   getFeatById,
+  getRaceById,
   previewLevelUp,
   SPELLS_DATA,
   TALENTS_DATA,
@@ -21,7 +40,8 @@ import { getClassCrestRelPath, getSpecIconRelPath } from '../../themes/assetReso
 import { useInspectorStore } from '../../store/useInspectorStore.js';
 import { useProfileStore } from '../../store/useProfileStore.js';
 import { formatSigned, rollDie } from '../shared/sheetUtils.js';
-import { WizardStepper } from './WizardStepper.js';
+import { HeroPreviewCard, RadioDot, WizardFrame, WizardInfoPanel } from './WizardStepper.js';
+import { getAutoFactionFrameForCharacter } from '../../themes/themeRegistry.js';
 
 const WIZARD_STEPS = [
   '1. Class & Hit Points',
@@ -204,218 +224,503 @@ export function LevelUpWizard() {
     return 'Unlocked progression feature.';
   };
 
+  const sumDice = (d: Record<string, number>) => Object.values(d).reduce((a, b) => a + b, 0);
+  const diceLabel = (d: Record<string, number>) =>
+    Object.entries(d)
+      .filter(([, n]) => n > 0)
+      .map(([die, n]) => `${n} ${die}`)
+      .join(' + ') || '—';
+  const scalingRows: { label: string; before: string; after: string; change: string }[] = (() => {
+    const rows: { label: string; before: string; after: string; num?: [number, number] }[] = [
+      { label: 'Total level', before: `${diff.previousLevel}`, after: `${diff.newLevel}`, num: [diff.previousLevel, diff.newLevel] },
+      { label: 'Max HP', before: `${diff.previousMaxHp}`, after: `${diff.newMaxHp}`, num: [diff.previousMaxHp, diff.newMaxHp] },
+      {
+        label: 'Hit dice',
+        before: diceLabel(before.hitDiceMax),
+        after: diceLabel(after.hitDiceMax),
+        num: [sumDice(before.hitDiceMax), sumDice(after.hitDiceMax)],
+      },
+      {
+        label: 'Proficiency bonus',
+        before: formatSigned(diff.previousProficiencyBonus),
+        after: formatSigned(diff.newProficiencyBonus),
+        num: [diff.previousProficiencyBonus, diff.newProficiencyBonus],
+      },
+    ];
+    const bs = before.spellcasting;
+    const as = after.spellcasting;
+    if (as.hasSpellcasting && as.spellSaveDc !== undefined) {
+      const fmt = (dc?: number, atk?: number) => (dc === undefined ? '—' : `${dc} / ${formatSigned(atk ?? 0)}`);
+      rows.push({
+        label: 'Spell save DC / attack',
+        before: fmt(bs.spellSaveDc, bs.spellAttackBonus),
+        after: fmt(as.spellSaveDc, as.spellAttackBonus),
+        num: [bs.spellSaveDc ?? 0, as.spellSaveDc],
+      });
+    }
+    for (let lvl = 1; lvl <= 9; lvl++) {
+      const b = diff.spellSlotsBefore[lvl] ?? 0;
+      const a = diff.spellSlotsAfter[lvl] ?? 0;
+      if (a === 0 && b === 0) continue;
+      rows.push({ label: `Spell slots · ${ordinalLabel(lvl)}`, before: `${b}`, after: `${a}`, num: [b, a] });
+    }
+    if (as.pactSlotsMax > 0) {
+      rows.push({
+        label: 'Pact slots',
+        before: bs.pactSlotsMax ? `${bs.pactSlotsMax} × ${ordinalLabel(bs.pactSlotLevel)}` : '—',
+        after: `${as.pactSlotsMax} × ${ordinalLabel(as.pactSlotLevel)}`,
+      });
+    }
+    for (const rc of diff.resourceChanges) {
+      const nb = Number(rc.before);
+      const na = Number(rc.after);
+      rows.push({
+        label: rc.name,
+        before: rc.before,
+        after: rc.after,
+        ...(Number.isFinite(nb) && Number.isFinite(na) ? { num: [nb, na] as [number, number] } : {}),
+      });
+    }
+    return rows.map((r) => ({
+      label: r.label,
+      before: r.before,
+      after: r.after,
+      change:
+        r.before === r.after
+          ? '—'
+          : r.num && r.num[1] !== r.num[0]
+            ? formatSigned(r.num[1] - r.num[0])
+            : 'New',
+    }));
+  })();
+
+  const race = getRaceById(activeCharacter.raceId);
+  const summaryLineage = [
+    race?.name,
+    `${clsDef.name} ${targetClassLvl}`,
+    (clsDef.specializations.find((sp) => sp.id === specializationId) ?? activeSpecObj)?.name,
+  ].filter((x): x is string => Boolean(x));
+
+  const summaryChanges: { icon: LucideIcon; label: string; before: string; after: string }[] = [
+    { icon: TrendingUp, label: 'Level', before: `${diff.previousLevel}`, after: `${diff.newLevel}` },
+    { icon: Heart, label: 'Max HP', before: `${before.maxHp}`, after: `${after.maxHp}` },
+    { icon: Dices, label: 'Hit dice', before: diceLabel(before.hitDiceMax), after: diceLabel(after.hitDiceMax) },
+  ];
+  if (after.proficiencyBonus !== before.proficiencyBonus) {
+    summaryChanges.push({
+      icon: Award,
+      label: 'Proficiency bonus',
+      before: formatSigned(before.proficiencyBonus),
+      after: formatSigned(after.proficiencyBonus),
+    });
+  }
+  for (const ab of ABILITIES) {
+    if (after.abilities[ab] === before.abilities[ab]) continue;
+    summaryChanges.push({
+      icon: Dumbbell,
+      label: ABILITY_LABELS[ab],
+      before: `${before.abilities[ab]} (${formatSigned(before.modifiers[ab])})`,
+      after: `${after.abilities[ab]} (${formatSigned(after.modifiers[ab])})`,
+    });
+  }
+  for (const sk of SKILLS) {
+    if (after.skills[sk].bonus === before.skills[sk].bonus) continue;
+    summaryChanges.push({
+      icon: Target,
+      label: SKILL_LABELS[sk],
+      before: formatSigned(before.skills[sk].bonus),
+      after: formatSigned(after.skills[sk].bonus),
+    });
+  }
+  for (const atk of after.weaponAttacks) {
+    const prev = before.weaponAttacks.find((w) => w.instanceId === atk.instanceId);
+    if (!prev || (prev.attackBonus === atk.attackBonus && prev.damageExpression === atk.damageExpression)) continue;
+    summaryChanges.push({
+      icon: Swords,
+      label: `Attack · ${atk.name}`,
+      before: `${formatSigned(prev.attackBonus)} · ${prev.damageExpression}`,
+      after: `${formatSigned(atk.attackBonus)} · ${atk.damageExpression}`,
+    });
+  }
+  for (const row of scalingRows) {
+    if (row.before === row.after) continue;
+    if (['Total level', 'Max HP', 'Hit dice', 'Proficiency bonus'].includes(row.label)) continue;
+    summaryChanges.push({ icon: Zap, label: row.label, before: row.before, after: row.after });
+  }
+
+  const summaryGained: string[] = [];
+  if (diff.grantsAsiOrFeat && milestoneMode === 'asi' && asiPayload) {
+    summaryGained.push(
+      `Ability Score Improvement · ${Object.entries(asiPayload)
+        .map(([ab, n]) => `${ab.toUpperCase()} +${n}`)
+        .join(', ')}`
+    );
+  }
+  if (fullChoice.featId) summaryGained.push(`Feat · ${getFeatById(fullChoice.featId)?.name ?? fullChoice.featId}`);
+  if (diff.requiresSpecializationChoice && specializationId) {
+    const sp = clsDef.specializations.find((x) => x.id === specializationId);
+    if (sp) summaryGained.push(`Specialization · ${sp.name}`);
+  }
+  for (const f of diff.unlockedFeatures) {
+    if (!/ability score improvement/i.test(f)) summaryGained.push(f);
+  }
+  for (const list of clsDef.extraLists ?? []) {
+    for (const id of selectedOptions[list.id] ?? []) {
+      const item = list.items.find((i) => i.id === id);
+      if (item) summaryGained.push(`${list.name} · ${item.name}`);
+    }
+  }
+  for (const id of newSpellIds) {
+    summaryGained.push(`Spell · ${SPELLS_DATA.find((sp) => sp.id === id)?.name ?? id}`);
+  }
+
+  const selectClass = (id: string) => {
+    const nextCls = getClassById(id);
+    setClassId(id);
+    if (nextCls) setRolledHp(nextCls.hitDie / 2 + 1);
+    const existing = activeCharacter.classes.find((c) => c.classId === id);
+    setSpecializationId(existing?.specializationId ?? nextCls?.specializations[0]?.id ?? '');
+  };
+
   const handleConfirm = async () => {
     await commitActiveLevelUp(fullChoice);
     closeLevelUp();
   };
 
+  const aside = (
+    <>
+      <HeroPreviewCard
+        name={activeCharacter.name}
+        subtitle={[clsDef.name, activeSpecObj?.name].filter(Boolean).join(' · ')}
+        faction={getAutoFactionFrameForCharacter(activeCharacter)}
+        levelBadge={`LV ${diff.newLevel}`}
+        portrait={activeCharacter.portraitDataUrl || undefined}
+        stats={[
+          { label: 'HP', value: `${diff.previousMaxHp} → ${diff.newMaxHp}` },
+          { label: 'AC', value: after.armorClass },
+          { label: 'PB', value: formatSigned(diff.newProficiencyBonus) },
+        ]}
+        footer={step === WIZARD_STEPS.length - 1 ? 'Ready to apply' : 'Leveling up…'}
+      />
+      <WizardInfoPanel title={`Coming at ${clsDef.name} ${targetClassLvl}`}>
+        {diff.unlockedFeatures.length + diff.unlockedSubclasses.length + diff.resourceChanges.length === 0 &&
+        !diff.grantsAsiOrFeat ? (
+          <p>No new features at this level.</p>
+        ) : (
+          <ul className="list-disc space-y-1 pl-4">
+            {[...diff.unlockedFeatures, ...diff.unlockedSubclasses].map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+            {diff.grantsAsiOrFeat && <li>Ability score improvement or feat</li>}
+            {diff.resourceChanges.map((r) => (
+              <li key={r.name}>
+                {r.name}: {r.before} → <span className="text-text">{r.after}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </WizardInfoPanel>
+      <p className="text-[11px] leading-relaxed text-text-muted">
+        You can undo this from the sheet menu (Revert last level).
+      </p>
+    </>
+  );
+
   return (
-    <div data-hoa-modal="true" className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-      <div className="modal-faction-frame flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl">
-        {/* Top Modal Header */}
-        <div className="flex items-center justify-between border-b border-border-subtle px-5 py-3 text-ink">
-          <div className="flex items-center gap-3">
-            <CrestImage
-              relPath={getClassCrestRelPath(clsDef.id)}
-              fallbackKey={clsDef.id === 'evoker' ? 'evoker' : 'default'}
-              alt={clsDef.name}
-              className="h-7 w-7 object-contain"
-            />
-            <div>
-              <h3 className="font-display text-lg font-bold tracking-wide text-ink">
-                Level up · {activeCharacter.name}
-              </h3>
-              <p className="text-xs text-ink-muted">
-                Level {before.totalLevel} → {diff.newLevel}
-              </p>
-            </div>
-          </div>
-          <button type="button" onClick={closeLevelUp} aria-label="Close" className="rounded-md p-1.5 text-ink-muted hover:bg-elevated hover:text-ink">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Stepper */}
-        <WizardStepper steps={WIZARD_STEPS} current={step} onSelect={setStep} />
-
-        {/* Body */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs">
+    <WizardFrame
+      backLabel="Sheet"
+      title={`Level up · ${activeCharacter.name}`}
+      titleBadge={
+        <span className="pill-accent">
+          LV {before.totalLevel} → LV {diff.newLevel}
+        </span>
+      }
+      onClose={closeLevelUp}
+      steps={WIZARD_STEPS}
+      current={step}
+      onSelectStep={setStep}
+      aside={aside}
+      asideTitle="After this level"
+      nextLabel={WIZARD_STEPS[step + 1]?.replace(/^\d+\.\s*/, '')}
+      onBack={() => setStep((s) => Math.max(0, s - 1))}
+      onNext={() => setStep((s) => Math.min(WIZARD_STEPS.length - 1, s + 1))}
+      finishLabel="Apply level up"
+      onFinish={() => void handleConfirm()}
+    >
+      <div className="space-y-4 text-xs">
           {/* STEP 1: Class & HP */}
           {step === 0 && (
-            <div className="space-y-4">
-              <div className="sheet-card rounded-lg p-3.5 space-y-2">
-                <label className="block text-[11px] font-bold uppercase text-ink-muted">
-                  Select Class to Advance (Primary or Multiclass)
-                </label>
-                <div className="flex flex-wrap items-center gap-3">
-                  <select
-                    value={classId}
-                    onChange={(e) => {
-                      const nextCls = getClassById(e.target.value);
-                      setClassId(e.target.value);
-                      if (nextCls) setRolledHp(nextCls.hitDie / 2 + 1);
-                      const existing = activeCharacter.classes.find((c) => c.classId === e.target.value);
-                      setSpecializationId(
-                        existing?.specializationId ?? nextCls?.specializations[0]?.id ?? ''
-                      );
-                    }}
-                    className="rounded border border-border-strong bg-canvas px-3 py-1.5 text-sm font-bold text-ink"
-                  >
-                    {visibleClasses.map((c) => {
-                      const cur = activeCharacter.classes.find((x) => x.classId === c.id)?.level ?? 0;
+            <div className="space-y-6">
+              <section className="space-y-3">
+                <h3 className="sheet-section-title">Class to advance</h3>
+                {activeCharacter.classes.map((entry, idx) => {
+                  const c = getClassById(entry.classId);
+                  if (!c) return null;
+                  const spec = c.specializations.find((sp) => sp.id === entry.specializationId);
+                  const selected = classId === c.id;
+                  const maxed = entry.level >= 20;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      disabled={maxed}
+                      onClick={() => selectClass(c.id)}
+                      className={`flex w-full items-center gap-3.5 rounded-md border px-4 py-3.5 text-left transition disabled:opacity-50 ${
+                        selected ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
+                      }`}
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent">
+                        <CrestImage
+                          relPath={getClassCrestRelPath(c.id)}
+                          fallbackKey={c.id === 'evoker' ? 'evoker' : 'default'}
+                          alt=""
+                          className="h-7 w-7 object-contain"
+                        />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-semibold text-text">
+                          {[c.name, spec?.name].filter(Boolean).join(' · ')}
+                        </span>
+                        <span className="block text-xs text-text-muted">
+                          {idx === 0 ? 'Primary class' : 'Multiclass'} · d{c.hitDie} hit die
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-2 text-base text-text-muted">
+                        Lv {entry.level} <ArrowRight className="h-4 w-4 text-accent-text" />
+                        <span className="text-lg font-bold text-accent-text">Lv {entry.level + 1}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pt-2">
+                  <span className="text-[13px] font-semibold text-text">Or multiclass into…</span>
+                  <span className="text-xs text-text-muted">Prerequisites checked against your scores</span>
+                </div>
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                  {visibleClasses
+                    .filter((c) => !activeCharacter.classes.some((x) => x.classId === c.id))
+                    .map((c) => {
+                      const req = c.multiclassRequirement;
+                      const checks = req.abilities.map((a) => ({ ...a, ok: before.abilities[a.ability] >= a.min }));
+                      const met = checks.length === 0 || (req.mode === 'and' ? checks.every((x) => x.ok) : checks.some((x) => x.ok));
+                      const reqText =
+                        checks.map((a) => `${a.ability.toUpperCase()} ${a.min}`).join(req.mode === 'and' ? ' & ' : ' / ') ||
+                        'No prerequisite';
+                      const selected = classId === c.id;
                       return (
-                        <option key={c.id} value={c.id} disabled={cur >= 20}>
-                          {c.name} ({cur > 0 ? `Lv.${cur} → Lv.${cur + 1}` : 'Multiclass Lv.1'})
-                        </option>
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => selectClass(c.id)}
+                          className={`rounded-md border px-3.5 py-2.5 text-left transition ${
+                            selected ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
+                          } ${met || selected ? '' : 'opacity-60'}`}
+                        >
+                          <span className="flex items-center gap-2 text-[13px] font-semibold text-text">
+                            <CrestImage
+                              relPath={getClassCrestRelPath(c.id)}
+                              fallbackKey={c.id === 'evoker' ? 'evoker' : 'default'}
+                              alt=""
+                              className="h-4 w-4 object-contain"
+                            />
+                            {c.name}
+                          </span>
+                          <span className="mt-1 flex items-center gap-1 text-[11px] text-text-muted">
+                            {met ? (
+                              <CheckCircle2 className="h-3 w-3 text-success" />
+                            ) : (
+                              <XCircle className="h-3 w-3 text-danger" />
+                            )}
+                            {reqText} · {met ? 'met' : 'not met'}
+                          </span>
+                        </button>
                       );
                     })}
-                  </select>
-                  <span className="rounded bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent">
-                    Hit Die: d{clsDef.hitDie} · {clsDef.name} Lv.{targetClassLvl}
-                  </span>
                 </div>
                 {currentClassLvl === 0 && (
-                  <p className="text-[11px] text-ink-secondary">
-                    Multiclass Prerequisite:{' '}
-                    {clsDef.multiclassRequirement.abilities
-                      .map((a) => `${a.ability.toUpperCase()} ${a.min}`)
-                      .join(clsDef.multiclassRequirement.mode === 'and' ? ' and ' : ' or ')}
-                    . Proficiencies gained: {clsDef.multiclassRequirement.proficienciesGained.join(', ') || 'None'}.
+                  <p className="rounded-md border border-border bg-surface px-3.5 py-2.5 text-xs text-text-muted">
+                    Multiclassing into <span className="font-semibold text-text">{clsDef.name}</span> grants:{' '}
+                    {clsDef.multiclassRequirement.proficienciesGained.join(', ') || 'no extra proficiencies'}.
                   </p>
                 )}
-              </div>
+              </section>
 
-              <div className="sheet-card rounded-lg p-3.5 space-y-3">
-                <div className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                  Hit Point Increase (CON {formatSigned(after.modifiers.con)})
-                </div>
-
+              <section className="space-y-3">
+                <h3 className="sheet-section-title">Hit points</h3>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <button
                     type="button"
+                    role="radio"
+                    aria-checked={hpMethod === 'average'}
                     onClick={() => setHpMethod('average')}
-                    className={`rounded-lg border p-3 text-left transition ${
-                      hpMethod === 'average'
-                        ? 'border-border-strong bg-accent-soft ring-1 ring-accent'
-                        : 'border-border-subtle bg-canvas hover:border-border-strong'
+                    className={`flex items-start gap-3 rounded-md border px-4 py-3.5 text-left transition ${
+                      hpMethod === 'average' ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
                     }`}
                   >
-                    <div className="font-bold text-ink">Fixed Average ({clsDef.hitDie / 2 + 1})</div>
-                    <div className="mt-0.5 text-[11px] text-ink-secondary">
-                      Predictable 5e average: +{clsDef.hitDie / 2 + 1} base + CON mod
-                    </div>
+                    <RadioDot on={hpMethod === 'average'} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-semibold text-text">Take the average</span>
+                      <span className="block text-xs text-text-muted">
+                        {clsDef.hitDie / 2 + 1} (d{clsDef.hitDie} average) {formatSigned(after.modifiers.con)} CON
+                      </span>
+                    </span>
+                    {hpMethod === 'average' && (
+                      <span className="font-display text-2xl font-bold text-accent-text">{formatSigned(diff.hpDelta)}</span>
+                    )}
                   </button>
 
                   <div
+                    role="radio"
+                    tabIndex={0}
+                    aria-checked={hpMethod === 'roll'}
                     onClick={() => setHpMethod('roll')}
-                    className={`cursor-pointer rounded-lg border p-3 text-left transition ${
-                      hpMethod === 'roll'
-                        ? 'border-border-strong bg-accent-soft ring-1 ring-accent'
-                        : 'border-border-subtle bg-canvas hover:border-border-strong'
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') setHpMethod('roll');
+                    }}
+                    className={`flex cursor-pointer items-start gap-3 rounded-md border px-4 py-3.5 text-left transition ${
+                      hpMethod === 'roll' ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-ink">Roll d{clsDef.hitDie}</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          const r = rollDie(clsDef.hitDie);
-                          setHpMethod('roll');
-                          setRolledHp(r);
-                          recordRoll(
-                            `Level-Up Hit Die (d${clsDef.hitDie})`,
-                            `Rolled [${r}] + ${after.modifiers.con} CON`,
-                            Math.max(1, r + after.modifiers.con)
-                          );
-                        }}
-                        className="inline-flex items-center gap-1 rounded bg-accent px-2.5 py-1 text-[11px] font-bold text-on-accent"
-                      >
-                        <Dices className="h-3.5 w-3.5" /> Roll d{clsDef.hitDie}
-                      </button>
-                    </div>
-                    <div className="mt-2 flex items-center gap-2">
-                      <span className="text-[11px] text-ink-secondary">Die Result:</span>
-                      <input
-                        type="number"
-                        min={1}
-                        max={clsDef.hitDie}
-                        value={rolledHp}
-                        onChange={(e) => {
-                          setHpMethod('roll');
-                          setRolledHp(Math.max(1, Math.min(clsDef.hitDie, Number(e.target.value) || 1)));
-                        }}
-                        className="w-14 rounded border border-border-strong bg-surface px-1.5 py-0.5 text-center font-bold text-ink"
-                      />
-                    </div>
+                    <RadioDot on={hpMethod === 'roll'} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-semibold text-text">Roll the hit die</span>
+                      <span className="block text-xs text-text-muted">
+                        1d{clsDef.hitDie} {formatSigned(after.modifiers.con)} CON · results below 1 count as 1
+                      </span>
+                      <span className="mt-2.5 flex items-center gap-2">
+                        <input
+                          type="number"
+                          min={1}
+                          max={clsDef.hitDie}
+                          value={rolledHp}
+                          aria-label="Hit die result"
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={(e) => {
+                            setHpMethod('roll');
+                            setRolledHp(Math.max(1, Math.min(clsDef.hitDie, Number(e.target.value) || 1)));
+                          }}
+                          className="wow-input h-8 w-14 text-center font-bold"
+                        />
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const r = rollDie(clsDef.hitDie);
+                            setHpMethod('roll');
+                            setRolledHp(r);
+                            recordRoll(
+                              `Level-Up Hit Die (d${clsDef.hitDie})`,
+                              `Rolled [${r}] + ${after.modifiers.con} CON`,
+                              Math.max(1, r + after.modifiers.con)
+                            );
+                          }}
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border-strong px-2.5 text-xs font-medium text-text hover:border-accent"
+                        >
+                          <Dices className="h-3.5 w-3.5" /> Roll d{clsDef.hitDie}
+                        </button>
+                      </span>
+                    </span>
+                    {hpMethod === 'roll' && (
+                      <span className="font-display text-2xl font-bold text-accent-text">{formatSigned(diff.hpDelta)}</span>
+                    )}
                   </div>
                 </div>
 
-                <div className="rounded border border-border-subtle bg-canvas px-3 py-2 text-xs">
-                  <strong>Preview HP Change:</strong> {before.maxHp} → <strong className="text-success">{diff.newMaxHp}</strong> ({diff.hpDelta >= 0 ? `+${diff.hpDelta}` : diff.hpDelta} Max HP)
+                <div className="flex items-center gap-4 rounded-md border border-border bg-surface px-4 py-3">
+                  <span className="text-[13px] text-text-muted">Max HP</span>
+                  <span className="text-xl font-bold text-text-muted">{before.maxHp}</span>
+                  <ArrowRight className="h-4 w-4 text-text-muted" />
+                  <span className="text-xl font-bold text-text">{diff.newMaxHp}</span>
+                  <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-success">
+                    {formatSigned(diff.hpDelta)}
+                  </span>
                 </div>
-              </div>
+              </section>
             </div>
           )}
 
           {/* STEP 2: Unlocked Features & Resource Scaling */}
           {step === 1 && (
-            <div className="space-y-4">
-              <div className="sheet-card rounded-lg p-3.5 space-y-2">
-                <div className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                  Unlocked Features at {clsDef.name} Level {targetClassLvl}
-                </div>
-                {diff.unlockedFeatures.length === 0 ? (
-                  <p className="text-ink-muted">Standard spell/slot/HP progression at this level.</p>
+            <div className="space-y-6">
+              <section className="space-y-3">
+                <h3 className="sheet-section-title">Features unlocked</h3>
+                {diff.unlockedFeatures.length + diff.unlockedSubclasses.length === 0 ? (
+                  <p className="rounded-md border border-border bg-surface px-4 py-3.5 text-[13px] text-text-muted">
+                    No new features at {clsDef.name} {targetClassLvl}. Standard spell, slot and HP progression applies.
+                  </p>
                 ) : (
-                  <div className="space-y-2">
-                    {diff.unlockedFeatures.map((featName) => (
-                      <div key={featName} className="rounded border border-border-subtle bg-canvas p-2.5">
-                        <div className="font-bold text-accent">{featName}</div>
-                        <p className="mt-0.5 text-[11px] leading-snug text-ink-secondary">
-                          {resolveFeatureDescription(featName)}
-                        </p>
+                  [...diff.unlockedFeatures, ...diff.unlockedSubclasses].map((featName) => {
+                    const isChoice = /ability score improvement/i.test(featName);
+                    const isSub = diff.unlockedSubclasses.includes(featName);
+                    return (
+                      <div key={featName} className="flex gap-3.5 rounded-md border border-accent bg-surface-2 px-4 py-3.5">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-accent-text">
+                          {isChoice ? <TrendingUp className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[15px] font-semibold text-text">{featName}</span>
+                            <span className="rounded border border-border-strong px-1.5 py-px font-display text-[9px] font-bold uppercase tracking-[0.12em] text-text-muted">
+                              {isChoice ? 'Choice' : isSub ? 'Specialization' : 'Feature'}
+                            </span>
+                            <span className="ml-auto text-[11px] text-accent-text">
+                              {clsDef.name} {targetClassLvl}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-text-muted">
+                            {isChoice
+                              ? `${resolveFeatureDescription(featName)} You'll choose in the next step.`
+                              : resolveFeatureDescription(featName)}
+                          </p>
+                        </div>
                       </div>
-                    ))}
-                  </div>
+                    );
+                  })
                 )}
-              </div>
+              </section>
 
-              <div className="sheet-card rounded-lg p-3.5 space-y-2">
-                <div className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                  Automatic Resource &amp; Slot Scaling
+              <section className="space-y-3">
+                <h3 className="sheet-section-title">Scaling</h3>
+                <div className="overflow-hidden rounded-md border border-border">
+                  <table className="w-full text-[13px]">
+                    <thead className="bg-surface-2">
+                      <tr className="text-left">
+                        <th className="tile-label px-4 py-2.5 font-normal">Metric</th>
+                        <th className="tile-label w-[18%] px-3 py-2.5 font-normal">Before</th>
+                        <th className="tile-label w-[18%] px-3 py-2.5 font-normal">After</th>
+                        <th className="tile-label w-[14%] px-3 py-2.5 font-normal">Change</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {scalingRows.map((row) => (
+                        <tr key={row.label} className="border-t border-border bg-surface">
+                          <td className="px-4 py-2.5 font-medium text-text">{row.label}</td>
+                          <td className="px-3 py-2.5 text-text-muted">{row.before}</td>
+                          <td className={`px-3 py-2.5 ${row.before === row.after ? 'text-text-muted' : 'font-bold text-text'}`}>
+                            {row.after}
+                          </td>
+                          <td className={`px-3 py-2.5 font-semibold ${row.change === '—' ? 'text-text-muted' : 'text-success'}`}>
+                            {row.change}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                {diff.resourceChanges.length === 0 && diff.newProficiencyBonus === diff.previousProficiencyBonus ? (
-                  <p className="text-ink-muted">No resource cap or Proficiency Bonus changes at this level.</p>
-                ) : (
-                  <div className="space-y-1.5">
-                    {diff.newProficiencyBonus !== diff.previousProficiencyBonus && (
-                      <div className="flex items-center justify-between rounded border border-border-strong bg-accent-soft px-3 py-1.5 font-bold text-ink">
-                        <span>Proficiency Bonus</span>
-                        <span>+{diff.previousProficiencyBonus} → +{diff.newProficiencyBonus}</span>
-                      </div>
-                    )}
-                    {diff.resourceChanges.map((rc) => (
-                      <div key={rc.name} className="flex items-center justify-between rounded border border-border-subtle bg-canvas px-3 py-1.5">
-                        <span className="font-semibold text-ink">{rc.name}</span>
-                        <span className="font-bold text-accent">{rc.before} → {rc.after}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              </section>
             </div>
           )}
 
           {/* STEP 3: Milestone Choices */}
           {step === 2 && (
-            <div className="space-y-4">
+            <div className="space-y-6">
               {diff.requiresSpecializationChoice && (
-                <div className="sheet-card rounded-lg p-3.5 space-y-2">
-                  <div className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                    Choose Specialization ({clsDef.name} Lv.{clsDef.subclassLevel})
-                  </div>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <section className="space-y-3">
+                  <h3 className="sheet-section-title">
+                    Specialization · {clsDef.name} {clsDef.subclassLevel}
+                  </h3>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {visibleSpecs.map((sp) => {
                       const active = specializationId === sp.id;
                       return (
@@ -423,148 +728,163 @@ export function LevelUpWizard() {
                           key={sp.id}
                           type="button"
                           onClick={() => setSpecializationId(sp.id)}
-                          className={`flex items-center gap-2 rounded border p-2.5 text-left transition ${
-                            active
-                              ? 'border-border-strong bg-accent-soft ring-1 ring-accent'
-                              : 'border-border-subtle bg-canvas hover:border-border-strong'
+                          className={`flex items-start gap-3 rounded-md border px-3.5 py-3 text-left transition ${
+                            active ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
                           }`}
                         >
                           <CrestImage
                             relPath={getSpecIconRelPath(sp.id, clsDef.id)}
                             fallbackKey={clsDef.id === 'evoker' ? 'evoker' : 'default'}
-                            alt={sp.name}
-                            className="h-7 w-7 shrink-0 rounded object-contain"
+                            alt=""
+                            className="h-8 w-8 shrink-0 rounded object-contain"
                           />
-                          <div>
-                            <div className="font-bold text-ink">{sp.name}</div>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[13px] font-semibold text-text">{sp.name}</span>
                             {sp.shortSummary && (
-                              <div className="line-clamp-2 text-[10px] text-ink-muted">{sp.shortSummary}</div>
+                              <span className="mt-0.5 line-clamp-2 block text-xs text-text-muted">{sp.shortSummary}</span>
                             )}
-                          </div>
+                          </span>
+                          {active && <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-text" />}
                         </button>
                       );
                     })}
                   </div>
-                </div>
+                </section>
               )}
 
               {diff.grantsAsiOrFeat && (
-                <div className="sheet-card rounded-lg p-3.5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                      Ability Score Improvement or Feat
-                    </span>
-                    <div className="flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setMilestoneMode('asi')}
-                        className={`rounded px-3 py-1 text-xs font-bold ${
-                          milestoneMode === 'asi' ? 'bg-accent text-on-accent' : 'bg-inset text-ink'
-                        }`}
-                      >
-                        Ability Score (+2 / +1,+1)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setMilestoneMode('feat')}
-                        className={`rounded px-3 py-1 text-xs font-bold ${
-                          milestoneMode === 'feat' ? 'bg-accent text-on-accent' : 'bg-inset text-ink'
-                        }`}
-                      >
-                        Choose Feat / Talent
-                      </button>
+                <section className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="sheet-section-title">
+                      {milestoneMode === 'asi' ? 'Ability score improvement' : 'Choose a feat'}
+                    </h3>
+                    <div className="seg" role="group" aria-label="Improvement type">
+                      {(
+                        [
+                          ['plus2', '+2 to one'],
+                          ['split', '+1 to two'],
+                          ['feat', 'Take a feat'],
+                        ] as const
+                      ).map(([key, label]) => {
+                        const pressed = key === 'feat' ? milestoneMode === 'feat' : milestoneMode === 'asi' && asiMode === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            aria-pressed={pressed}
+                            className="seg-item"
+                            onClick={() => {
+                              if (key === 'feat') {
+                                setMilestoneMode('feat');
+                              } else {
+                                setMilestoneMode('asi');
+                                setAsiMode(key);
+                                if (key === 'split' && asiSecondary === asiPrimary) {
+                                  setAsiSecondary(ABILITIES.find((a) => a !== asiPrimary) ?? 'con');
+                                }
+                              }
+                            }}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
                   {milestoneMode === 'asi' ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setAsiMode('plus2')}
-                          className={`rounded border px-2.5 py-1 font-bold ${
-                            asiMode === 'plus2' ? 'border-border-strong bg-accent text-on-accent' : 'border-border-subtle bg-canvas text-ink'
-                          }`}
-                        >
-                          +2 Single Ability
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setAsiMode('split')}
-                          className={`rounded border px-2.5 py-1 font-bold ${
-                            asiMode === 'split' ? 'border-border-strong bg-accent text-on-accent' : 'border-border-subtle bg-canvas text-ink'
-                          }`}
-                        >
-                          +1 / +1 Two Abilities
-                        </button>
+                    <>
+                      <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
+                        {ABILITIES.map((ab) => {
+                          const bonus = asiPayload?.[ab] ?? 0;
+                          const picked = bonus > 0;
+                          return (
+                            <button
+                              key={ab}
+                              type="button"
+                              aria-pressed={picked}
+                              aria-label={`${ABILITY_LABELS[ab]} ${before.abilities[ab]}`}
+                              onClick={() => {
+                                if (asiMode === 'plus2') {
+                                  setAsiPrimary(ab);
+                                } else if (!picked) {
+                                  setAsiSecondary(asiPrimary);
+                                  setAsiPrimary(ab);
+                                }
+                              }}
+                              className={`rounded-md border px-2 py-3 text-center transition ${
+                                picked ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
+                              }`}
+                            >
+                              <span className="tile-label block">{ab.toUpperCase()}</span>
+                              <span className="mt-1 flex items-center justify-center gap-1.5">
+                                {picked ? (
+                                  <>
+                                    <span className="text-sm text-text-muted">{before.abilities[ab]}</span>
+                                    <ArrowRight className="h-3.5 w-3.5 text-text-muted" />
+                                    <span className="text-xl font-bold text-accent-text">{after.abilities[ab]}</span>
+                                  </>
+                                ) : (
+                                  <span className="text-xl font-bold text-text">{before.abilities[ab]}</span>
+                                )}
+                              </span>
+                              <span className="mt-1 block text-[11px] text-text-muted">
+                                {picked ? `+${bonus} · mod ${formatSigned(after.modifiers[ab])}` : 'click to add'}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
-
-                      <div className="flex flex-wrap items-center gap-3">
-                        <select
-                          value={asiPrimary}
-                          onChange={(e) => setAsiPrimary(e.target.value as AbilityKey)}
-                          className="rounded border border-border-strong bg-canvas px-2.5 py-1 font-bold text-ink"
-                        >
-                          {ABILITIES.map((ab) => (
-                            <option key={ab} value={ab}>
-                              {ABILITY_LABELS[ab]} (Current {before.abilities[ab]})
-                            </option>
-                          ))}
-                        </select>
-                        {asiMode === 'split' && (
-                          <select
-                            value={asiSecondary}
-                            onChange={(e) => setAsiSecondary(e.target.value as AbilityKey)}
-                            className="rounded border border-border-strong bg-canvas px-2.5 py-1 font-bold text-ink"
-                          >
-                            {ABILITIES.filter((a) => a !== asiPrimary).map((ab) => (
-                              <option key={ab} value={ab}>
-                                {ABILITY_LABELS[ab]} (Current {before.abilities[ab]})
-                              </option>
-                            ))}
-                          </select>
-                        )}
-                      </div>
-                    </div>
+                      <p className="text-xs text-text-muted">
+                        {asiMode === 'plus2'
+                          ? 'Pick one ability to raise by 2.'
+                          : 'Pick two abilities to raise by 1 each. Clicking a third replaces the older pick.'}
+                      </p>
+                    </>
                   ) : (
-                    <div className="space-y-2">
-                      <input
-                        type="text"
-                        value={featQuery}
-                        onChange={(e) => setFeatQuery(e.target.value)}
-                        placeholder="Search feats / talents..."
-                        className="w-full rounded border border-border-strong bg-canvas px-2.5 py-1 text-xs text-ink"
-                      />
-                      <div className="max-h-40 space-y-1 overflow-y-auto pr-1">
-                        {availableFeats.slice(0, 40).map((f) => {
+                    <div className="space-y-3">
+                      <label className="flex h-9 items-center gap-2 rounded-md border border-border-strong bg-surface px-3 focus-within:border-accent">
+                        <Search className="h-4 w-4 text-text-muted" />
+                        <input
+                          type="text"
+                          value={featQuery}
+                          onChange={(e) => setFeatQuery(e.target.value)}
+                          placeholder="Search feats / talents..."
+                          className="input-plain flex-1 text-[13px] placeholder:text-text-muted"
+                        />
+                      </label>
+                      <div className="grid max-h-[340px] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                        {availableFeats.slice(0, 60).map((f) => {
                           const picked = featId === f.id;
                           return (
                             <button
                               key={f.id}
                               type="button"
+                              aria-pressed={picked}
                               onClick={() => {
                                 setFeatId(f.id);
                                 if (f.asiOptions?.from?.[0]) setFeatAsiAb(f.asiOptions.from[0]);
                               }}
-                              className={`block w-full rounded border px-2.5 py-1.5 text-left ${
-                                picked
-                                  ? 'border-border-strong bg-accent-soft ring-1 ring-accent'
-                                  : 'border-border-subtle bg-canvas hover:border-border-strong'
+                              className={`rounded-md border px-3.5 py-3 text-left transition ${
+                                picked ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
                               }`}
                             >
-                              <div className="font-bold text-ink">{f.name}</div>
-                              <div className="line-clamp-2 text-[10px] text-ink-secondary">{f.description}</div>
+                              <span className="flex items-center gap-2 text-[13px] font-semibold text-text">
+                                <span className="min-w-0 flex-1 truncate">{f.name}</span>
+                                {picked && <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-text" />}
+                              </span>
+                              <span className="mt-1 line-clamp-2 block text-xs text-text-muted">{f.description}</span>
                             </button>
                           );
                         })}
                       </div>
                       {featId && getFeatById(featId)?.asiOptions && (
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-ink">Feat ASI Bonus:</span>
+                        <div className="flex items-center gap-2 text-[13px]">
+                          <span className="font-semibold text-text">Feat ability bonus</span>
                           <select
                             value={featAsiAb}
                             onChange={(e) => setFeatAsiAb(e.target.value as AbilityKey)}
-                            className="rounded border border-border-strong bg-canvas px-2 py-1 font-bold text-ink"
+                            className="wow-input h-8 w-auto"
                           >
                             {(getFeatById(featId)!.asiOptions!.from ?? [...ABILITIES]).map((ab) => (
                               <option key={ab} value={ab}>
@@ -576,229 +896,185 @@ export function LevelUpWizard() {
                       )}
                     </div>
                   )}
-                </div>
+                </section>
               )}
 
-              {clsDef.extraLists && clsDef.extraLists.length > 0 && (
-                <div className="sheet-card rounded-lg p-3.5 space-y-2">
-                  <div className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                    Optional New Class Talents / Options
-                  </div>
-                  {clsDef.extraLists.map((list) => {
-                    const already = new Set(classEntry?.selectedOptions?.[list.id] ?? []);
-                    const newlyPicked = selectedOptions[list.id] ?? [];
-                    return (
-                      <div key={list.id} className="space-y-1">
-                        <div className="text-[11px] font-bold text-ink-muted">{list.name}</div>
-                        <div className="flex max-h-24 flex-wrap gap-1 overflow-y-auto">
-                          {list.items
-                            .filter((i) => !already.has(i.id))
-                            .slice(0, 24)
-                            .map((item) => {
-                              const picked = newlyPicked.includes(item.id);
-                              return (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  onClick={() =>
-                                    setSelectedOptions((prev) => ({
-                                      ...prev,
-                                      [list.id]: picked
-                                        ? (prev[list.id] ?? []).filter((x) => x !== item.id)
-                                        : [...(prev[list.id] ?? []), item.id],
-                                    }))
-                                  }
-                                  className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${
-                                    picked ? 'border-border-strong bg-accent text-on-accent' : 'border-border-subtle bg-canvas text-ink'
-                                  }`}
-                                >
-                                  {item.name}
-                                </button>
-                              );
-                            })}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+              {clsDef.extraLists?.map((list) => {
+                const already = new Set(classEntry?.selectedOptions?.[list.id] ?? []);
+                const newlyPicked = selectedOptions[list.id] ?? [];
+                const items = list.items.filter((i) => !already.has(i.id));
+                if (items.length === 0) return null;
+                return (
+                  <section key={list.id} className="space-y-3">
+                    <h3 className="sheet-section-title">
+                      Optional {list.name}
+                      {newlyPicked.length > 0 ? ` · ${newlyPicked.length} selected` : ''}
+                    </h3>
+                    <div className="grid max-h-[280px] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                      {items.map((item) => {
+                        const picked = newlyPicked.includes(item.id);
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            aria-pressed={picked}
+                            onClick={() =>
+                              setSelectedOptions((prev) => ({
+                                ...prev,
+                                [list.id]: picked
+                                  ? (prev[list.id] ?? []).filter((x) => x !== item.id)
+                                  : [...(prev[list.id] ?? []), item.id],
+                              }))
+                            }
+                            className={`rounded-md border px-3.5 py-3 text-left transition ${
+                              picked ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2 text-[13px] font-semibold text-text">
+                              <span className="min-w-0 flex-1 truncate">{item.name}</span>
+                              {picked && <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-text" />}
+                            </span>
+                            {(item.prerequisite || item.cost) && (
+                              <span className="mt-0.5 block text-[11px] text-accent-text">
+                                {[item.prerequisite, item.cost].filter(Boolean).join(' · ')}
+                              </span>
+                            )}
+                            <span className="mt-1 line-clamp-2 block text-xs text-text-muted">{item.description}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
+                );
+              })}
 
-              {after.spellcasting.hasSpellcasting && availableSpells.length > 0 && (
-                <div className="sheet-card rounded-lg p-3.5 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-sheet-serif text-sm font-bold uppercase text-ink">
-                      Learn New Spells ({newSpellIds.length} added)
-                    </span>
-                    <input
-                      type="text"
-                      value={spellQuery}
-                      onChange={(e) => setSpellQuery(e.target.value)}
-                      placeholder="Filter spells..."
-                      className="w-44 rounded border border-border-subtle bg-canvas px-2 py-0.5 text-xs text-ink"
-                    />
+              {after.spellcasting.hasSpellcasting && (
+                <section className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="sheet-section-title">New spells · {newSpellIds.length} selected</h3>
+                    <label className="flex h-8 w-56 items-center gap-2 rounded-md border border-border-strong bg-surface px-2.5 focus-within:border-accent">
+                      <Search className="h-3.5 w-3.5 text-text-muted" />
+                      <input
+                        type="text"
+                        value={spellQuery}
+                        onChange={(e) => setSpellQuery(e.target.value)}
+                        placeholder="Filter spells..."
+                        className="input-plain flex-1 text-xs placeholder:text-text-muted"
+                      />
+                    </label>
                   </div>
-                  <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto">
-                    {availableSpells.slice(0, 50).map((sp) => {
-                      const picked = newSpellIds.includes(sp.id);
-                      return (
-                        <button
-                          key={sp.id}
-                          type="button"
-                          onClick={() =>
-                            setNewSpellIds((prev) =>
-                              picked ? prev.filter((x) => x !== sp.id) : [...prev, sp.id]
-                            )
-                          }
-                          className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${
-                            picked ? 'border-border-strong bg-accent text-on-accent' : 'border-border-subtle bg-canvas text-ink'
-                          }`}
-                        >
-                          [Lv.{sp.level}] {sp.name}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                  {availableSpells.length === 0 ? (
+                    <p className="text-[13px] text-text-muted">No new {clsDef.name} spells available to learn at this level.</p>
+                  ) : (
+                    <div className="grid max-h-[260px] grid-cols-2 gap-2 overflow-y-auto pr-1 lg:grid-cols-3">
+                      {availableSpells.slice(0, 60).map((sp) => {
+                        const picked = newSpellIds.includes(sp.id);
+                        return (
+                          <button
+                            key={sp.id}
+                            type="button"
+                            aria-pressed={picked}
+                            onClick={() =>
+                              setNewSpellIds((prev) => (picked ? prev.filter((x) => x !== sp.id) : [...prev, sp.id]))
+                            }
+                            className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-[13px] transition ${
+                              picked ? 'border-accent bg-surface-2 text-text' : 'border-border bg-surface text-text hover:border-border-strong'
+                            }`}
+                          >
+                            <span className="w-7 shrink-0 rounded bg-surface-2 py-px text-center text-[10px] font-bold text-text-muted">
+                              {sp.level === 0 ? 'C' : sp.level}
+                            </span>
+                            <span className="min-w-0 flex-1 truncate">{sp.name}</span>
+                            {picked && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-accent-text" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
               )}
 
               {!diff.requiresSpecializationChoice &&
                 !diff.grantsAsiOrFeat &&
                 !(clsDef.extraLists && clsDef.extraLists.length > 0) &&
                 !after.spellcasting.hasSpellcasting && (
-                  <div className="sheet-card rounded-lg p-6 text-center text-ink-muted">
-                    No separate milestone picks required at {clsDef.name} Level {targetClassLvl}. Proceed to review the summary diff!
-                  </div>
+                  <p className="rounded-md border border-border bg-surface px-4 py-6 text-center text-[13px] text-text-muted">
+                    No milestone picks at {clsDef.name} {targetClassLvl}. Continue to the summary.
+                  </p>
                 )}
             </div>
           )}
 
           {/* STEP 4: Before vs. After Summary Diff */}
           {step === 3 && (
-            <div className="space-y-3">
-              <div className="sheet-card overflow-hidden rounded-lg">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-border-subtle bg-elevated text-[10px] font-bold uppercase text-ink-muted">
-                    <tr>
-                      <th className="px-3 py-2">Metric</th>
-                      <th className="px-3 py-2">Before (Lv.{before.totalLevel})</th>
-                      <th className="px-3 py-2">After (Lv.{after.totalLevel})</th>
-                      <th className="px-3 py-2 text-right">Delta</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border-subtle">
-                    <tr>
-                      <td className="px-3 py-1.5 font-bold">Total Level</td>
-                      <td className="px-3 py-1.5">{before.totalLevel}</td>
-                      <td className="px-3 py-1.5 font-bold text-accent">{after.totalLevel}</td>
-                      <td className="px-3 py-1.5 text-right font-bold text-success">+1</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-1.5 font-bold">Max HP</td>
-                      <td className="px-3 py-1.5">{before.maxHp}</td>
-                      <td className="px-3 py-1.5 font-bold text-accent">{after.maxHp}</td>
-                      <td className="px-3 py-1.5 text-right font-bold text-success">
-                        {diff.hpDelta >= 0 ? `+${diff.hpDelta}` : diff.hpDelta}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-1.5 font-bold">Proficiency Bonus</td>
-                      <td className="px-3 py-1.5">+{before.proficiencyBonus}</td>
-                      <td className="px-3 py-1.5 font-bold text-accent">+{after.proficiencyBonus}</td>
-                      <td className="px-3 py-1.5 text-right font-bold">
-                        {after.proficiencyBonus - before.proficiencyBonus > 0
-                          ? `+${after.proficiencyBonus - before.proficiencyBonus}`
-                          : '—'}
-                      </td>
-                    </tr>
-                    {ABILITIES.filter((ab) => after.abilities[ab] !== before.abilities[ab]).map((ab) => (
-                      <tr key={ab}>
-                        <td className="px-3 py-1.5 font-bold">{ABILITY_LABELS[ab]}</td>
-                        <td className="px-3 py-1.5">{before.abilities[ab]} ({formatSigned(before.modifiers[ab])})</td>
-                        <td className="px-3 py-1.5 font-bold text-accent">{after.abilities[ab]} ({formatSigned(after.modifiers[ab])})</td>
-                        <td className="px-3 py-1.5 text-right font-bold text-success">
-                          +{after.abilities[ab] - before.abilities[ab]}
-                        </td>
-                      </tr>
-                    ))}
-                    {after.spellcasting.hasSpellcasting && (
-                      <tr>
-                        <td className="px-3 py-1.5 font-bold">Spell Save DC / Atk</td>
-                        <td className="px-3 py-1.5">
-                          DC {before.spellcasting.spellSaveDc ?? '—'} / {typeof before.spellcasting.spellAttackBonus === 'number' ? formatSigned(before.spellcasting.spellAttackBonus) : '—'}
-                        </td>
-                        <td className="px-3 py-1.5 font-bold text-accent">
-                          DC {after.spellcasting.spellSaveDc} / {formatSigned(after.spellcasting.spellAttackBonus ?? 0)}
-                        </td>
-                        <td className="px-3 py-1.5 text-right font-bold text-success">
-                          {before.spellcasting.spellSaveDc ? formatSigned((after.spellcasting.spellSaveDc ?? 0) - before.spellcasting.spellSaveDc) : 'New'}
-                        </td>
-                      </tr>
-                    )}
-                    {diff.resourceChanges.map((rc) => (
-                      <tr key={rc.name}>
-                        <td className="px-3 py-1.5 font-bold">{rc.name}</td>
-                        <td className="px-3 py-1.5">{rc.before}</td>
-                        <td className="px-3 py-1.5 font-bold text-accent">{rc.after}</td>
-                        <td className="px-3 py-1.5 text-right font-bold text-success">Upgraded</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="sheet-card rounded-lg p-3 space-y-1.5 text-xs">
-                <div>
-                  <strong>Features Unlocked:</strong> {diff.unlockedFeatures.join(', ') || 'None'}
+            <div className="space-y-5">
+              <div className="nameplate hero-nameplate">
+                <div className="flex items-center gap-4">
+                  <span className="nameplate-gem" aria-hidden="true" />
+                  <span className="nameplate-rule" aria-hidden="true" />
+                  <span className="nameplate-name hero-name text-race-on-banner">{activeCharacter.name}</span>
+                  <span className="nameplate-rule" aria-hidden="true" />
+                  <span className="nameplate-gem" aria-hidden="true" />
                 </div>
-                {fullChoice.featId && (
-                  <div>
-                    <strong>Feat Selected:</strong> {getFeatById(fullChoice.featId)?.name}
-                  </div>
-                )}
-                {newSpellIds.length > 0 && (
-                  <div>
-                    <strong>New Spells:</strong> {newSpellIds.map((id) => SPELLS_DATA.find((s) => s.id === id)?.name ?? id).join(', ')}
-                  </div>
-                )}
+                <div className="hero-lineage">
+                  {summaryLineage.map((part, i) => (
+                    <span key={`${part}-${i}`} className="flex items-center gap-3">
+                      {i > 0 && <span aria-hidden="true">·</span>}
+                      {part}
+                    </span>
+                  ))}
+                </div>
               </div>
+              <p className="flex items-center justify-center gap-2 text-[13px] text-text-muted">
+                <Sparkles className="h-4 w-4 text-accent-text" />
+                {activeCharacter.name} reaches level {diff.newLevel}. Review the changes, then apply them to the sheet.
+              </p>
+
+              <section className="space-y-3">
+                <div className="sheet-section">
+                  <h3 className="sheet-section-title">Changes</h3>
+                </div>
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                  {summaryChanges.map((c) => (
+                    <div key={c.label} className="flex items-center gap-3 rounded-md border border-border bg-surface px-4 py-2.5">
+                      <c.icon className="h-4 w-4 shrink-0 text-text-muted" />
+                      <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-text">{c.label}</span>
+                      <span className="text-[13px] text-text-muted">{c.before}</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent-text" />
+                      <span className="text-[13px] font-bold text-accent-text">{c.after}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {summaryGained.length > 0 && (
+                <section className="space-y-3">
+                  <div className="sheet-section">
+                    <h3 className="sheet-section-title">Gained</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {summaryGained.map((g) => (
+                      <span key={g} className="pill-accent">
+                        {g}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <p className="flex items-center gap-2 text-xs text-text-muted">
+                <Info className="h-3.5 w-3.5 shrink-0" />
+                Your level {before.totalLevel} sheet is kept, so you can revert this level later from the sheet&apos;s ☰ menu.
+              </p>
             </div>
           )}
         </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-border-subtle px-5 py-3">
-          <button
-            type="button"
-            disabled={step === 0}
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-            className="wow-btn-secondary text-sm"
-          >
-            <ChevronLeft className="h-4 w-4" /> Back
-          </button>
-
-          <span className="hidden text-xs text-ink-muted md:block">
-            You can undo this from the sheet menu (Revert last level).
-          </span>
-
-          {step < WIZARD_STEPS.length - 1 ? (
-            <button
-              type="button"
-              onClick={() => setStep((s) => Math.min(WIZARD_STEPS.length - 1, s + 1))}
-              className="wow-btn-primary text-sm"
-            >
-              Next <ChevronRight className="h-4 w-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => void handleConfirm()}
-              className="wow-btn-primary text-sm"
-            >
-              <ArrowUpCircle className="h-4 w-4" /> Confirm level up
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
+    </WizardFrame>
   );
 }
+
+function ordinalLabel(n: number): string {
+  const suffix = n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th';
+  return `${n}${suffix}`;
+}
+

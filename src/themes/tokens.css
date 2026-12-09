@@ -34,6 +34,7 @@
   /* Status · dark */
   --success: #4CAF6A;
   --danger: #E05A4E;
+  --on-danger: #1A0806;
   --warning: #E0A23A;
   --heirloom: #00CCFF;
   --hp-track: #2A2F35;
@@ -49,6 +50,11 @@
   --rarity-heirloom: #00CCFF;
   --rarity-heirloom-border: #00CCFF;
   --rarity-heirloom-soft: #0B2A33;
+
+  /* Coins (same in every theme) */
+  --coin-gold: #E2B53E;
+  --coin-silver: #B9BEC6;
+  --coin-copper: #C27A45;
 
   --shadow-color: rgba(0, 0, 0, 0.45);
   --scrim: rgba(0, 0, 0, 0.6);
@@ -73,6 +79,7 @@
   /* Status · light */
   --success: #2E7D32;
   --danger: #B3261E;
+  --on-danger: #FFFFFF;
   --warning: #9A6200;
   --heirloom: #007A99;
   --hp-track: #E3E6EA;
@@ -206,6 +213,7 @@
 
     --success: #000000;
     --danger: #000000;
+    --on-danger: #FFFFFF;
     --warning: #000000;
     --heirloom: #000000;
     --hp-track: #FFFFFF;

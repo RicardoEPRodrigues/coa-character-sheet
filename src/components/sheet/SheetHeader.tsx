@@ -1,5 +1,5 @@
-import { ArrowUpCircle, Pencil } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronsUp, Pencil, User, X } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
 import {
   SKILLS,
   SKILL_LABELS,
@@ -21,20 +21,20 @@ import {
   getRaceCrestRelPath,
   getSpecIconRelPath,
 } from '../../themes/assetResolver.js';
-import { ALIGNMENT_OPTIONS } from '../shared/sheetUtils.js';
+import { ALIGNMENT_OPTIONS, formatSigned, xpProgress } from '../shared/sheetUtils.js';
+import { useDismiss } from '../shared/useDismiss.js';
+import { OverridePopover } from './OverridePopover.js';
 
-export function SheetHeader({
-  character,
-  derived,
-  onUpdate,
-  onOpenLevelUp,
-}: {
+type HeaderProps = {
   character: CharacterState;
   derived: DerivedCharacterStats;
   onUpdate: (updater: (prev: CharacterState) => CharacterState) => void;
   onOpenLevelUp?: () => void;
   onRevertLevel?: () => void;
-}) {
+};
+
+/** Every editable identity field (class, spec, race, heritage, background…), shown in the header's Edit popover. */
+function HeroDetailsEditor({ character, onUpdate }: Pick<HeaderProps, 'character' | 'onUpdate'>) {
   const [showCustomBgEditor, setShowCustomBgEditor] = useState(false);
   const [bgToolDraft, setBgToolDraft] = useState('');
   const [bgLangDraft, setBgLangDraft] = useState('');
@@ -60,78 +60,10 @@ export function SheetHeader({
   const baseRaceCrest = getRaceCrestRelPath(character.raceId);
   const factionCrest = FACTION_CREST_PATHS[character.faction];
   const specIcon = getSpecIconRelPath(primaryClass?.specializationId, classDef.id);
-  const lineageLabel =
-    getSpecialHeritageById(character.specialHeritageId)?.name ??
-    raceDef.subraces.find((s) => s.id === character.subraceId)?.name ??
-    raceDef.name;
+
 
   return (
-    <div className="sheet-header-grid">
-      {/* Nameplate: the only place race colours appear */}
-      <div className="nameplate flex items-center gap-4 px-4 py-4 sm:px-5">
-        <div className="relative shrink-0">
-          <div className="flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-full border-2 border-race-trim bg-black/20">
-            {character.portraitDataUrl ? (
-              <img src={character.portraitDataUrl} alt={character.name} className="h-full w-full object-cover" />
-            ) : (
-              <CrestImage
-                relPath={raceCrest}
-                fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
-                alt={character.raceId}
-                className="h-14 w-14 object-contain"
-              />
-            )}
-          </div>
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2" aria-hidden="true">
-            <span className="nameplate-gem" />
-            <span className="nameplate-rule" />
-          </div>
-          <input
-            type="text"
-            value={character.name}
-            onChange={(e) => onUpdate((prev) => ({ ...prev, name: e.target.value }))}
-            className="nameplate-name mt-1 w-full bg-transparent text-[22px] text-race-on-banner placeholder:text-race-on-banner/60 focus:outline-none 2xl:text-[30px]"
-            placeholder="Character name"
-            aria-label="Character name"
-          />
-          <div className="nameplate-lineage mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            {factionCrest && (
-              <CrestImage relPath={factionCrest} fallbackKey="neutral" alt="" className="h-4 w-4 object-contain" />
-            )}
-            <span>{lineageLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{classDef.name}</span>
-          </div>
-          <div className="mt-2 flex items-center gap-2" aria-hidden="true">
-            <span className="nameplate-rule" />
-            <span className="nameplate-gem" />
-          </div>
-        </div>
-
-        <div className="flex shrink-0 flex-col items-center gap-2">
-          <div className="flex h-14 w-14 flex-col items-center justify-center rounded-md border-2 border-race-trim" title={`Total level ${derived.totalLevel}`}>
-            <span className="text-[9px] font-semibold uppercase tracking-widest opacity-80">Level</span>
-            <span className="font-display text-xl font-bold leading-none">{derived.totalLevel}</span>
-          </div>
-          {onOpenLevelUp && derived.totalLevel < 20 && (
-            <button
-              type="button"
-              onClick={onOpenLevelUp}
-              title="Level up"
-              className="no-print wow-btn-primary px-2.5 py-1 text-xs"
-            >
-              <ArrowUpCircle className="h-3.5 w-3.5" />
-              Level up
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Right: Spacious 2-Tier Metadata Box (Zero Truncated Dropdowns) */}
-      <div className="sheet-card rounded-lg p-4 space-y-2.5">
+      <div className="space-y-2.5">
         {/* Row 1: Dedicated spacious blocks for Class/Spec/Level and Race/Subrace/Heritage */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {/* Class, Level & Specialization Block */}
@@ -706,6 +638,188 @@ export function SheetHeader({
             <div className="mt-0.5 text-xs font-bold uppercase tracking-wider text-ink-muted">
               EXPERIENCE POINTS
             </div>
+          </div>
+        </div>
+      </div>
+  );
+}
+
+function MetaItem({ label, value }: { label: string; value: string }) {
+  return (
+    <span className="whitespace-nowrap text-xs">
+      <span className="text-text-muted">{label}</span>{' '}
+      <span className="font-semibold text-text">{value}</span>
+    </span>
+  );
+}
+
+/** The hero header shared by every sheet page: portrait, race nameplate, meta row and quick facts. */
+export function SheetHeader({ character, derived, onUpdate, onOpenLevelUp }: HeaderProps) {
+  const [editing, setEditing] = useState(false);
+  const editRef = useRef<HTMLDivElement>(null);
+  const closeEdit = useCallback(() => setEditing(false), []);
+  useDismiss(editRef, editing, closeEdit);
+
+  const primaryClass = character.classes[0];
+  const raceDef = getRaceById(character.raceId) ?? RACES_DATA.races[0];
+  const lineage =
+    getSpecialHeritageById(character.specialHeritageId)?.name ??
+    raceDef.subraces.find((s) => s.id === character.subraceId)?.name ??
+    raceDef.name;
+  const classParts = character.classes.map((c) => {
+    const def = CLASSES_DATA.find((x) => x.id === c.classId);
+    return `${def?.name ?? c.classId} ${c.level}`;
+  });
+  const primaryDef = CLASSES_DATA.find((c) => c.id === primaryClass?.classId);
+  const specName = primaryDef?.specializations.find((s) => s.id === primaryClass?.specializationId)?.name;
+  const lineageParts = [lineage, ...classParts, ...(specName ? [specName] : [])];
+  const background =
+    character.backgroundId === 'custom'
+      ? character.customBackground?.name?.trim() || 'Custom'
+      : BACKGROUNDS_DATA.find((b) => b.id === character.backgroundId)?.name ?? '—';
+  const raceCrest = getRaceCrestRelPath(character.raceId, character.subraceId, character.specialHeritageId);
+  const xp = xpProgress(character.xp, derived.totalLevel);
+  const hdMax = Object.values(derived.hitDiceMax).reduce((a, b) => a + b, 0);
+  const hdUsed = Object.values(character.hitDiceUsed).reduce((a, b) => a + (b ?? 0), 0);
+  const hdDice = (Object.entries(derived.hitDiceMax) as [string, number][])
+    .filter(([, n]) => n > 0)
+    .map(([d]) => d)
+    .join('/');
+
+  return (
+    <div className="hero-header">
+      <div className="hero-portrait">
+        {character.portraitDataUrl ? (
+          <img src={character.portraitDataUrl} alt={character.name} className="h-full w-full object-cover" />
+        ) : raceCrest ? (
+          <CrestImage
+            relPath={raceCrest}
+            fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
+            alt=""
+            className="h-16 w-16 object-contain opacity-90"
+          />
+        ) : (
+          <User className="h-11 w-11 text-text-muted" />
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1 space-y-3">
+        <div className="nameplate hero-nameplate">
+          <div className="flex items-center gap-4" aria-hidden="false">
+            <span className="nameplate-gem" aria-hidden="true" />
+            <span className="nameplate-rule" aria-hidden="true" />
+            <input
+              type="text"
+              value={character.name}
+              onChange={(e) => onUpdate((prev) => ({ ...prev, name: e.target.value }))}
+              size={Math.max(8, Math.min(28, (character.name || 'Character name').length + 1))}
+              className="nameplate-name hero-name bg-transparent text-center text-race-on-banner placeholder:text-race-on-banner/60 focus:outline-none"
+              placeholder="Character name"
+              aria-label="Character name"
+            />
+            <span className="nameplate-rule" aria-hidden="true" />
+            <span className="nameplate-gem" aria-hidden="true" />
+          </div>
+          <div className="hero-lineage">
+            {lineageParts.map((part, i) => (
+              <span key={`${part}-${i}`} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden="true">·</span>}
+                {part}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div ref={editRef} className="relative flex flex-wrap items-center gap-x-5 gap-y-1">
+          <MetaItem label="Background" value={background} />
+          <MetaItem label="Alignment" value={character.alignment || '—'} />
+          <MetaItem label="Faction" value={character.faction.charAt(0).toUpperCase() + character.faction.slice(1)} />
+          <MetaItem label="Player" value={character.playerName || '—'} />
+          <button
+            type="button"
+            onClick={() => setEditing((v) => !v)}
+            aria-expanded={editing}
+            className="no-print inline-flex items-center gap-1 text-xs font-medium text-accent-text hover:underline"
+          >
+            <Pencil className="h-3 w-3" />
+            Edit details
+          </button>
+          {editing && (
+            <div
+              data-hoa-popover="true"
+              role="dialog"
+              aria-label="Hero details"
+              className="topbar-menu left-0 right-auto w-[min(760px,92vw)] p-4"
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <span className="tile-label">Hero details</span>
+                <button type="button" className="icon-btn h-7 w-7" onClick={closeEdit} aria-label="Close hero details">
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <HeroDetailsEditor character={character} onUpdate={onUpdate} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="hero-facts">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="tile-label text-[11px]">Level</span>
+          <span className="text-[28px] font-bold leading-none text-text">{derived.totalLevel}</span>
+          {onOpenLevelUp && derived.totalLevel < 20 && (
+            <button type="button" onClick={onOpenLevelUp} className="pill-accent no-print" title="Level up">
+              <ChevronsUp className="h-3 w-3" />
+              Level up
+            </button>
+          )}
+          <span className="ml-auto text-[11px] tabular-nums text-text-muted">
+            {xp.next !== null ? `${character.xp.toLocaleString()} / ${xp.next.toLocaleString()} XP` : `${character.xp.toLocaleString()} XP`}
+          </span>
+        </div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-hp-track" title={`${Math.round(xp.ratio * 100)}% to next level`}>
+          <div className="h-full rounded-full bg-accent" style={{ width: `${xp.ratio * 100}%` }} />
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="group fact-chip">
+            <div className="flex items-center justify-between">
+              <span className="fact-chip-label">Proficiency</span>
+              <OverridePopover
+                compact
+                label="Proficiency Bonus"
+                computedValue={derived.proficiencyBonus}
+                overrideValue={character.manualOverrides.proficiencyBonus}
+                onSetOverride={(v) =>
+                  onUpdate((prev) => ({ ...prev, manualOverrides: { ...prev.manualOverrides, proficiencyBonus: v } }))
+                }
+                onClearOverride={() =>
+                  onUpdate((prev) => {
+                    const next = { ...prev.manualOverrides };
+                    delete next.proficiencyBonus;
+                    return { ...prev, manualOverrides: next };
+                  })
+                }
+              />
+            </div>
+            <div className="fact-chip-value">{formatSigned(derived.proficiencyBonus)}</div>
+          </div>
+          <button
+            type="button"
+            className="fact-chip text-left hover:border-accent"
+            aria-pressed={character.inspiration}
+            title="Toggle inspiration"
+            onClick={() => onUpdate((prev) => ({ ...prev, inspiration: !prev.inspiration }))}
+          >
+            <span className="fact-chip-label block">Inspiration</span>
+            <span className={`fact-chip-value block ${character.inspiration ? 'text-accent-text' : ''}`}>
+              {character.inspiration ? '★ 1' : '0'}
+            </span>
+          </button>
+          <div className="fact-chip">
+            <span className="fact-chip-label block">Hit Dice</span>
+            <span className="fact-chip-value block">
+              {hdMax - hdUsed}/{hdMax} <span className="text-[11px] font-medium text-text-muted">{hdDice}</span>
+            </span>
           </div>
         </div>
       </div>

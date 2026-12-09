@@ -30,6 +30,17 @@ select optgroup {
   outline-offset: 2px;
 }
 
+/* Text input inside a bordered search box: the box shows focus instead. */
+.input-plain {
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.input-plain:focus,
+.input-plain:focus-visible {
+  outline: none;
+}
+
 * {
   scrollbar-color: var(--border-strong) transparent;
   scrollbar-width: thin;

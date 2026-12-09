@@ -52,11 +52,9 @@ export function WizardStepClass({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">
-          Choose Class ({visibleClasses.length} Available)
-        </span>
+        <h3 className="sheet-section-title">Class</h3>
         <div className="flex items-center gap-3 text-xs">
           <label className="inline-flex cursor-pointer items-center gap-1.5 text-ink">
             <input
@@ -79,7 +77,7 @@ export function WizardStepClass({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {visibleClasses.map((cls) => {
           const selected = cls.id === selectedClass.id;
           return (
@@ -94,9 +92,9 @@ export function WizardStepClass({
                   selectedOptions: cls.id === 'hunter' ? { hunting_tactics: ['lone_wolf'] } : {},
                 });
               }}
-              className={`flex items-center gap-2 rounded-lg border p-2 text-left transition ${
+              className={`flex items-center gap-3 rounded-md border-[1.5px] px-3.5 py-3 text-left transition ${
                 selected
-                  ? 'border-2 border-ornament bg-banner text-banner-ink ring-1 ring-class-vibrant shadow-xs'
+                  ? 'border-accent bg-surface-2 text-text'
                   : 'border-border-subtle bg-surface text-ink hover:border-ornament'
               }`}
             >
@@ -107,8 +105,8 @@ export function WizardStepClass({
                 className="h-8 w-8 shrink-0 object-contain"
               />
               <div className="min-w-0">
-                <div className={`truncate text-xs font-bold ${selected ? 'text-banner-ink' : 'text-ink'}`}>{cls.name}</div>
-                <div className={`truncate text-[10px] ${selected ? 'text-banner-muted' : 'text-ink-muted'}`}>
+                <div className="truncate text-[13px] font-semibold text-text">{cls.name}</div>
+                <div className="truncate text-[10px] text-text-muted">
                   d{cls.hitDie} · {cls.savingThrows.map((s) => s.toUpperCase()).join('/')}
                 </div>
               </div>
@@ -168,7 +166,7 @@ export function WizardStepClass({
                     }
                     className={`rounded border px-2 py-1 text-xs font-semibold ${
                       hunterTactic === opt.id
-                        ? 'border-class-vibrant bg-banner font-bold text-banner-ink'
+                        ? 'border-accent bg-accent-soft font-semibold text-accent-text'
                         : 'border-border-subtle bg-canvas text-ink hover:border-ornament'
                     }`}
                   >
@@ -197,7 +195,7 @@ export function WizardStepClass({
                   onClick={() => onChange({ specializationId: spec.id })}
                   className={`flex items-center gap-2 rounded border p-2 text-left text-xs transition ${
                     active
-                      ? 'border-2 border-class-vibrant bg-banner font-bold text-banner-ink'
+                      ? 'border-accent bg-surface-2 font-semibold text-text'
                       : 'border-border-subtle bg-canvas text-ink-secondary hover:border-ornament hover:text-ink'
                   }`}
                 >
@@ -210,7 +208,7 @@ export function WizardStepClass({
                   <div className="min-w-0">
                     <div className="truncate">{spec.name}</div>
                     {spec.extendedOnly && (
-                      <div className={`text-[10px] ${active ? 'text-banner-muted' : 'text-ink-muted'}`}>
+                      <div className={`text-[10px] ${'text-text-muted'}`}>
                         Extended Spec
                       </div>
                     )}
@@ -246,7 +244,7 @@ export function WizardStepClass({
                         title={item.description}
                         className={`rounded border px-2 py-0.5 text-xs font-medium transition ${
                           active
-                            ? 'border-class-vibrant bg-banner font-bold text-banner-ink'
+                            ? 'border-accent bg-accent-soft font-semibold text-accent-text'
                             : 'border-border-subtle bg-canvas text-ink hover:border-ornament'
                         }`}
                       >

@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
-import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import type { ColorModePreference, FactionId } from '../../types/index.js';
 import {
-  FACTION_FRAME_REGISTRY,
   getAutoFactionFrameForCharacter,
+  getFactionFrameMeta,
   getAutoThemeForCharacter,
   getThemeMeta,
   THEME_REGISTRY,
@@ -20,12 +20,19 @@ const MODE_OPTIONS: { id: ColorModePreference; label: string; Icon: typeof Sun }
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{children}</div>;
+  return <div className="mb-2 font-display text-[11px] font-bold uppercase tracking-[0.15em] text-text-muted">{children}</div>;
 }
+
+const FACTION_SUBTITLES: Record<FactionId, string> = {
+  neutral: 'Stone & bronze',
+  alliance: 'Navy & gold',
+  horde: 'Crimson & iron',
+};
 
 /** Icon-only theme button: colour mode (app-wide), faction palette and race nameplate (per hero). */
 export function ThemePicker() {
   const [open, setOpen] = useState(false);
+  const [showRaces, setShowRaces] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(containerRef, open, close);
@@ -43,24 +50,22 @@ export function ThemePicker() {
   const autoFaction: FactionId = activeCharacter ? getAutoFactionFrameForCharacter(activeCharacter) : 'neutral';
   const autoTheme = activeCharacter ? getAutoThemeForCharacter(activeCharacter) : 'base-simple';
   const nameplateOptions = [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY];
-
-  const chip = (selected: boolean) =>
-    `flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition ${
-      selected ? 'border-accent bg-accent-soft text-ink' : 'border-border-subtle text-ink-secondary hover:bg-elevated hover:text-ink'
-    }`;
+  const raceAccentsOn = !(themeMode === 'manual' && themeId === 'base-simple');
+  const ModeIcon = resolvedMode === 'dark' ? Moon : Sun;
+  const factionOrder: FactionId[] = ['neutral', 'alliance', 'horde'];
 
   return (
     <div ref={containerRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="icon-btn"
+        className="topbar-icon-btn"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Theme"
         title="Theme"
       >
-        <Palette className="h-4 w-4" />
+        <ModeIcon className="h-4 w-4" />
       </button>
 
       {open && (
@@ -68,97 +73,145 @@ export function ThemePicker() {
           data-hoa-popover="true"
           role="dialog"
           aria-label="Theme settings"
-          className="absolute right-0 top-full z-50 mt-2 w-80 space-y-4 rounded-lg border border-border-subtle bg-surface p-4 text-ink"
+          className="topbar-menu w-[300px] space-y-4 p-4"
         >
           <div>
             <SectionLabel>Appearance</SectionLabel>
-            <div className="grid grid-cols-3 gap-1 rounded-md border border-border-subtle bg-elevated p-1">
+            <div className="seg">
               {MODE_OPTIONS.map(({ id, label, Icon }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={colorMode === id}
                   onClick={() => setColorMode(id)}
-                  className={`flex items-center justify-center gap-1.5 rounded px-2 py-1.5 text-xs font-semibold transition ${
-                    colorMode === id ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
-                  }`}
+                  className="seg-item flex flex-1 items-center justify-center gap-1.5"
                 >
                   <Icon className="h-3.5 w-3.5" />
                   {label}
                 </button>
               ))}
             </div>
-            {colorMode === 'system' && (
-              <p className="mt-1 text-[11px] text-ink-muted">Following your system: {resolvedMode}.</p>
-            )}
+            <p className="mt-1.5 text-[11px] text-text-muted">
+              System follows your device&apos;s light/dark setting
+              {colorMode === 'system' ? ` (now ${resolvedMode})` : ''}.
+            </p>
           </div>
 
           <div>
-            <SectionLabel>Faction theme</SectionLabel>
-            <div className="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                className={chip(factionThemeMode === 'auto')}
-                aria-pressed={factionThemeMode === 'auto'}
-                onClick={() => void updatePref({ factionThemeMode: 'auto' })}
-              >
-                <span data-faction={autoFaction} data-mode={resolvedMode} className="h-4 w-4 rounded-full border border-border bg-accent" />
-                Auto
-                <span className="ml-auto text-[10px] capitalize text-ink-muted">{autoFaction}</span>
-              </button>
-              {FACTION_FRAME_REGISTRY.map((f) => {
-                const selected = factionThemeMode === 'manual' && factionThemeId === f.id;
+            <SectionLabel>Faction</SectionLabel>
+            <div className="space-y-1.5">
+              {factionOrder.map((id) => {
+                const f = getFactionFrameMeta(id);
+                const isAuto = factionThemeMode === 'auto' && autoFaction === id;
+                const selected = (factionThemeMode === 'manual' && factionThemeId === id) || isAuto;
                 return (
                   <button
-                    key={f.id}
+                    key={id}
                     type="button"
-                    className={chip(selected)}
                     aria-pressed={selected}
-                    onClick={() => void updatePref({ factionThemeMode: 'manual', factionThemeId: f.id })}
+                    onClick={() => void updatePref({ factionThemeMode: 'manual', factionThemeId: id })}
+                    className={`flex w-full items-center gap-3 rounded-md border px-2.5 py-2 text-left transition ${
+                      selected ? 'border-accent bg-accent-soft' : 'border-border hover:bg-surface-2'
+                    }`}
                   >
-                    <span data-faction={f.id} data-mode={resolvedMode} className="h-4 w-4 rounded-full border border-border bg-accent" />
-                    {f.name}
-                    {selected && <Check className="ml-auto h-3.5 w-3.5 text-accent-text" />}
+                    <span
+                      data-faction={id}
+                      data-mode={resolvedMode}
+                      className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-border-strong bg-bg"
+                    >
+                      <span className="absolute inset-y-0 right-0 w-1/2 bg-accent" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-semibold text-text">{f.name}</span>
+                      <span className="block text-[11px] text-text-muted">
+                        {FACTION_SUBTITLES[id]}
+                        {isAuto ? ' · auto' : ''}
+                      </span>
+                    </span>
+                    {selected && <Check className="h-4 w-4 text-accent-text" />}
                   </button>
                 );
               })}
+              {activeCharacter && factionThemeMode === 'manual' && (
+                <button
+                  type="button"
+                  onClick={() => void updatePref({ factionThemeMode: 'auto' })}
+                  className="text-[11px] font-medium text-accent-text hover:underline"
+                >
+                  Follow hero&apos;s faction ({autoFaction})
+                </button>
+              )}
             </div>
           </div>
 
           {activeCharacter && (
-            <div>
-              <SectionLabel>Nameplate colours</SectionLabel>
-              <button
-                type="button"
-                className={`${chip(themeMode === 'auto')} mb-1.5 w-full`}
-                aria-pressed={themeMode === 'auto'}
-                onClick={() => void updatePref({ mode: 'auto' })}
-              >
-                <span data-theme={autoTheme} className="h-4 w-4 rounded-sm border-y-2 border-race-trim bg-race-banner" />
-                Auto · {getThemeMeta(autoTheme).name}
-              </button>
-              <div className="grid max-h-44 grid-cols-6 gap-1.5 overflow-y-auto pr-1">
-                {nameplateOptions.map((t) => {
-                  const selected = themeMode === 'manual' && themeId === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      data-theme={t.id}
-                      title={t.name}
-                      aria-label={t.name}
-                      aria-pressed={selected}
-                      onClick={() => void updatePref({ themeId: t.id, mode: 'manual' })}
-                      className={`relative flex h-9 items-center justify-center rounded border-y-2 border-race-trim bg-race-banner ${
-                        selected ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : ''
-                      }`}
-                    >
-                      <span className="nameplate-gem" />
-                    </button>
-                  );
-                })}
+            <div className="border-t border-border pt-3">
+              <div className="flex items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-semibold text-text">Race accents</div>
+                  <div className="text-[11px] text-text-muted">
+                    {raceAccentsOn
+                      ? `Nameplate colors follow ${getThemeMeta(themeMode === 'auto' ? autoTheme : themeId).name}`
+                      : 'Nameplate uses base colors'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={raceAccentsOn}
+                  aria-label="Race accents"
+                  className="switch"
+                  onClick={() =>
+                    void updatePref(raceAccentsOn ? { themeId: 'base-simple', mode: 'manual' } : { mode: 'auto' })
+                  }
+                />
               </div>
-              <p className="mt-1.5 text-[11px] text-ink-muted">Race colours only decorate the hero's nameplate.</p>
+              {raceAccentsOn && (
+                <button
+                  type="button"
+                  onClick={() => setShowRaces((v) => !v)}
+                  className="mt-2 text-[11px] font-medium text-accent-text hover:underline"
+                  aria-expanded={showRaces}
+                >
+                  {showRaces ? 'Hide race colors' : 'Choose race colors…'}
+                </button>
+              )}
+              {raceAccentsOn && showRaces && (
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    className={`mb-1.5 flex w-full items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium ${
+                      themeMode === 'auto' ? 'border-accent bg-accent-soft text-text' : 'border-border text-text-muted hover:bg-surface-2'
+                    }`}
+                    aria-pressed={themeMode === 'auto'}
+                    onClick={() => void updatePref({ mode: 'auto' })}
+                  >
+                    <span data-theme={autoTheme} className="h-4 w-4 rounded-sm border-y-2 border-race-trim bg-race-banner" />
+                    Auto · {getThemeMeta(autoTheme).name}
+                  </button>
+                  <div className="grid max-h-40 grid-cols-6 gap-1.5 overflow-y-auto pr-1">
+                    {nameplateOptions.map((t) => {
+                      const selected = themeMode === 'manual' && themeId === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          data-theme={t.id}
+                          title={t.name}
+                          aria-label={t.name}
+                          aria-pressed={selected}
+                          onClick={() => void updatePref({ themeId: t.id, mode: 'manual' })}
+                          className={`relative flex h-8 items-center justify-center rounded border-y-2 border-race-trim bg-race-banner ${
+                            selected ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : ''
+                          }`}
+                        >
+                          <span className="nameplate-gem" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -1,161 +1,257 @@
-import { ABILITIES, type CharacterState, type ThemeMode } from '../../types/index.js';
-import { computeCharacterStats } from '../../engine/index.js';
-import { CrestImage } from '../../themes/FallbackEmblems.js';
-import { getClassCrestRelPath, getRaceCrestRelPath } from '../../themes/assetResolver.js';
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { ABILITIES, type CharacterState, type FactionId, type ThemeMode } from '../../types/index.js';
+import { computeCharacterStats, getBackgroundById, getClassById } from '../../engine/index.js';
 import {
   getAutoThemeForCharacter,
   getThemeMeta,
   THEME_REGISTRY,
   THEME_VARIANT_REGISTRY,
 } from '../../themes/themeRegistry.js';
-import { formatSigned, getCharacterClassLabel, getCharacterSubraceLabel } from '../shared/sheetUtils.js';
+import { formatSigned, getCharacterSubraceLabel } from '../shared/sheetUtils.js';
 
-export function WizardStepSummary({
+function GlanceTile({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
+  return (
+    <div className="rounded-md border border-border bg-surface px-3 py-2.5">
+      <div className="tile-label">{label}</div>
+      <div className="mt-1 flex items-baseline gap-1.5">
+        <span className="text-2xl font-bold text-text">{value}</span>
+        {hint && <span className="truncate text-[11px] text-text-muted">{hint}</span>}
+      </div>
+    </div>
+  );
+}
+
+function rechargeLabel(recharge: string): string {
+  if (recharge === 'short') return 'short rest';
+  if (recharge === 'long') return 'long rest';
+  if (recharge === 'short_or_long') return 'short or long rest';
+  return recharge.replace(/_/g, ' ');
+}
+
+export function WizardStepSummary({ draft }: { draft: CharacterState }) {
+  const derived = computeCharacterStats(draft);
+  const primary = draft.classes[0];
+  const cls = primary ? getClassById(primary.classId) : undefined;
+  const spec = cls?.specializations.find((s) => s.id === primary?.specializationId);
+  const bgName =
+    draft.backgroundId === 'custom'
+      ? draft.customBackground?.name
+      : draft.backgroundId
+        ? getBackgroundById(draft.backgroundId)?.name.replace(/\s*\(.*\)$/, '')
+        : undefined;
+  const lineage = [getCharacterSubraceLabel(draft), cls ? `${cls.name} ${primary?.level ?? 1}` : undefined, spec?.name, bgName].filter(
+    (x): x is string => Boolean(x)
+  );
+
+  return (
+    <div className="space-y-6">
+      <div className="nameplate hero-nameplate">
+        <div className="flex items-center gap-4">
+          <span className="nameplate-gem" aria-hidden="true" />
+          <span className="nameplate-rule" aria-hidden="true" />
+          <span className="nameplate-name hero-name text-race-on-banner">{draft.name || 'Unnamed Champion'}</span>
+          <span className="nameplate-rule" aria-hidden="true" />
+          <span className="nameplate-gem" aria-hidden="true" />
+        </div>
+        <div className="hero-lineage">
+          {lineage.map((part, i) => (
+            <span key={`${part}-${i}`} className="flex items-center gap-3">
+              {i > 0 && <span aria-hidden="true">·</span>}
+              {part}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="space-y-3">
+        <h3 className="sheet-section">Final ability scores</h3>
+        <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
+          {ABILITIES.map((ab) => (
+            <div key={ab} className="rounded-md border border-border bg-surface px-2 py-3 text-center">
+              <div className="tile-label">{ab.toUpperCase()}</div>
+              <div className="mt-1 text-[28px] font-bold leading-none text-text">{formatSigned(derived.modifiers[ab])}</div>
+              <span className="mt-2 inline-block rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-semibold text-text-muted">
+                {derived.abilities[ab]}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="sheet-section">At a glance</h3>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+          <GlanceTile
+            label="Max HP"
+            value={derived.maxHp}
+            hint={cls ? `d${cls.hitDie}${formatSigned(derived.modifiers.con)}` : undefined}
+          />
+          <GlanceTile label="Armor class" value={derived.armorClass} hint={derived.acFormulaUsed} />
+          <GlanceTile label="Initiative" value={formatSigned(derived.initiative)} hint="DEX" />
+          <GlanceTile label="Speed" value={derived.speeds.walk} hint="ft." />
+          <GlanceTile label="Proficiency" value={formatSigned(derived.proficiencyBonus)} />
+          <GlanceTile label="Passive perc." value={derived.passivePerception} />
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <section className="space-y-2">
+          <h4 className="tile-label">Attacks</h4>
+          {derived.weaponAttacks.length === 0 ? (
+            <p className="text-[13px] text-text-muted">Unarmed strikes and spells only.</p>
+          ) : (
+            derived.weaponAttacks.map((a) => (
+              <div
+                key={a.instanceId}
+                className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface px-3.5 py-2.5 text-[13px]"
+              >
+                <span className="truncate font-semibold text-text">{a.name}</span>
+                <span className="shrink-0 font-semibold text-accent-text">
+                  {formatSigned(a.attackBonus)} · {a.damageExpression}
+                </span>
+              </div>
+            ))
+          )}
+        </section>
+        <section className="space-y-2">
+          <h4 className="tile-label">Pools &amp; features</h4>
+          {derived.resourcePools.length === 0 ? (
+            <p className="text-[13px] text-text-muted">No limited-use pools at level 1.</p>
+          ) : (
+            derived.resourcePools.map((p) => (
+              <div
+                key={p.id}
+                className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface px-3.5 py-2.5 text-[13px]"
+              >
+                <span className="truncate font-semibold text-text">{p.name}</span>
+                <span className="shrink-0 font-semibold text-accent-text">
+                  {p.kind === 'pool_hp' ? `${p.max} HP` : `${p.max}${p.dieSize ? ` ${p.dieSize}` : ''} / ${rechargeLabel(p.recharge)}`}
+                </span>
+              </div>
+            ))
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/** Aside panel on the summary step: faction frame + nameplate colours for the new hero. */
+export function WizardThemePanel({
   draft,
+  factionFrame,
+  onChangeFactionFrame,
   selectedThemeId,
   themeMode,
   onChangeTheme,
 }: {
   draft: CharacterState;
+  factionFrame: FactionId;
+  onChangeFactionFrame: (f: FactionId) => void;
   selectedThemeId: string;
   themeMode: ThemeMode;
   onChangeTheme: (themeId: string, mode: ThemeMode) => void;
 }) {
-  const derived = computeCharacterStats(draft);
-  const themeMeta = getThemeMeta(selectedThemeId);
-  const raceCrest = getRaceCrestRelPath(draft.raceId, draft.subraceId, draft.specialHeritageId);
-  const classCrest = getClassCrestRelPath(draft.classes[0]?.classId ?? 'warrior');
+  const [showAll, setShowAll] = useState(false);
+  const autoId = getAutoThemeForCharacter(draft);
+  const quick = [
+    { id: autoId, label: getThemeMeta(autoId).name, auto: true },
+    { id: 'base-simple', label: 'Plain', auto: false },
+  ].filter((o, i, arr) => arr.findIndex((x) => x.id === o.id) === i);
+  const all = [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY];
 
   return (
-    <div className="space-y-4">
-      {/* Live Theme Banner Preview */}
-      <div
-        data-theme={selectedThemeId}
-        className="sheet-paper overflow-hidden rounded-lg p-3"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded border-2 border-banner-trim bg-banner px-4 py-3 text-banner-ink">
-          <div className="flex items-center gap-3">
-            <CrestImage
-              relPath={raceCrest}
-              fallbackKey={draft.raceId === 'blood_elf' ? 'blood_elf' : draft.raceId === 'dracthyr' ? 'evoker' : 'default'}
-              alt={draft.raceId}
-              className="h-12 w-12 shrink-0 object-contain"
-            />
-            <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-banner-muted">
-                CHAMPIONS OF AZEROTH · CHARACTER PREVIEW
-              </div>
-              <h3 className="font-sheet-serif text-xl font-bold uppercase tracking-wide">
-                {draft.name || 'Unnamed Champion'}
-              </h3>
-              <p className="text-xs opacity-90">
-                {getCharacterSubraceLabel(draft)} · {getCharacterClassLabel(draft)} · <span className="capitalize">{draft.faction}</span>
-              </p>
-            </div>
-          </div>
-
-          <CrestImage
-            relPath={classCrest}
-            fallbackKey={draft.classes[0]?.classId === 'evoker' ? 'evoker' : 'default'}
-            alt="Class crest"
-            className="h-11 w-11 shrink-0 object-contain opacity-90"
-          />
-        </div>
-
-        {/* Computed Stats Strip */}
-        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-          <div className="sheet-card rounded p-2 text-center">
-            <div className="text-[10px] font-bold uppercase text-ink-muted">Max HP</div>
-            <div className="font-sheet-serif text-lg font-bold text-ink">{derived.maxHp}</div>
-          </div>
-          <div className="sheet-card rounded p-2 text-center">
-            <div className="text-[10px] font-bold uppercase text-ink-muted">Armor Class</div>
-            <div className="font-sheet-serif text-lg font-bold text-ink">{derived.armorClass}</div>
-          </div>
-          <div className="sheet-card rounded p-2 text-center">
-            <div className="text-[10px] font-bold uppercase text-ink-muted">Initiative</div>
-            <div className="font-sheet-serif text-lg font-bold text-ink">{formatSigned(derived.initiative)}</div>
-          </div>
-          <div className="sheet-card rounded p-2 text-center">
-            <div className="text-[10px] font-bold uppercase text-ink-muted">Speed</div>
-            <div className="font-sheet-serif text-lg font-bold text-ink">{derived.speeds.walk} ft</div>
-          </div>
-          <div className="sheet-card rounded p-2 text-center">
-            <div className="text-[10px] font-bold uppercase text-ink-muted">Proficiency</div>
-            <div className="font-sheet-serif text-lg font-bold text-ink">+{derived.proficiencyBonus}</div>
-          </div>
-          <div className="sheet-card rounded p-2 text-center">
-            <div className="text-[10px] font-bold uppercase text-ink-muted">Passive Perc</div>
-            <div className="font-sheet-serif text-lg font-bold text-ink">{derived.passivePerception}</div>
-          </div>
-        </div>
-
-        {/* Ability Scores + Resource Pools */}
-        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div className="sheet-card rounded p-2.5">
-            <div className="mb-1.5 text-[10px] font-bold uppercase text-ink-muted">Final Ability Scores</div>
-            <div className="grid grid-cols-6 gap-1 text-center">
-              {ABILITIES.map((ab) => (
-                <div key={ab} className="rounded border border-border-subtle bg-canvas py-1">
-                  <div className="text-[9px] font-bold uppercase text-ink-muted">{ab}</div>
-                  <div className="font-sheet-serif text-sm font-bold text-ink">{formatSigned(derived.modifiers[ab])}</div>
-                  <div className="text-[10px] text-ink-secondary">{derived.abilities[ab]}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="sheet-card rounded p-2.5 text-xs text-ink-secondary">
-            <div className="mb-1 text-[10px] font-bold uppercase text-ink-muted">Resources &amp; Attacks</div>
-            <div><strong>Pools:</strong> {derived.resourcePools.map((p) => `${p.name} (${p.max})`).join(', ') || 'None'}</div>
-            <div className="mt-1"><strong>Attacks:</strong> {derived.weaponAttacks.map((a) => `${a.name} (${formatSigned(a.attackBonus)}, ${a.damageExpression})`).join(' · ') || 'Unarmed / Spells'}</div>
-          </div>
+    <div className="space-y-3 rounded-md border border-border bg-surface px-4 py-3.5">
+      <h3 className="sheet-section-title">Sheet theme</h3>
+      <div className="space-y-1.5">
+        <span className="block text-xs text-text-muted">Faction frame</span>
+        <div className="seg flex" role="group" aria-label="Faction frame">
+          {(['neutral', 'alliance', 'horde'] as const).map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={factionFrame === f}
+              onClick={() => onChangeFactionFrame(f)}
+              className="seg-item flex-1 capitalize"
+            >
+              {f}
+            </button>
+          ))}
         </div>
       </div>
-
-      {/* Theme Selection Control */}
-      <div className="sheet-card flex flex-wrap items-center justify-between gap-3 rounded-lg p-3">
-        <div>
-          <div className="text-xs font-bold uppercase text-ink">Profile Sheet Theme</div>
-          <div className="text-[11px] text-ink-secondary">
-            Active Preview: <strong>{themeMeta.name}</strong> ({themeMode === 'auto' ? 'Auto-matched to Race' : 'Manually locked'})
+      <div className="space-y-1.5">
+        <span className="block text-xs text-text-muted">Nameplate colors</span>
+        <div className="grid grid-cols-4 gap-2">
+          {quick.map((o) => {
+            const selected = o.auto ? themeMode === 'auto' || selectedThemeId === o.id : selectedThemeId === o.id;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                aria-pressed={selected}
+                aria-label={o.auto ? `${o.label} (match race)` : o.label}
+                onClick={() => onChangeTheme(o.id, o.auto ? 'auto' : 'manual')}
+                className="space-y-1 text-center"
+              >
+                <span
+                  data-theme={o.id}
+                  className={`flex h-7 items-center justify-center rounded border-y-2 border-race-trim bg-race-banner ${
+                    selected ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : ''
+                  }`}
+                >
+                  <span className="nameplate-gem" />
+                </span>
+                <span className={`block truncate text-[10px] ${selected ? 'font-semibold text-text' : 'text-text-muted'}`}>
+                  {o.label}
+                </span>
+              </button>
+            );
+          })}
+          {!quick.some((o) => o.id === selectedThemeId) && (
+            <span className="space-y-1 text-center">
+              <span
+                data-theme={selectedThemeId}
+                className="flex h-7 items-center justify-center rounded border-y-2 border-race-trim bg-race-banner ring-2 ring-accent ring-offset-1 ring-offset-surface"
+              >
+                <span className="nameplate-gem" />
+              </span>
+              <span className="block truncate text-[10px] font-semibold text-text">{getThemeMeta(selectedThemeId).name}</span>
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowAll((v) => !v)}
+          aria-expanded={showAll}
+          className="flex items-center gap-1 text-xs text-accent-text"
+        >
+          More colors <ChevronDown className={`h-3 w-3 transition ${showAll ? 'rotate-180' : ''}`} />
+        </button>
+        {showAll && (
+          <div className="grid max-h-40 grid-cols-5 gap-1.5 overflow-y-auto pr-1">
+            {all.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                data-theme={t.id}
+                title={t.name}
+                aria-label={t.name}
+                aria-pressed={selectedThemeId === t.id}
+                onClick={() => onChangeTheme(t.id, 'manual')}
+                className={`flex h-6 items-center justify-center rounded border-y-2 border-race-trim bg-race-banner ${
+                  selectedThemeId === t.id ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : ''
+                }`}
+              >
+                <span className="nameplate-gem" />
+              </button>
+            ))}
           </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={selectedThemeId}
-            onChange={(e) => onChangeTheme(e.target.value, 'manual')}
-            className="rounded border border-border-strong bg-canvas px-2.5 py-1 text-xs font-semibold text-ink"
-          >
-            <optgroup label="Base Simple &amp; Playable Races (17)">
-              {THEME_REGISTRY.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name} ({t.group})
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Subrace &amp; Special Heritage Variants">
-              {THEME_VARIANT_REGISTRY.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.name} (variant)
-                </option>
-              ))}
-            </optgroup>
-          </select>
-          <button
-            type="button"
-            onClick={() => onChangeTheme(getAutoThemeForCharacter(draft), 'auto')}
-            className={
-              themeMode === 'auto'
-                ? 'wow-btn-primary text-xs font-bold'
-                : 'wow-btn-secondary text-xs font-semibold'
-            }
-          >
-            Auto-Match Race / Variant
-          </button>
-        </div>
+        )}
       </div>
+      <p className="text-[11px] leading-relaxed text-text-muted">
+        Light, dark or system mode is an app-wide setting in the Theme menu.
+      </p>
     </div>
   );
 }

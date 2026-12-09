@@ -5,6 +5,7 @@ import { useProfileStore } from '../../store/useProfileStore.js';
 import { useInspectorStore } from '../../store/useInspectorStore.js';
 import { useUiScaleStore } from '../../store/useUiScaleStore.js';
 import { rollDie, type AdvState } from '../../components/shared/sheetUtils.js';
+import { SheetHeader } from '../../components/sheet/SheetHeader.js';
 import { SheetPageCore } from './SheetPageCore.js';
 import { SheetPageGear } from './SheetPageGear.js';
 import { SheetPagePowers } from './SheetPagePowers.js';
@@ -46,27 +47,33 @@ export function CharacterSheetShell() {
 
   return (
     <div
-      className={`relative px-2 py-5 transition-[padding] duration-200 sm:px-4 ${
+      className={`relative transition-[padding] duration-200 ${
         inspectorOpen ? 'lg:pr-[24.5rem]' : ''
       }`}
     >
       <div
-        className="sheet-scale-root"
+        className="sheet-scale-root sheet-grid-scope sheet-page-wrap"
         style={{ '--sheet-scale': uiScale / 100 } as CSSProperties}
       >
+        <SheetHeader
+          character={activeCharacter}
+          derived={derived}
+          onUpdate={updateActiveCharacter}
+          onOpenLevelUp={openLevelUp}
+          onRevertLevel={() => void revertActiveLevel()}
+        />
+
         {(sheetPage === 'core' || sheetPage === 'all') && (
           <SheetPageCore
             character={activeCharacter}
             derived={derived}
             onUpdate={updateActiveCharacter}
             onRoll={handleRoll}
-            onOpenLevelUp={openLevelUp}
-            onRevertLevel={() => void revertActiveLevel()}
           />
         )}
 
         {(sheetPage === 'gear' || sheetPage === 'all') && (
-          <div className={sheetPage === 'all' ? 'print-page-break mt-6' : ''}>
+          <div className={sheetPage === 'all' ? 'print-page-break' : ''}>
             <SheetPageGear
               character={activeCharacter}
               derived={derived}
@@ -76,7 +83,7 @@ export function CharacterSheetShell() {
         )}
 
         {(sheetPage === 'powers' || sheetPage === 'all') && (
-          <div className={sheetPage === 'all' ? 'print-page-break mt-6' : ''}>
+          <div className={sheetPage === 'all' ? 'print-page-break' : ''}>
             <SheetPagePowers
               character={activeCharacter}
               derived={derived}
@@ -87,7 +94,7 @@ export function CharacterSheetShell() {
         )}
 
         {(sheetPage === 'bio' || sheetPage === 'all') && (
-          <div className={sheetPage === 'all' ? 'print-page-break mt-6' : ''}>
+          <div className={sheetPage === 'all' ? 'print-page-break' : ''}>
             <SheetPageBio character={activeCharacter} onUpdate={updateActiveCharacter} />
           </div>
         )}

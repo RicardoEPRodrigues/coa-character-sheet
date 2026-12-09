@@ -387,53 +387,54 @@ try {
     document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
     await wait(80);
 
-    // 3. New hero wizard in Light mode: contrast of Back (disabled), Next, Human card, Warrior card
+    // 3. New hero wizard in Light mode: contrast of Cancel, Next, Human card, Warrior card
     findBtnExact('New hero').click();
     const nameInput = await waitFor(() => document.querySelector('input[placeholder*="Thalorien"]'), 'Wizard name input');
     setInputVal(nameInput, 'Uther Lightbringer');
 
-    const prevDisabledBtn = findBtnExact('Back');
-    const nextBtn = findBtnExact('Next');
+    const cancelBtn = findBtnExact('Cancel');
+    const nextBtn = findBtn('Next: ');
     const humanBtn = findBtn('Human');
-    if (!prevDisabledBtn || !nextBtn || !humanBtn) throw new Error('Missing Wizard Step 1 controls');
-    if (!prevDisabledBtn.disabled) throw new Error('Expected Back button disabled on Step 1');
+    if (!cancelBtn || !nextBtn || !humanBtn) throw new Error('Missing Wizard Step 1 controls');
+    if (findBtnExact('Back')) throw new Error('Expected Cancel instead of Back on Step 1');
 
-    const prevDisabledContrast = measureContrast(prevDisabledBtn, 'Wizard Back (disabled)');
+    const cancelContrast = measureContrast(cancelBtn, 'Wizard Cancel');
     const nextContrast = measureContrast(nextBtn, 'Wizard Next');
-    const humanTitle = humanBtn.querySelector('div.font-bold');
-    const humanSub = humanBtn.querySelectorAll('div')[2];
+    const humanTitle = humanBtn.querySelector('.font-display');
+    const humanSub = humanBtn.querySelector('span.block');
     const humanTitleContrast = measureContrast(humanTitle, 'Wizard Human Card Title');
     const humanSubContrast = measureContrast(humanSub, 'Wizard Human Card Subtext');
 
-    if (prevDisabledContrast.ratio < 4.5) throw new Error('Disabled Back contrast < 4.5: ' + JSON.stringify(prevDisabledContrast));
+    if (cancelContrast.ratio < 4.5) throw new Error('Cancel contrast < 4.5: ' + JSON.stringify(cancelContrast));
     if (nextContrast.ratio < 7.0) throw new Error('Next contrast < 7.0: ' + JSON.stringify(nextContrast));
     if (humanTitleContrast.ratio < 4.5) throw new Error('Human title contrast < 4.5: ' + JSON.stringify(humanTitleContrast));
     if (humanSubContrast.ratio < 4.5) throw new Error('Human subtext contrast < 4.5: ' + JSON.stringify(humanSubContrast));
 
-    // The builder previews the chosen faction palette on its own panel
-    const wizardModal = document.querySelector('.modal-faction-frame');
-    if (wizardModal.getAttribute('data-faction') !== 'alliance' || wizardModal.getAttribute('data-mode') !== 'light') {
-      throw new Error('Expected builder to preview alliance/light, got ' + wizardModal.getAttribute('data-faction') + '/' + wizardModal.getAttribute('data-mode'));
+    // The builder previews the chosen faction palette on its own full-screen frame
+    const wizardFrame = document.querySelector('[role="dialog"][data-hoa-modal="true"]');
+    if (wizardFrame.getAttribute('data-faction') !== 'alliance' || wizardFrame.getAttribute('data-mode') !== 'light') {
+      throw new Error('Expected builder to preview alliance/light, got ' + wizardFrame.getAttribute('data-faction') + '/' + wizardFrame.getAttribute('data-mode'));
     }
 
     nextBtn.click();
     await wait(80);
-    const prevEnabledBtn = findBtnExact('Back');
-    const prevEnabledContrast = measureContrast(prevEnabledBtn, 'Wizard Back (enabled)');
-    if (prevEnabledContrast.ratio < 7.0) throw new Error('Enabled Back contrast < 7.0: ' + JSON.stringify(prevEnabledContrast));
+    const backBtn = findBtnExact('Back');
+    const backContrast = measureContrast(backBtn, 'Wizard Back');
+    if (backContrast.ratio < 7.0) throw new Error('Back contrast < 7.0: ' + JSON.stringify(backContrast));
 
     const warriorBtn = findBtn('Warrior');
-    const warriorTitleContrast = measureContrast(warriorBtn.querySelector('div.font-bold'), 'Wizard Warrior Card Title');
-    const warriorSubContrast = measureContrast(warriorBtn.querySelectorAll('div')[2], 'Wizard Warrior Card Subtext');
+    const warriorLines = warriorBtn.querySelectorAll('div.truncate');
+    const warriorTitleContrast = measureContrast(warriorLines[0], 'Wizard Warrior Card Title');
+    const warriorSubContrast = measureContrast(warriorLines[1], 'Wizard Warrior Card Subtext');
     if (warriorTitleContrast.ratio < 4.5 || warriorSubContrast.ratio < 4.5) {
       throw new Error('Warrior selected card low contrast');
     }
 
-    findBtnExact('Next').click(); // Abilities
+    findBtn('Next: ').click(); // Abilities
     await wait(60);
-    findBtnExact('Next').click(); // Details
+    findBtn('Next: ').click(); // Details
     await wait(60);
-    findBtnExact('Next').click(); // Summary
+    findBtn('Next: ').click(); // Summary
     await wait(80);
     findBtn('Create hero').click();
     await waitFor(() => document.documentElement.getAttribute('data-theme') === 'race-human', 'Human nameplate active');
@@ -451,7 +452,7 @@ try {
     // 4. Page 2 Gear: Create WoW Heirloom weapon
     findBtnExact('Gear').click();
     await wait(100);
-    findBtn('+ Create Heirloom').click();
+    document.querySelector('button[aria-label="Create heirloom"]').click();
     const itemNameInput = await waitFor(() => document.querySelector('input[placeholder*="Ashbringer"]'), 'CustomItemModal name');
     setInputVal(itemNameInput, 'Ancestral Sunhammer');
     setInputVal(document.querySelector('input[placeholder*="2d6"]'), '1d6');
@@ -503,12 +504,13 @@ try {
     await wait(50);
     document.querySelector('button[aria-label="Use Bulwark of Dawn 1"]').click();
     await wait(60);
-    if (!document.body.innerText.includes('1/2 (short)') || !document.body.innerText.includes('0/1 (long)')) {
+    const hasUses = (label) => Boolean(document.querySelector('[aria-label="' + label + '"]'));
+    if (!hasUses('1/2 (short)') || !hasUses('0/1 (long)')) {
       throw new Error('Upgrade use pips did not decrement as expected');
     }
 
     // Open Heirloom Card Modal -> Front & Flip to Back
-    findBtn('View Card').click();
+    document.querySelector('button[aria-label="View Ancestral Sunhammer card"]').click();
     const flipBtn = await waitFor(() => findBtn('Flip Card'), 'Heirloom Card Flip button');
     const modalEl = flipBtn.closest('[data-hoa-modal="true"]');
     const frontText = modalEl.innerText;
@@ -526,12 +528,12 @@ try {
 
     // 5. Page 1 Core: Mastery DC + Short Rest / Long Rest upgrade recovery
     findBtnExact('Core').click();
-    await waitFor(() => document.body.innerText.includes('Mastery: Topple — CON Save DC'), 'Mastery DC on Page 1');
+    await waitFor(() => document.querySelector('td[title^="Topple — CON Save DC"]'), 'Mastery DC on Page 1');
     findBtn('Short Rest').click();
     await wait(80);
     findBtnExact('Gear').click();
-    await waitFor(() => document.body.innerText.includes('2/2 (short)'), 'Short Rest restored Radiant Strike');
-    if (!document.body.innerText.includes('0/1 (long)')) {
+    await waitFor(() => hasUses('2/2 (short)'), 'Short Rest restored Radiant Strike');
+    if (!hasUses('0/1 (long)')) {
       throw new Error('Short Rest should NOT have restored Long Rest upgrade Bulwark of Dawn');
     }
     findBtnExact('Core').click();
@@ -539,7 +541,7 @@ try {
     findBtn('Long Rest').click();
     await wait(80);
     findBtnExact('Gear').click();
-    await waitFor(() => document.body.innerText.includes('1/1 (long)'), 'Long Rest restored Bulwark of Dawn');
+    await waitFor(() => hasUses('1/1 (long)'), 'Long Rest restored Bulwark of Dawn');
 
     // 6. Page 3 Powers: Fixed Attack & Save DC rendered
     findBtnExact('Powers').click();
@@ -576,9 +578,9 @@ try {
       finalImgCount: finalBrokenCheck,
       contrasts: [
         saveBackupContrast,
-        prevDisabledContrast,
+        cancelContrast,
         nextContrast,
-        prevEnabledContrast,
+        backContrast,
         humanTitleContrast,
         humanSubContrast,
         warriorTitleContrast,

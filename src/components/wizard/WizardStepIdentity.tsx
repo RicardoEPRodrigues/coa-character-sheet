@@ -1,7 +1,9 @@
 import { ABILITIES, ABILITY_LABELS, type AbilityKey, type FactionId } from '../../types/index.js';
 import { getRaceById, RACES_DATA } from '../../engine/index.js';
 import { CrestImage } from '../../themes/FallbackEmblems.js';
-import { FACTION_CREST_PATHS, getRaceCrestRelPath } from '../../themes/assetResolver.js';
+import { CheckCircle2 } from 'lucide-react';
+import { FACTION_CREST_PATHS } from '../../themes/assetResolver.js';
+import { getAutoThemeForCharacter } from '../../themes/themeRegistry.js';
 import { ALIGNMENT_OPTIONS } from '../shared/sheetUtils.js';
 
 export interface WizardIdentityState {
@@ -67,91 +69,107 @@ export function WizardStepIdentity({
   };
 
   return (
-    <div className="space-y-4">
-      {/* Row 1: Name, Player, Alignment, Level */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <label className="mb-1 block text-[11px] font-bold uppercase text-ink-muted">Character Name</label>
+    <div className="space-y-7">
+      {/* Name, player, alignment, level */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1.3fr_0.8fr]">
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-medium text-text">Hero name</span>
           <input
             type="text"
             value={state.name}
             onChange={(e) => onChange({ name: e.target.value })}
             placeholder="e.g. Thalorien Dawnstrider"
-            className="w-full rounded border border-border-strong bg-surface px-2.5 py-1.5 text-sm font-semibold text-ink focus:outline-none"
+            className="wow-input h-10 w-full px-3 text-sm"
           />
-        </div>
-        <div>
-          <label className="mb-1 block text-[11px] font-bold uppercase text-ink-muted">Player Name</label>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-medium text-text">Player</span>
           <input
             type="text"
             value={state.playerName}
             onChange={(e) => onChange({ playerName: e.target.value })}
-            placeholder="Adventurer"
-            className="w-full rounded border border-border-strong bg-surface px-2.5 py-1.5 text-sm text-ink focus:outline-none"
+            placeholder="Your name (optional)"
+            className="wow-input h-10 w-full px-3 text-sm"
           />
-        </div>
-        <div>
-          <label className="mb-1 block text-[11px] font-bold uppercase text-ink-muted">Alignment</label>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-medium text-text">Alignment</span>
           <select
             value={state.alignment}
             onChange={(e) => onChange({ alignment: e.target.value })}
-            className="w-full rounded border border-border-strong bg-surface px-2.5 py-1.5 text-sm text-ink focus:outline-none"
+            className="wow-input h-10 w-full px-2.5 text-sm"
           >
             {ALIGNMENT_OPTIONS.map((a) => (
               <option key={a} value={a}>{a}</option>
             ))}
           </select>
-        </div>
-        <div>
-          <label className="mb-1 block text-[11px] font-bold uppercase text-ink-muted">Starting Level</label>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-medium text-text">Starting level</span>
           <input
             type="number"
             min={1}
             max={20}
             value={state.startingLevel}
             onChange={(e) => onChange({ startingLevel: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })}
-            className="w-full rounded border border-border-strong bg-surface px-2.5 py-1.5 text-sm font-bold text-ink focus:outline-none"
+            className="wow-input h-10 w-full px-3 text-sm"
           />
-        </div>
+        </label>
       </div>
 
-      {/* Ruleset & Faction Toggles */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border-subtle bg-elevated p-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold uppercase text-ink-muted">Faction:</span>
-          {(['alliance', 'horde', 'neutral'] as FactionId[]).map((fac) => {
-            const crest = FACTION_CREST_PATHS[fac];
-            const active = state.faction === fac;
+      {/* Faction */}
+      <section className="space-y-3.5">
+        <h3 className="sheet-section-title">Faction</h3>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {(
+            [
+              { id: 'alliance', name: 'Alliance', sub: 'For the Alliance' },
+              { id: 'horde', name: 'Horde', sub: 'For the Horde' },
+              { id: 'neutral', name: 'Neutral', sub: 'Unaligned' },
+            ] as { id: FactionId; name: string; sub: string }[]
+          ).map((fac) => {
+            const crest = FACTION_CREST_PATHS[fac.id];
+            const active = state.faction === fac.id;
             return (
               <button
-                key={fac}
+                key={fac.id}
                 type="button"
-                onClick={() => onChange({ faction: fac })}
-                className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-bold capitalize transition ${
-                  active
-                    ? 'border-ornament bg-banner text-banner-ink shadow-xs'
-                    : 'border-border-subtle bg-surface text-ink-secondary hover:border-ornament hover:text-ink'
+                aria-pressed={active}
+                onClick={() => onChange({ faction: fac.id })}
+                className={`flex items-center gap-3 rounded-md border-[1.5px] px-3.5 py-3 text-left transition ${
+                  active ? 'border-accent bg-surface-2' : 'border-border bg-surface hover:border-border-strong'
                 }`}
               >
-                {crest && <CrestImage relPath={crest} fallbackKey="neutral" alt={fac} className="h-4 w-4 object-contain" />}
-                <span>{fac}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2">
+                  {crest && <CrestImage relPath={crest} fallbackKey="neutral" alt="" className="h-6 w-6 object-contain" />}
+                </span>
+                <span>
+                  <span className="block text-[13px] font-semibold text-text">{fac.name}</span>
+                  <span className="block text-[11px] text-text-muted">{fac.sub}</span>
+                </span>
               </button>
             );
           })}
         </div>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-ink">
+      {/* Race */}
+      <section className="space-y-3.5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <h3 className="sheet-section-title">Race</h3>
+          <div className="flex-1" />
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-muted">
             <input
               type="checkbox"
+              role="switch"
               checked={state.extendedContentEnabled}
               onChange={(e) => onChange({ extendedContentEnabled: e.target.checked })}
               className="accent-accent"
             />
-            <span>Include Extended CoA (v1.9 / v2.0)</span>
+            Extended CoA (v1.9 / v2.0)
           </label>
           <label
-            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-ink"
+            className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-muted"
             title="Assign racial ability bonuses freely instead of fixed racial scores"
           >
             <input
@@ -160,54 +178,46 @@ export function WizardStepIdentity({
               onChange={(e) => onChange({ useTashaCustomOrigin: e.target.checked })}
               className="accent-accent"
             />
-            <span>Flexible Bonuses</span>
+            Flexible bonuses
           </label>
         </div>
-      </div>
-
-      {/* Race Picker Grid */}
-      <div>
-        <div className="mb-1.5 flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">
-            Select Race ({visibleRaces.length})
-          </span>
-          <span className="text-[11px] text-ink-secondary">
-            Speed {selectedRace.baseSpeed} ft · {selectedRace.size} {selectedRace.creatureTypes.join('/')}
-          </span>
-        </div>
-        <div className="grid max-h-56 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {visibleRaces.map((r) => {
             const selected = r.id === selectedRace.id;
+            const traitLine = r.traits
+              .slice(0, 2)
+              .map((t) => t.name)
+              .join(' · ');
             return (
               <button
                 key={r.id}
                 type="button"
+                aria-pressed={selected}
+                data-theme={getAutoThemeForCharacter({ raceId: r.id, faction: state.faction })}
                 onClick={() => handleRaceSelect(r.id)}
-                className={`flex items-center gap-2 rounded-lg border p-2 text-left transition ${
-                  selected
-                    ? 'border-2 border-ornament bg-banner text-banner-ink ring-1 ring-class-vibrant shadow-xs'
-                    : 'border-border-subtle bg-surface text-ink hover:border-ornament'
+                className={`overflow-hidden rounded-md border-[1.5px] text-left transition ${
+                  selected ? 'border-accent' : 'border-border hover:border-border-strong'
                 }`}
               >
-                <CrestImage
-                  relPath={getRaceCrestRelPath(r.id)}
-                  fallbackKey={r.id === 'blood_elf' ? 'blood_elf' : r.id === 'dracthyr' ? 'evoker' : 'default'}
-                  alt={r.name}
-                  className="h-8 w-8 shrink-0 object-contain"
-                />
-                <div className="min-w-0">
-                  <div className={`truncate text-xs font-bold ${selected ? 'text-banner-ink' : 'text-ink'}`}>{r.name}</div>
-                  <div className={`truncate text-[10px] ${selected ? 'text-banner-muted' : 'text-ink-muted'}`}>
-                    {r.id === 'undead'
-                      ? `Playable Race · Forsaken · ${r.baseSpeed} ft`
-                      : `${r.baseSpeed} ft${r.extendedOnly ? ' · v1.9' : ''}`}
-                  </div>
-                </div>
+                <span className="flex items-center gap-2.5 border-b-2 border-race-trim bg-race-banner px-3 py-2 text-race-on-banner">
+                  <span className="nameplate-gem" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate font-display text-sm font-bold tracking-wide" style={{ fontVariant: 'small-caps' }}>
+                    {r.id === 'undead' ? 'Undead (Forsaken)' : r.name}
+                  </span>
+                  {selected && <CheckCircle2 className="h-4 w-4 shrink-0" />}
+                </span>
+                <span className="block truncate bg-surface px-3 py-2 text-[11px] text-text-muted">
+                  {traitLine || `${r.baseSpeed} ft`}
+                  {r.extendedOnly ? ' · v1.9' : ''}
+                </span>
               </button>
             );
           })}
         </div>
-      </div>
+        <div className="text-[11px] text-text-muted">
+          {selectedRace.name}: speed {selectedRace.baseSpeed} ft · {selectedRace.size} {selectedRace.creatureTypes.join('/')}
+        </div>
+      </section>
 
       {/* Subrace vs Universal Special Heritage */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

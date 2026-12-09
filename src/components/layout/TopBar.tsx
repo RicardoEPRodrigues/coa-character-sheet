@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import {
-  BookOpen,
   ChevronDown,
+  Library,
+  Shield,
   Download,
   FlaskConical,
   Menu,
@@ -24,7 +25,7 @@ const PAGE_TABS: { id: SheetPage; label: string }[] = [
   { id: 'gear', label: 'Gear' },
   { id: 'powers', label: 'Powers' },
   { id: 'bio', label: 'Bio' },
-  { id: 'all', label: 'All pages' },
+  { id: 'all', label: 'All Pages' },
 ];
 
 function MenuItem({
@@ -48,13 +49,15 @@ function MenuItem({
       role="menuitem"
       disabled={disabled}
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-50 ${
-        danger ? 'text-danger' : 'text-ink'
+      className={`flex w-full items-start gap-3 rounded-md px-2.5 py-2 text-left transition hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+        danger ? 'text-danger' : 'text-text'
       }`}
     >
-      <span className="flex h-4 w-4 items-center justify-center text-ink-muted">{icon}</span>
-      <span className="flex-1">{label}</span>
-      {hint && <span className="text-[11px] text-ink-muted">{hint}</span>}
+      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center text-text-muted">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] font-semibold leading-tight">{label}</span>
+        {hint && <span className="mt-0.5 block text-[11px] leading-tight text-text-muted">{hint}</span>}
+      </span>
     </button>
   );
 }
@@ -64,17 +67,14 @@ function Brand({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex shrink-0 items-center gap-2.5 rounded-md px-1.5 py-1 text-left transition hover:bg-elevated"
+      className="flex shrink-0 items-center gap-2.5 rounded-md py-1 pr-1.5 text-left transition hover:opacity-85"
       title="Main menu"
     >
-      <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent font-display text-sm font-bold text-on-accent">
-        H
+      <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-accent text-on-accent">
+        <Shield className="h-4 w-4" strokeWidth={2.25} />
       </span>
-      <span className="hidden leading-tight sm:block">
-        <span className="block font-display text-sm font-bold tracking-wider text-ink">Heroes of Azeroth</span>
-        <span className="block text-[11px] text-ink-muted">
-          Character sheet<span className="sr-only"> · Main menu</span>
-        </span>
+      <span className="hidden font-display text-[15px] font-bold uppercase tracking-[0.13em] text-text sm:block">
+        Heroes of Azeroth<span className="sr-only"> · Main menu</span>
       </span>
     </button>
   );
@@ -97,18 +97,18 @@ function HomebrewMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="wow-btn-secondary h-9 px-3 text-sm"
+        className="topbar-btn"
         title="Campaign Homebrew Library"
       >
         <FlaskConical className="h-4 w-4" />
         <span className="hidden md:inline">Homebrew</span>
-        <ChevronDown className="h-3.5 w-3.5 text-ink-muted" />
+        <ChevronDown className="h-3.5 w-3.5" />
       </button>
       {open && (
         <div
           data-hoa-popover="true"
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-lg border border-border-subtle bg-surface p-1.5"
+          className="topbar-menu w-64"
         >
           <div className="px-2.5 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
             Campaign Homebrew Library
@@ -116,6 +116,7 @@ function HomebrewMenu() {
           <MenuItem
             icon={<Upload className="h-4 w-4" />}
             label="Import library…"
+            hint="Merge a homebrew .json pack"
             onClick={() => {
               fileRef.current?.click();
               close();
@@ -124,6 +125,7 @@ function HomebrewMenu() {
           <MenuItem
             icon={<Download className="h-4 w-4" />}
             label="Export library"
+            hint="Save your homebrew as .json"
             onClick={() => {
               void exportPack();
               close();
@@ -132,6 +134,7 @@ function HomebrewMenu() {
           <MenuItem
             icon={<Settings2 className="h-4 w-4" />}
             label="Manage library"
+            hint="Browse homebrew in the Compendium"
             onClick={() => {
               openCompendium('all', { homebrewOnly: true });
               close();
@@ -175,7 +178,7 @@ function SheetMenu() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="icon-btn"
+        className="topbar-icon-btn"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Sheet menu"
@@ -187,12 +190,12 @@ function SheetMenu() {
         <div
           data-hoa-popover="true"
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-60 rounded-lg border border-border-subtle bg-surface p-1.5"
+          className="topbar-menu w-60"
         >
           <MenuItem
             icon={<Download className="h-4 w-4" />}
             label="Export hero"
-            hint=".json"
+            hint="Save as .json backup"
             disabled={!activeCharacter}
             onClick={() => {
               if (activeCharacter) void exportProfile(activeCharacter.id);
@@ -202,18 +205,18 @@ function SheetMenu() {
           <MenuItem
             icon={<Printer className="h-4 w-4" />}
             label="Print sheet"
-            hint="Ctrl+P"
+            hint="White page · black ink"
             onClick={() => {
               close();
               window.setTimeout(() => window.print(), 50);
             }}
           />
-          <div className="my-1 h-px bg-border-subtle" />
+          <div className="my-1 h-px bg-border" />
           <MenuItem
             icon={<Undo2 className="h-4 w-4" />}
             label="Revert last level"
+            hint={canRevert ? `Back to level ${totalLevel - 1}` : 'No level-up to undo'}
             disabled={!canRevert}
-            danger
             onClick={() => {
               close();
               if (window.confirm(`Revert ${activeCharacter?.name ?? 'this hero'} to level ${totalLevel - 1}?`)) {
@@ -221,9 +224,9 @@ function SheetMenu() {
               }
             }}
           />
-          <div className="my-1 h-px bg-border-subtle" />
-          <div className="flex items-center justify-between px-2.5 py-1.5 text-sm text-ink">
-            <span className="text-ink-muted">Zoom</span>
+          <div className="my-1 h-px bg-border" />
+          <div className="flex items-center justify-between px-2.5 py-1.5 text-[13px] text-text">
+            <span className="text-text-muted">Zoom</span>
             <div className="flex items-center gap-1">
               <button type="button" className="icon-btn h-7 w-7" onClick={zoomOut} aria-label="Zoom out">
                 <Minus className="h-3.5 w-3.5" />
@@ -231,7 +234,7 @@ function SheetMenu() {
               <button
                 type="button"
                 onClick={resetScale}
-                className="w-12 rounded px-1 text-center text-xs font-semibold tabular-nums hover:bg-elevated"
+                className="w-12 rounded px-1 text-center text-xs font-semibold tabular-nums hover:bg-surface-2"
                 title="Reset zoom"
               >
                 {scale}%
@@ -258,11 +261,14 @@ export function TopBar() {
   const onSheet = activeView === 'character' && Boolean(activeCharacter);
 
   return (
-    <header className="no-print flex h-14 shrink-0 items-center gap-3 border-b border-border-subtle bg-surface px-3 text-ink sm:px-4">
+    <header className="no-print relative flex h-[60px] shrink-0 items-center gap-3 border-b border-border bg-surface px-4 text-text lg:px-6">
       <Brand onClick={() => setView('hub')} />
 
       {onSheet ? (
-        <nav className="wow-tab-bar ml-2 h-full min-w-0 flex-1 overflow-x-auto" aria-label="Sheet pages">
+        <nav
+          className="topbar-tabs mx-auto min-w-0 overflow-x-auto lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+          aria-label="Sheet pages"
+        >
           {PAGE_TABS.map((tab) => {
             const isActive = sheetPage === tab.id;
             return (
@@ -271,26 +277,25 @@ export function TopBar() {
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => setSheetPage(tab.id)}
-                className={`wow-tab h-full shrink-0 rounded-none ${isActive ? 'wow-tab-active' : 'wow-tab-inactive'}`}
+                className={`topbar-tab ${isActive ? 'topbar-tab-active' : ''}`}
               >
                 {tab.label}
               </button>
             );
           })}
         </nav>
-      ) : (
-        <div className="flex-1" />
-      )}
+      ) : null}
+      <div className="flex-1" />
 
       <div className="flex shrink-0 items-center gap-2">
         {!onSheet && <HomebrewMenu />}
         <button
           type="button"
           onClick={() => openCompendium('all')}
-          className="wow-btn-secondary h-9 px-3 text-sm"
+          className="topbar-btn"
           title="Compendium (Ctrl+K)"
         >
-          <BookOpen className="h-4 w-4" />
+          <Library className="h-4 w-4" />
           <span className="hidden md:inline">Compendium</span>
         </button>
         <ThemePicker />

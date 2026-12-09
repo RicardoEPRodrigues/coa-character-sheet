@@ -401,10 +401,24 @@ export interface CharacterState {
   sessionNotes?: string;
   reputations?: { id: string; org: string; standing: string; notes?: string }[];
   allyEntries?: AllyOrganizationEntry[];
+  /** Structured session notes and quests (Bio page). Optional; older profiles use sessionNotes only. */
+  questLog?: QuestLogEntry[];
+  /** Short descriptive tags shown under Appearance (e.g. Tank, Support). */
+  appearanceTags?: string[];
 
   manualOverrides: ManualOverrides;
   levelHistory: LevelHistoryEntry[];
   updatedAt: string;
+}
+
+export interface QuestLogEntry {
+  id: string;
+  kind: 'quest' | 'note';
+  title: string;
+  /** Free text shown after the kind, e.g. a location or date. */
+  meta?: string;
+  description?: string;
+  done?: boolean;
 }
 
 export interface WeaponAttackEntry {

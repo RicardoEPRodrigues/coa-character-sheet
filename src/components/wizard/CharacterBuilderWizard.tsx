@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
-import { ABILITIES, type AbilityKey, type AbilityScoreMethod, type CharacterState, type ThemeMode } from '../../types/index.js';
+import { ABILITIES, type AbilityKey, type AbilityScoreMethod, type CharacterState, type FactionId, type ThemeMode } from '../../types/index.js';
 import {
+  computeCharacterStats,
   getBackgroundById,
   getClassById,
   getRaceById,
@@ -10,14 +10,13 @@ import {
 } from '../../engine/index.js';
 import { getAutoFactionFrameForCharacter, getAutoThemeForCharacter } from '../../themes/themeRegistry.js';
 import { useProfileStore } from '../../store/useProfileStore.js';
-import { sumAbilityBonuses } from '../shared/sheetUtils.js';
+import { formatSigned, sumAbilityBonuses } from '../shared/sheetUtils.js';
 import { WizardStepIdentity, type WizardIdentityState } from './WizardStepIdentity.js';
 import { WizardStepClass, type WizardClassState } from './WizardStepClass.js';
 import { WizardStepAbilities } from './WizardStepAbilities.js';
 import { buildStarterKitForClass, WizardStepDetails, type WizardDetailsState } from './WizardStepDetails.js';
-import { WizardStepSummary } from './WizardStepSummary.js';
-import { WizardStepper } from './WizardStepper.js';
-import { useThemeStore } from '../../store/useThemeStore.js';
+import { WizardStepSummary, WizardThemePanel } from './WizardStepSummary.js';
+import { HeroPreviewCard, WizardFrame, WizardInfoPanel } from './WizardStepper.js';
 
 const STEPS = [
   '1. Identity & Race',
@@ -31,7 +30,6 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
   const createFullCharacter = useProfileStore((s) => s.createFullCharacter);
 
   const [step, setStep] = useState(0);
-  const resolvedMode = useThemeStore((s) => s.resolvedMode);
   const [identity, setIdentity] = useState<WizardIdentityState>({
     name: '',
     playerName: 'Adventurer',
@@ -89,6 +87,7 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
   });
 
   const [themeOverride, setThemeOverride] = useState<{ themeId: string; mode: ThemeMode } | null>(null);
+  const [factionFrameOverride, setFactionFrameOverride] = useState<FactionId | null>(null);
 
   const raceDef = getRaceById(identity.raceId);
   const heritageDef = getSpecialHeritageById(identity.specialHeritageId || undefined);
@@ -145,6 +144,7 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
   });
   const activeThemeId = themeOverride?.themeId ?? autoThemeId;
   const activeThemeMode = themeOverride?.mode ?? 'auto';
+  const factionFrame: FactionId = factionFrameOverride ?? getAutoFactionFrameForCharacter({ faction: identity.faction });
 
   const draftCharacter: CharacterState = useMemo(() => {
     const isCustomBg = details.backgroundId === 'custom';
@@ -181,8 +181,8 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
       ...(Object.keys(computedRacialChoices).length > 0 ? { subraceAsiChoices: computedRacialChoices } : {}),
       extendedContentEnabled: identity.extendedContentEnabled || classDef.id === 'evoker',
       themePreference: {
-        factionThemeMode: 'auto',
-        factionThemeId: getAutoFactionFrameForCharacter({ faction: identity.faction }),
+        factionThemeMode: factionFrameOverride ? 'manual' : 'auto',
+        factionThemeId: factionFrameOverride ?? getAutoFactionFrameForCharacter({ faction: identity.faction }),
         themeId: activeThemeId,
         mode: activeThemeMode,
       },
@@ -279,34 +279,116 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
     onClose();
   };
 
-  return (
-    <div data-hoa-modal="true" className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-      <div
-        data-faction={identity.faction}
-        data-mode={resolvedMode}
-        data-theme={activeThemeId}
-        className="modal-faction-frame flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl"
-      >
-        {/* Top Modal Header */}
-        <div className="flex items-center justify-between border-b border-border-subtle px-5 py-3 text-ink">
-          <div>
-            <h3 className="font-display text-lg font-bold tracking-wide text-ink">New hero</h3>
-            <p className="text-xs text-ink-muted">Five steps: identity, class, abilities, gear, then a final review.</p>
+  const preview = (() => {
+    try {
+      return computeCharacterStats(draftCharacter);
+    } catch {
+      return null;
+    }
+  })();
+  const specName = classDef.specializations.find((sp) => sp.id === classState.specializationId)?.name;
+  const lineage = heritageDef?.name ?? subraceDef?.name ?? raceDef?.name ?? identity.raceId;
+  const subtitle = step === 0 ? `${lineage} · choose a class` : [lineage, classDef.name, specName].filter(Boolean).join(' · ');
+  const raceTraits = [...(raceDef?.traits ?? []), ...((heritageDef?.traits ?? subraceDef?.traits) ?? [])];
+  const abilityTotals = ABILITIES.map((a) => `${a.toUpperCase()} ${baseAbilities[a] + (previewRacialBonuses[a] ?? 0)}`).join(' · ');
+
+  const aside = (
+    <>
+      <HeroPreviewCard
+        name={draftCharacter.name}
+        subtitle={subtitle}
+        faction={identity.faction}
+        levelBadge={`LV ${draftCharacter.classes[0]?.level ?? 1}`}
+        stats={[
+          { label: 'HP', value: step === 0 ? '—' : preview ? preview.maxHp : '—' },
+          { label: 'AC', value: step < 3 ? '—' : preview ? preview.armorClass : '—' },
+          { label: 'XP', value: '0%' },
+        ]}
+        footer="Not saved yet"
+      />
+      {step === 0 && raceTraits.length > 0 && (
+        <WizardInfoPanel title={`${lineage} traits`}>
+          <ul className="list-disc space-y-1 pl-4">
+            {raceTraits.slice(0, 6).map((t) => (
+              <li key={t.id}>{t.name}</li>
+            ))}
+          </ul>
+        </WizardInfoPanel>
+      )}
+      {step === 1 && (
+        <WizardInfoPanel title={[classDef.name, specName].filter(Boolean).join(' · ')}>
+          <dl className="grid grid-cols-[96px_1fr] gap-x-3 gap-y-1.5">
+            <dt>Hit die</dt>
+            <dd className="text-text">d{classDef.hitDie}</dd>
+            <dt>Saves</dt>
+            <dd className="text-text">{classDef.savingThrows.map((a) => a.toUpperCase()).join(', ')}</dd>
+            <dt>Armor</dt>
+            <dd className="text-text">{classDef.armorProficiencies.join(', ') || 'None'}</dd>
+            <dt>Primary</dt>
+            <dd className="text-text">{classDef.primaryAbilities.map((a) => a.toUpperCase()).join(', ')}</dd>
+          </dl>
+        </WizardInfoPanel>
+      )}
+      {step === 2 && preview && (
+        <WizardInfoPanel title="At level 1">
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              ['Max HP', preview.maxHp],
+              ['Armor class', preview.armorClass],
+              ['Initiative', formatSigned(preview.initiative)],
+              ['Spell save DC', preview.spellcasting.spellSaveDc ?? '—'],
+              ['Passive Perception', preview.passivePerception],
+              ['Carry capacity', `${preview.abilities.str * 15} lb`],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-md bg-surface-2 px-2.5 py-1.5">
+                <div className="text-[10px] text-text-muted">{label}</div>
+                <div className="text-sm font-bold text-text">{value}</div>
+              </div>
+            ))}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded p-1 text-chrome-muted hover:bg-chrome-elevated hover:text-chrome-ink"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+        </WizardInfoPanel>
+      )}
+      {step === 3 && <WizardInfoPanel title="Ability scores">{abilityTotals}</WizardInfoPanel>}
+      {step === STEPS.length - 1 ? (
+        <WizardThemePanel
+          draft={draftCharacter}
+          factionFrame={factionFrame}
+          onChangeFactionFrame={(f) =>
+            setFactionFrameOverride(f === getAutoFactionFrameForCharacter({ faction: identity.faction }) ? null : f)
+          }
+          selectedThemeId={activeThemeId}
+          themeMode={activeThemeMode}
+          onChangeTheme={(themeId, mode) => setThemeOverride(mode === 'auto' ? null : { themeId, mode })}
+        />
+      ) : (
+        <p className="text-[11px] leading-relaxed text-text-muted">
+          The nameplate takes on your race&apos;s colors. The faction sets the app theme.
+        </p>
+      )}
+    </>
+  );
 
-        {/* Stepper */}
-        <WizardStepper steps={STEPS} current={step} onSelect={setStep} />
+  const close = () => {
+    setStep(0);
+    onClose();
+  };
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+  return (
+    <WizardFrame
+      backLabel="Heroes"
+      title="Forge a new hero"
+      onClose={close}
+      steps={STEPS}
+      current={step}
+      onSelectStep={setStep}
+      scope={{ faction: factionFrame, theme: activeThemeId }}
+      aside={aside}
+      nextLabel={STEPS[step + 1]?.replace(/^\d+\.\s*/, '')}
+      onBack={() => setStep((s) => Math.max(0, s - 1))}
+      onNext={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
+      finishLabel="Create hero"
+      onFinish={() => void handleFinish()}
+    >
           {step === 0 && (
             <WizardStepIdentity
               state={identity}
@@ -347,6 +429,7 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
               baseAbilities={baseAbilities}
               racialBonuses={previewRacialBonuses}
               primaryAbilities={classDef.primaryAbilities}
+              className={classDef.name}
               onChangeMethod={setAbilityMethod}
               onChangeScores={setBaseAbilities}
             />
@@ -362,49 +445,8 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
           )}
 
           {step === 4 && (
-            <WizardStepSummary
-              draft={draftCharacter}
-              selectedThemeId={activeThemeId}
-              themeMode={activeThemeMode}
-              onChangeTheme={(themeId, mode) => setThemeOverride({ themeId, mode })}
-            />
+            <WizardStepSummary draft={draftCharacter} />
           )}
-        </div>
-
-        {/* Footer Nav */}
-        <div className="flex items-center justify-between gap-3 border-t border-border-subtle px-5 py-3">
-          <button
-            type="button"
-            disabled={step === 0}
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-            className="wow-btn-secondary text-sm"
-          >
-            <ChevronLeft className="h-4 w-4" /> Back
-          </button>
-
-          <div className="hidden truncate text-xs text-ink-muted md:block">
-            Step {step + 1} of {STEPS.length} · ({ABILITIES.map((a) => `${a.toUpperCase()}:${baseAbilities[a] + (previewRacialBonuses[a] ?? 0)}`).join(' · ')})
-          </div>
-
-          {step < STEPS.length - 1 ? (
-            <button
-              type="button"
-              onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
-              className="wow-btn-primary text-sm"
-            >
-              Next <ChevronRight className="h-4 w-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => void handleFinish()}
-              className="wow-btn-primary text-sm"
-            >
-              <Sparkles className="h-4 w-4" /> Create hero
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
+    </WizardFrame>
   );
 }

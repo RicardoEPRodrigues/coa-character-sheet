@@ -1,5 +1,25 @@
-import { useState } from 'react';
-import { Edit3, Eye, Plus, Sparkles, Sun, Trash2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  Backpack,
+  ChevronDown,
+  Crosshair,
+  Edit3,
+  FlaskConical,
+  Gem,
+  Link2,
+  Plus,
+  RotateCw,
+  Shield,
+  ShieldHalf,
+  Sparkles,
+  Sun,
+  Sword,
+  Trash2,
+  Wand2,
+  Wrench,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
 import type { CharacterState, CustomItemEntry, DerivedCharacterStats, ItemRarity } from '../../types/index.js';
 import {
   applyDawnRecharge,
@@ -10,12 +30,56 @@ import {
   lookupRuleEntry,
 } from '../../engine/index.js';
 import { useHomebrewStore } from '../../store/useHomebrewStore.js';
-import { getMaxCarryCapacityLb, isHeirloomItem, rarityBorderClass, rarityTextClass } from '../../components/shared/sheetUtils.js';
-import { getRaceCrestRelPath } from '../../themes/assetResolver.js';
+import {
+  formatSigned,
+  getMaxCarryCapacityLb,
+  isHeirloomItem,
+  rarityBorderClass,
+  rarityTextClass,
+} from '../../components/shared/sheetUtils.js';
 import { RuleTrigger } from '../../components/compendium/RuleTooltip.js';
 import { CustomItemModal } from '../../components/homebrew/CustomItemModal.js';
 import { HeirloomCardModal } from '../../components/homebrew/HeirloomCardModal.js';
-import {GrimoireIcon, GrimoireSectionHeader, PageNameplate, SheetPaperFrame, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
+import { GrimoireSectionHeader, SheetPaperFrame } from '../../components/sheet/SheetOrnaments.js';
+
+type UpdateFn = (updater: (prev: CharacterState) => CharacterState) => void;
+
+const CATEGORY_ICON: Record<string, LucideIcon> = {
+  weapon: Sword,
+  armor: ShieldHalf,
+  shield: Shield,
+  ammunition: Crosshair,
+  tool: Wrench,
+  consumable: FlaskConical,
+  wondrous: Sparkles,
+  artifact: Gem,
+  heirloom: Sword,
+  gear: Backpack,
+};
+
+const CATEGORY_ORDER = ['weapon', 'heirloom', 'armor', 'shield', 'artifact', 'wondrous', 'ammunition', 'tool', 'consumable', 'gear'];
+
+type EquippedTile = {
+  key: string;
+  name: string;
+  slot: string;
+  detail: string;
+  category: string;
+  rarity?: ItemRarity;
+  onUnequip: () => void;
+  onOpen?: () => void;
+};
+
+function rarityStrokeClass(rarity?: ItemRarity): string {
+  return rarity ? `${rarityBorderClass(rarity)} ${rarityTextClass(rarity)}` : 'border-border-strong text-text';
+}
+
+function updateCustomItem(onUpdate: UpdateFn, id: string, patch: (item: CustomItemEntry) => CustomItemEntry) {
+  onUpdate((prev) => ({
+    ...prev,
+    customItems: (prev.customItems ?? []).map((x) => (x.id === id ? patch(x) : x)),
+  }));
+}
 
 export function SheetPageGear({
   character,
@@ -24,77 +88,95 @@ export function SheetPageGear({
 }: {
   character: CharacterState;
   derived: DerivedCharacterStats;
-  onUpdate: (updater: (prev: CharacterState) => CharacterState) => void;
+  onUpdate: UpdateFn;
 }) {
   const [itemModalOpen, setItemModalOpen] = useState(false);
   const [itemModalAsHeirloom, setItemModalAsHeirloom] = useState(false);
   const [editingItem, setEditingItem] = useState<CustomItemEntry | null>(null);
   const [viewHeirloomId, setViewHeirloomId] = useState<string | null>(null);
-  const [stdItemToAdd, setStdItemToAdd] = useState(ITEMS_DATA[0]?.id ?? 'chain_mail');
-  const [customPackName, setCustomPackName] = useState('');
+  const [packDraft, setPackDraft] = useState('');
+  const [sortMode, setSortMode] = useState<'type' | 'name'>('type');
 
   const upsertHomebrewItem = useHomebrewStore((s) => s.upsertItem);
+  const customItems = character.customItems ?? [];
 
   const stdWeight = character.inventory.reduce((sum, entry) => {
     const item = getItemById(entry.itemId);
     return sum + (item?.weightLb ?? 1) * entry.quantity;
   }, 0);
-  const customWeight = (character.customItems ?? []).reduce(
-    (sum, item) => sum + item.weightLb * item.quantity,
-    0
-  );
+  const customWeight = customItems.reduce((sum, item) => sum + item.weightLb * item.quantity, 0);
   const totalWeightLb = Math.round((stdWeight + customWeight) * 10) / 10;
   const maxCarryLb = getMaxCarryCapacityLb(character, derived.abilities.str);
-  const carryPct = Math.max(0, Math.min(100, Math.round((totalWeightLb / Math.max(1, maxCarryLb)) * 100)));
+  const encumberedAt = Math.round((maxCarryLb * 2) / 3);
+  const carryPct = Math.max(0, Math.min(100, (totalWeightLb / Math.max(1, maxCarryLb)) * 100));
 
-  const customItems = character.customItems ?? [];
-  const equippedTiles: {
-    key: string;
-    name: string;
-    detail: string;
-    icon: 'swords' | 'shield' | 'gear' | 'star';
-    rarity?: ItemRarity;
-  }[] = [
-    ...customItems
-      .filter((ci) => ci.equipped)
-      .map((ci) => ({
-        key: `custom-${ci.id}`,
-        name: ci.name,
-        detail: [
-          ci.category,
-          ci.damageDice ? `${ci.damageDice}${ci.damageType ? ` ${ci.damageType}` : ''}` : null,
-          ci.baseAc ? `AC ${ci.baseAc}` : null,
-          ci.attuned ? 'attuned' : null,
-        ]
-          .filter(Boolean)
-          .join(' · '),
-        icon: (ci.category === 'weapon' ? 'swords' : ci.category === 'armor' || ci.category === 'shield' ? 'shield' : 'star') as
-          | 'swords'
-          | 'shield'
-          | 'star',
-        rarity: ci.rarity,
-      })),
-    ...character.inventory
-      .filter((entry) => entry.equipped)
-      .map((entry) => {
-        const item = getItemById(entry.itemId);
-        return {
-          key: `std-${entry.instanceId}`,
-          name: entry.customName ?? item?.name ?? entry.itemId,
-          detail: [
-            item?.armorType ? `${item.armorType} armor` : item?.category,
-            item?.damageDice ? `${item.damageDice}${item.damageType ? ` ${item.damageType}` : ''}` : null,
-            entry.quantity > 1 ? `×${entry.quantity}` : null,
-          ]
-            .filter(Boolean)
-            .join(' · '),
-          icon: (item?.category === 'weapon' ? 'swords' : item?.category === 'armor' || item?.category === 'shield' ? 'shield' : 'gear') as
-            | 'swords'
-            | 'shield'
-            | 'gear',
-        };
-      }),
-  ];
+  const openNewItem = (heirloom: boolean) => {
+    setEditingItem(null);
+    setItemModalAsHeirloom(heirloom);
+    setItemModalOpen(true);
+  };
+  const openEditItem = (item: CustomItemEntry) => {
+    setEditingItem(item);
+    setItemModalAsHeirloom(isHeirloomItem(item));
+    setItemModalOpen(true);
+  };
+
+  const equippedTiles = useMemo<EquippedTile[]>(() => {
+    const tiles: EquippedTile[] = [
+      ...customItems
+        .filter((ci) => ci.equipped)
+        .map((ci) => ({
+          key: `custom-${ci.id}`,
+          name: ci.quantity > 1 ? `${ci.name} ×${ci.quantity}` : ci.name,
+          slot: [isHeirloomItem(ci) ? 'heirloom' : ci.category, ci.attuned ? 'attuned' : null].filter(Boolean).join(' · '),
+          detail:
+            [
+              ci.damageDice ? `${ci.damageDice}${ci.damageType ? ` ${ci.damageType.toLowerCase()}` : ''}` : null,
+              typeof ci.baseAc === 'number' ? `AC ${ci.baseAc}` : null,
+              ci.weaponMastery?.name?.trim() || null,
+            ]
+              .filter(Boolean)
+              .join(' · ') || '—',
+          category: isHeirloomItem(ci) ? 'heirloom' : ci.category,
+          rarity: ci.rarity,
+          onUnequip: () => updateCustomItem(onUpdate, ci.id, (x) => ({ ...x, equipped: false })),
+          onOpen: () => (isHeirloomItem(ci) ? setViewHeirloomId(ci.id) : openEditItem(ci)),
+        })),
+      ...character.inventory
+        .filter((entry) => entry.equipped)
+        .map((entry) => {
+          const item = getItemById(entry.itemId);
+          const category = item?.category ?? 'gear';
+          return {
+            key: `std-${entry.instanceId}`,
+            name: `${entry.customName ?? item?.name ?? entry.itemId}${entry.quantity > 1 ? ` ×${entry.quantity}` : ''}`,
+            slot: [item?.armorType ? `${category} · ${item.armorType}` : category, entry.attuned ? 'attuned' : null]
+              .filter(Boolean)
+              .join(' · '),
+            detail:
+              [
+                item?.damageDice ? `${item.damageDice}${item.damageType ? ` ${item.damageType}` : ''}` : null,
+                typeof item?.baseAc === 'number' ? `AC ${item.baseAc}` : null,
+              ]
+                .filter(Boolean)
+                .join(' · ') || '—',
+            category,
+            onUnequip: () =>
+              onUpdate((prev) => ({
+                ...prev,
+                inventory: prev.inventory.map((x) => (x.instanceId === entry.instanceId ? { ...x, equipped: false } : x)),
+              })),
+          };
+        }),
+    ];
+    return tiles.sort((a, b) =>
+      sortMode === 'name'
+        ? a.name.localeCompare(b.name)
+        : CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) || a.name.localeCompare(b.name)
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [character.inventory, customItems, sortMode]);
+
   const hasDawnItems = customItems.some(
     (ci) =>
       ci.charges?.rechargeRule === 'dawn' ||
@@ -103,35 +185,41 @@ export function SheetPageGear({
   );
 
   const handleSaveCustomItem = (item: CustomItemEntry, saveToHb: boolean) => {
-    if (saveToHb) {
-      void upsertHomebrewItem(item);
-    }
+    if (saveToHb) void upsertHomebrewItem(item);
     onUpdate((prev) => {
       const list = prev.customItems ?? [];
       const exists = list.some((x) => x.id === item.id);
-      return {
-        ...prev,
-        customItems: exists ? list.map((x) => (x.id === item.id ? item : x)) : [item, ...list],
-      };
+      return { ...prev, customItems: exists ? list.map((x) => (x.id === item.id ? item : x)) : [item, ...list] };
     });
   };
 
-  const raceCrest = getRaceCrestRelPath(
-    character.raceId,
-    character.subraceId,
-    character.specialHeritageId
-  );
+  const addPackItem = () => {
+    const name = packDraft.trim();
+    if (!name) return;
+    const std = ITEMS_DATA.find((i) => i.name.toLowerCase() === name.toLowerCase());
+    onUpdate((prev) => ({
+      ...prev,
+      inventory: [
+        ...prev.inventory,
+        std
+          ? {
+              instanceId: `inv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              itemId: std.id,
+              quantity: 1,
+              equipped: false,
+            }
+          : { instanceId: `cust-${Date.now()}`, itemId: 'ammo_pouch', customName: name, quantity: 1, equipped: false },
+      ],
+    }));
+    setPackDraft('');
+  };
+
+  const heirlooms = customItems.filter((i) => isHeirloomItem(i));
+  const magicItems = customItems.filter((i) => !isHeirloomItem(i));
+  const relics = customItems.flatMap((item) => (item.artifactTraits ?? []).map((tr) => ({ item, tr })));
 
   return (
     <SheetPaperFrame
-      raceCrestRelPath={raceCrest}
-      fallbackKey={
-        character.raceId === 'blood_elf'
-          ? 'blood_elf'
-          : character.raceId === 'dracthyr'
-            ? 'evoker'
-            : 'default'
-      }
       modals={
         <>
           <CustomItemModal
@@ -148,677 +236,681 @@ export function SheetPageGear({
             derivedAttack={derived.weaponAttacks.find((w) => w.itemId === viewHeirloomId)}
             onClose={() => setViewHeirloomId(null)}
             onUpdateUpgradeUses={(itemId, upgradeId, nextUses) =>
-              onUpdate((prev) => ({
-                ...prev,
-                customItems: (prev.customItems ?? []).map((ci) =>
-                  ci.id === itemId
-                    ? {
-                        ...ci,
-                        upgrades: ci.upgrades?.map((u) =>
-                          u.id === upgradeId ? { ...u, currentUses: nextUses } : u
-                        ),
-                      }
-                    : ci
-                ),
+              updateCustomItem(onUpdate, itemId, (ci) => ({
+                ...ci,
+                upgrades: ci.upgrades?.map((u) => (u.id === upgradeId ? { ...u, currentUses: nextUses } : u)),
               }))
             }
             onUpdateGrantedSpellUses={(itemId, gsId, nextUses) =>
-              onUpdate((prev) => ({
-                ...prev,
-                customItems: (prev.customItems ?? []).map((ci) =>
-                  ci.id === itemId
-                    ? {
-                        ...ci,
-                        grantedSpells: ci.grantedSpells?.map((gs) =>
-                          gs.id === gsId ? { ...gs, usesRemaining: nextUses } : gs
-                        ),
-                      }
-                    : ci
-                ),
+              updateCustomItem(onUpdate, itemId, (ci) => ({
+                ...ci,
+                grantedSpells: ci.grantedSpells?.map((gs) => (gs.id === gsId ? { ...gs, usesRemaining: nextUses } : gs)),
               }))
             }
           />
         </>
       }
     >
-      {/* Header + Attunement Tracker */}
-      <div className="sheet-header-grid">
-        <PageNameplate
-          name={character.name || 'Character name'}
-          pageLabel="Page 2 · Gear &amp; inventory"
-          crestRelPath={raceCrest}
-          fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
-        />
-
-        <div className="sheet-card flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3">
-          <div>
-            <div className="font-sheet-serif text-sm font-bold uppercase tracking-wider text-jewel-ink">
-              ATTUNEMENT SLOTS ({derived.attunedCount} / {derived.attunedMax})
-            </div>
-            <div className="mt-1.5 flex items-center gap-2.5">
-              {Array.from({ length: derived.attunedMax }).map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`wow-pip h-5 w-5 rounded-full border-2 transition ${
-                    idx < derived.attunedCount
-                      ? 'border-ornament bg-jewel-ink ring-2 ring-jewel'
-                      : 'border-border-strong bg-canvas'
-                  }`}
-                />
-              ))}
-              {derived.attunedCount > derived.attunedMax && (
-                <span className="text-xs font-bold text-danger">Over Attunement Limit!</span>
-              )}
-            </div>
-          </div>
-
-          <div className="no-print flex flex-wrap items-center gap-2">
-            {hasDawnItems && (
-              <button
-                type="button"
-                onClick={() => onUpdate((prev) => applyDawnRecharge(prev))}
-                className="wow-btn-secondary inline-flex items-center gap-1.5 rounded border border-border-strong bg-elevated px-3 py-1.5 text-[13px] font-bold text-ink hover:bg-inset"
-              >
-                <Sun className="h-3.5 w-3.5 text-warning" /> Dawn Recharge
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                setEditingItem(null);
-                setItemModalAsHeirloom(true);
-                setItemModalOpen(true);
-              }}
-              className="wow-btn-dark-gold inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-[13px] font-bold"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-rarity-heirloom" /> + Create Heirloom
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEditingItem(null);
-                setItemModalAsHeirloom(false);
-                setItemModalOpen(true);
-              }}
-              className="wow-btn-primary inline-flex items-center gap-1.5 rounded bg-accent px-3 py-1.5 text-[13px] font-bold text-on-accent hover:opacity-90"
-            >
-              <Sparkles className="h-3.5 w-3.5" /> + Create Special Item / Artifact
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Equipped: three columns, any number of items */}
-      <div className="sheet-card space-y-3 p-4">
-        <GrimoireSectionHeader title={`Equipped (${equippedTiles.length})`} icon="shield" />
-        {equippedTiles.length === 0 ? (
-          <p className="text-sm text-ink-muted">Nothing equipped. Mark items as equipped in your pack below.</p>
-        ) : (
-          <div className="gear-equipped-grid">
-            {equippedTiles.map((tile) => (
-              <div
-                key={tile.key}
-                className={`flex min-w-0 items-center gap-2.5 rounded-md border bg-surface px-2.5 py-2 ${
-                  tile.rarity ? rarityBorderClass(tile.rarity) : 'border-border-subtle'
-                }`}
-              >
-                <WowIconSlot size="sm" rarity={tile.rarity}>
-                  <GrimoireIcon kind={tile.icon} className="h-4 w-4 text-accent-text" />
-                </WowIconSlot>
-                <div className="min-w-0">
-                  <div className={`truncate text-sm font-semibold ${tile.rarity ? rarityTextClass(tile.rarity) : 'text-ink'}`}>
-                    {tile.name}
-                  </div>
-                  <div className="truncate text-xs text-ink-muted">{tile.detail}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Artifact & Signature Gear Showcase */}
-      <div className="sheet-card space-y-3 rounded-xl p-4">
-        <GrimoireSectionHeader
-          title={`ARTIFACT & EXTRAORDINARY SIGNATURE GEAR (${customItems.length})`}
-          icon="star"
-          align="split"
-          variant="ribbon"
-        />
-
-        {customItems.length === 0 ? (
-          <p className="text-sm italic text-ink-muted">
-            No Artifacts, magic items, or homebrew gear created yet. Click <strong>+ Create Special Item / Artifact</strong> above or add one from <code className="rounded bg-inset px-1">Ctrl+K</code> Compendium.
-          </p>
-        ) : (
-          <div className="sheet-gear-artifacts-grid">
-            {customItems.map((item) => {
-              const heirloom = isHeirloomItem(item);
-              const spSpent = heirloom ? computeHeirloomSpiritSpent(item.upgrades) : 0;
-              const spMax = heirloom ? (item.spiritPointsMax ?? spSpent) : 0;
-              const derivedAtk = derived.weaponAttacks.find((w) => w.itemId === item.id);
-              const masteryText =
-                derivedAtk?.mastery?.formattedLabel ??
-                (item.weaponMastery?.name?.trim()
-                  ? `${item.weaponMastery.name.trim()} — ${
-                      item.weaponMastery.saveAbility ? `${item.weaponMastery.saveAbility.toUpperCase()} Save ` : ''
-                    }DC ${computeWeaponMasteryDc(
-                      derived.modifiers[item.weaponMastery.ability ?? 'str'],
-                      derived.proficiencyBonus
-                    )}`
-                  : null);
-
-              return (
-              <div
-                key={item.id}
-                className={`space-y-2.5 rounded-lg border-2 bg-canvas p-3.5 ${rarityBorderClass(item.rarity)}`}
-              >
-                <div className="flex items-start justify-between gap-2 border-b border-border-subtle pb-2">
-                  <div className="flex items-start gap-2.5">
-                    <WowIconSlot size="md" rarity={item.rarity}>
-                      <GrimoireIcon
-                        kind={item.category === 'weapon' || heirloom ? 'swords' : item.category === 'armor' || item.category === 'shield' ? 'shield' : 'star'}
-                        className={`h-5 w-5 ${rarityTextClass(item.rarity)}`}
-                      />
-                    </WowIconSlot>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className={`font-sheet-serif text-base font-bold ${rarityTextClass(item.rarity)}`}>
-                          {item.name}
-                        </span>
-                        <span className="rounded border border-border-subtle bg-surface px-2 py-0.5 text-xs font-bold uppercase text-ink-muted">
-                          {item.rarity} {item.category}
-                        </span>
-                        {heirloom && (
-                          <span className="rounded border border-rarity-heirloom-border bg-rarity-heirloom-soft px-2 py-0.5 text-xs font-bold text-rarity-heirloom">
-                            {spSpent} / {spMax} SP
-                          </span>
-                        )}
-                      </div>
-                      <div className="mt-0.5 text-[13px] text-ink-muted">
-                        {item.damageDice ? `${item.damageDice} ${item.damageType ?? ''}` : ''}
-                        {item.weaponProperties ? ` · ${item.weaponProperties}` : ''}
-                        {item.damageDice ? ' · ' : ''}
-                        {typeof item.baseAc === 'number' ? `AC ${item.baseAc} · ` : ''}
-                        {item.weightLb} lb
-                      </div>
-                      {masteryText && (
-                        <div className="mt-1">
-                          <span className="inline-block rounded border border-rarity-heirloom-border/70 bg-rarity-heirloom-soft px-2 py-0.5 text-xs font-bold text-rarity-heirloom">
-                            Mastery: {masteryText}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="no-print flex flex-wrap items-center gap-1">
-                    {heirloom && (
-                      <button
-                        type="button"
-                        onClick={() => setViewHeirloomId(item.id)}
-                        className="inline-flex items-center gap-1 rounded border border-rarity-heirloom-border bg-rarity-heirloom-soft px-2 py-1 text-xs font-bold text-rarity-heirloom hover:opacity-90"
-                      >
-                        <Eye className="h-3.5 w-3.5" /> View Card
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdate((prev) => ({
-                          ...prev,
-                          customItems: (prev.customItems ?? []).map((x) =>
-                            x.id === item.id ? { ...x, equipped: !x.equipped } : x
-                          ),
-                        }))
-                      }
-                      className={`rounded px-2 py-1 text-xs font-bold ${
-                        item.equipped ? 'bg-accent text-on-accent' : 'border border-border-subtle bg-surface text-ink-muted'
-                      }`}
+      <div className="sheet-cols-2">
+        {/* ------------------------------------------------ Main column */}
+        <div className="sheet-col">
+          <section className="space-y-3.5">
+            <GrimoireSectionHeader
+              title={`Equipped · ${equippedTiles.length}`}
+              rightSlot={
+                <>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${
+                      derived.attunedCount > derived.attunedMax ? 'border-danger text-danger' : 'border-border text-text-muted'
+                    }`}
+                    title="Attunement slots"
+                  >
+                    <Link2 className="h-3 w-3" />
+                    Attuned {derived.attunedCount} / {derived.attunedMax}
+                  </span>
+                  <label className="relative inline-flex items-center">
+                    <span className="sr-only">Sort equipped items</span>
+                    <select
+                      value={sortMode}
+                      onChange={(e) => setSortMode(e.target.value as 'type' | 'name')}
+                      className="no-print h-7 appearance-none rounded-full border border-border bg-transparent pl-2.5 pr-7 text-xs text-text-muted"
                     >
-                      {item.equipped ? 'Equipped' : 'Stowed'}
-                    </button>
-                    {item.requiresAttunement && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onUpdate((prev) => ({
-                            ...prev,
-                            customItems: (prev.customItems ?? []).map((x) =>
-                              x.id === item.id ? { ...x, attuned: !x.attuned } : x
-                            ),
-                          }))
-                        }
-                        className={`rounded px-2 py-1 text-xs font-bold ${
-                          item.attuned ? 'bg-banner text-banner-ink' : 'border border-border-subtle bg-surface text-ink-muted'
-                        }`}
-                      >
-                        {item.attuned ? 'Attuned' : 'Attune'}
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingItem(item);
-                        setItemModalAsHeirloom(heirloom);
-                        setItemModalOpen(true);
-                      }}
-                      className="rounded p-1 text-ink-muted hover:bg-surface hover:text-ink"
-                      title="Edit item"
-                    >
-                      <Edit3 className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdate((prev) => ({
-                          ...prev,
-                          customItems: (prev.customItems ?? []).filter((x) => x.id !== item.id),
-                        }))
-                      }
-                      className="rounded p-1 text-danger hover:bg-surface"
-                      title="Delete item"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Charges */}
-                {item.charges && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded bg-surface px-2.5 py-1.5 text-[13px]">
-                    <span className="font-bold text-ink">
-                      Charges ({item.charges.current} / {item.charges.max} · {item.charges.rechargeRule})
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onUpdate((prev) => ({
-                            ...prev,
-                            customItems: (prev.customItems ?? []).map((x) =>
-                              x.id === item.id && x.charges
-                                ? { ...x, charges: { ...x.charges, current: Math.max(0, x.charges.current - 1) } }
-                                : x
-                            ),
-                          }))
-                        }
-                        className="h-6 w-6 rounded border border-border-subtle bg-canvas font-bold"
-                      >
-                        -
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onUpdate((prev) => ({
-                            ...prev,
-                            customItems: (prev.customItems ?? []).map((x) =>
-                              x.id === item.id && x.charges
-                                ? {
-                                    ...x,
-                                    charges: {
-                                      ...x.charges,
-                                      current: Math.min(x.charges.max, x.charges.current + 1),
-                                    },
-                                  }
-                                : x
-                            ),
-                          }))
-                        }
-                        className="h-6 w-6 rounded border border-border-subtle bg-canvas font-bold"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Modifiers */}
-                {item.modifiers.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.modifiers.map((m) => (
-                      <span
-                        key={m.id}
-                        className="rounded border border-border-subtle bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent"
-                      >
-                        {m.target}: {m.mode} {m.value} ({m.activeWhen})
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Unlockable Artifact Traits */}
-                {(item.artifactTraits ?? []).length > 0 && (
-                  <div className="space-y-1.5 border-t border-border-subtle pt-1.5">
-                    <div className="text-xs font-bold uppercase text-ink-muted">Artifact Relics / Traits</div>
-                    {item.artifactTraits!.map((tr) => (
-                      <label key={tr.id} className="flex cursor-pointer items-start gap-2 text-sm">
-                        <input
-                          type="checkbox"
-                          checked={tr.unlocked}
-                          onChange={() =>
-                            onUpdate((prev) => ({
-                              ...prev,
-                              customItems: (prev.customItems ?? []).map((x) =>
-                                x.id === item.id
-                                  ? {
-                                      ...x,
-                                      artifactTraits: x.artifactTraits?.map((t) =>
-                                        t.id === tr.id ? { ...t, unlocked: !t.unlocked } : t
-                                      ),
-                                    }
-                                  : x
-                              ),
-                            }))
-                          }
-                          className="mt-0.5 accent-accent"
-                        />
-                        <span>
-                          <strong className="text-ink">{tr.name}:</strong>{' '}
-                          <span className="text-ink-secondary">{tr.description}</span>
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                )}
-
-                {/* Heirloom Upgrades */}
-                {(item.upgrades ?? []).length > 0 && (
-                  <div className="space-y-1.5 border-t border-border-subtle pt-1.5">
-                    <div className="text-xs font-bold uppercase text-rarity-heirloom">Heirloom Upgrades</div>
-                    {item.upgrades!.map((up) => {
-                      const hasUses = typeof up.maxUses === 'number' && up.maxUses > 0;
-                      const maxU = up.maxUses ?? 0;
-                      const curU = typeof up.currentUses === 'number' ? Math.max(0, Math.min(maxU, up.currentUses)) : maxU;
-                      return (
-                        <div key={up.id} className="rounded border border-rarity-heirloom-border/40 bg-surface px-2.5 py-1.5 text-xs">
-                          <div className="flex flex-wrap items-center justify-between gap-1.5">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <strong className="text-ink">{up.name}</strong>
-                              <span className="rounded bg-rarity-heirloom-soft px-1.5 py-0.5 text-[10px] font-bold text-rarity-heirloom">
-                                {up.spiritCost} SP
-                              </span>
-                              {up.limited && (
-                                <span className="rounded bg-elevated px-1.5 py-0.5 text-[10px] font-bold uppercase text-warning">
-                                  Limited
-                                </span>
-                              )}
-                            </div>
-                            {hasUses && (
-                              <div className="no-print flex items-center gap-1">
-                                <span className="text-[11px] font-semibold text-ink-muted">
-                                  {curU}/{maxU} ({up.recharge && up.recharge !== 'none' ? up.recharge : 'manual'})
-                                </span>
-                                {Array.from({ length: maxU }).map((_, idx) => {
-                                  const filled = idx < curU;
-                                  return (
-                                    <button
-                                      key={idx}
-                                      type="button"
-                                      aria-label={`Use ${up.name} ${idx + 1}`}
-                                      onClick={() =>
-                                        onUpdate((prev) => ({
-                                          ...prev,
-                                          customItems: (prev.customItems ?? []).map((x) =>
-                                            x.id === item.id
-                                              ? {
-                                                  ...x,
-                                                  upgrades: x.upgrades?.map((u) =>
-                                                    u.id === up.id
-                                                      ? { ...u, currentUses: idx + 1 === curU ? idx : idx + 1 }
-                                                      : u
-                                                  ),
-                                                }
-                                              : x
-                                          ),
-                                        }))
-                                      }
-                                      className={`h-3 w-3 rounded-full border border-rarity-heirloom-border ${
-                                        filled ? 'bg-rarity-heirloom-border' : 'bg-canvas'
-                                      }`}
-                                    />
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                          {up.description && <p className="mt-0.5 text-ink-secondary">{up.description}</p>}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {item.description && (
-                  <p className="text-sm leading-snug text-ink-secondary">{item.description}</p>
-                )}
-
-                {item.loreText && (
-                  <p className="border-t border-border-subtle pt-1.5 text-[13px] italic text-ink-muted">
-                    “{item.loreText}”
-                  </p>
-                )}
-              </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Bottom 2 Columns: Standard Equipment & Backpack | Coinage & Encumbrance */}
-      <div className="sheet-gear-bottom-grid">
-        <div className="sheet-card space-y-2.5 rounded-xl p-4">
-          <GrimoireSectionHeader title="STANDARD GEAR, ARMOR & BACKPACK" icon="gear" />
-
-          <div className="no-print flex flex-wrap gap-2">
-            <select
-              value={stdItemToAdd}
-              onChange={(e) => setStdItemToAdd(e.target.value)}
-              className="wow-input flex-1 rounded border border-border-subtle bg-canvas px-2.5 py-1.5 text-sm text-ink"
-            >
-              {ITEMS_DATA.map((i) => (
-                <option key={i.id} value={i.id}>{i.name} ({i.category})</option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() =>
-                onUpdate((prev) => ({
-                  ...prev,
-                  inventory: [
-                    ...prev.inventory,
-                    {
-                      instanceId: `inv-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                      itemId: stdItemToAdd,
-                      quantity: 1,
-                      equipped: false,
-                    },
-                  ],
-                }))
+                      <option value="type">By type</option>
+                      <option value="name">By name</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-text-muted" />
+                  </label>
+                </>
               }
-              className="wow-btn-primary inline-flex items-center gap-1 rounded bg-accent px-3 py-1.5 text-[13px] font-bold text-on-accent"
-            >
-              <Plus className="h-3.5 w-3.5" /> Add Item
-            </button>
-          </div>
-
-          <div className="no-print flex gap-2">
-            <input
-              type="text"
-              value={customPackName}
-              onChange={(e) => setCustomPackName(e.target.value)}
-              placeholder="Add custom pack item / consumable (e.g. Healing Potion)..."
-              className="wow-input flex-1 rounded border border-border-subtle bg-canvas px-2.5 py-1.5 text-sm text-ink"
             />
-            <button
-              type="button"
-              onClick={() => {
-                if (!customPackName.trim()) return;
-                onUpdate((prev) => ({
-                  ...prev,
-                  inventory: [
-                    ...prev.inventory,
-                    {
-                      instanceId: `cust-${Date.now()}`,
-                      itemId: 'ammo_pouch',
-                      customName: customPackName.trim(),
-                      quantity: 1,
-                      equipped: false,
-                    },
-                  ],
-                }));
-                setCustomPackName('');
-              }}
-              className="wow-btn-secondary rounded border border-border-strong bg-elevated px-3 py-1.5 text-[13px] font-bold text-ink"
-            >
-              + Add
-            </button>
-          </div>
+            {equippedTiles.length === 0 ? (
+              <p className="text-[13px] text-text-muted">Nothing equipped. Equip items from your backpack below.</p>
+            ) : (
+              <div className="gear-equipped-grid">
+                {equippedTiles.map((tile) => {
+                  const Icon = CATEGORY_ICON[tile.category] ?? Backpack;
+                  return (
+                    <div key={tile.key} className="group sheet-card relative flex min-w-0 items-center gap-3 px-2.5 py-2.5">
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-[1.5px] ${rarityStrokeClass(tile.rarity)}`}
+                      >
+                        <Icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <button
+                        type="button"
+                        onClick={tile.onOpen}
+                        disabled={!tile.onOpen}
+                        className="min-w-0 flex-1 text-left disabled:cursor-default"
+                      >
+                        <span className="block truncate text-[9px] font-semibold uppercase tracking-[0.15em] text-text-muted">
+                          {tile.slot}
+                        </span>
+                        <span className={`block truncate text-[13px] font-semibold ${tile.rarity ? rarityTextClass(tile.rarity) : 'text-text'}`}>
+                          {tile.name}
+                        </span>
+                        <span className="block truncate text-[11px] text-text-muted">{tile.detail}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={tile.onUnequip}
+                        aria-label={`Unequip ${tile.name}`}
+                        title="Unequip"
+                        className="no-print absolute right-1.5 top-1.5 hidden rounded p-0.5 text-text-muted hover:text-text group-hover:block"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
 
-          <div className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
-            {character.inventory.map((entry) => {
-              const item = ITEMS_DATA.find((i) => i.id === entry.itemId);
-              const label = entry.customName ?? item?.name ?? entry.itemId;
-              return (
-                <div
-                  key={entry.instanceId}
-                  className="flex items-center justify-between gap-2 rounded border border-border-subtle bg-canvas px-2.5 py-1.5 text-sm"
-                >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <WowIconSlot size="sm">
-                      <GrimoireIcon
-                        kind={item?.category === 'weapon' ? 'swords' : item?.category === 'armor' || item?.category === 'shield' ? 'shield' : 'gear'}
-                        className="h-4 w-4 text-accent"
-                      />
-                    </WowIconSlot>
-                    <input
-                      type="number"
-                      min={1}
-                      value={entry.quantity}
-                      onChange={(e) => {
-                        const q = Math.max(1, Number(e.target.value) || 1);
-                        onUpdate((prev) => ({
-                          ...prev,
-                          inventory: prev.inventory.map((x) =>
-                            x.instanceId === entry.instanceId ? { ...x, quantity: q } : x
-                          ),
-                        }));
-                      }}
-                      className="w-11 rounded border border-border-subtle bg-surface py-0.5 text-center text-xs font-bold text-ink"
-                    />
-                    <RuleTrigger entry={lookupRuleEntry('item', entry.itemId)} className="min-w-0">
-                      <span className="block truncate font-semibold text-ink hover:text-accent">{label}</span>
-                    </RuleTrigger>
-                  </div>
+          <section className="space-y-3.5">
+            <GrimoireSectionHeader title="Backpack & Standard Gear" />
+            <div className="overflow-x-auto rounded-md border border-border">
+              <table className="w-full min-w-[560px] text-left text-[13px]">
+                <thead>
+                  <tr className="bg-surface-2">
+                    <th className="tile-label px-3.5 py-2.5">Item</th>
+                    <th className="tile-label px-3.5 py-2.5">Type</th>
+                    <th className="tile-label w-20 px-3.5 py-2.5">Qty</th>
+                    <th className="tile-label w-24 px-3.5 py-2.5">Weight</th>
+                    <th className="w-36 px-3.5 py-2.5">
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {character.inventory.map((entry, idx) => {
+                    const item = getItemById(entry.itemId);
+                    const label = entry.customName ?? item?.name ?? entry.itemId;
+                    const category = entry.customName ? 'gear' : item?.category ?? 'gear';
+                    const Icon = CATEGORY_ICON[category] ?? Backpack;
+                    const weight = entry.customName ? null : item?.weightLb;
+                    return (
+                      <tr key={entry.instanceId} className={`border-t border-border ${idx % 2 === 0 ? 'bg-surface' : ''}`}>
+                        <td className="px-3.5 py-2">
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            <Icon className="h-4 w-4 shrink-0 text-text-muted" />
+                            <RuleTrigger entry={lookupRuleEntry('item', entry.itemId)} className="min-w-0">
+                              <span className="block truncate text-text hover:text-accent-text">{label}</span>
+                            </RuleTrigger>
+                          </span>
+                        </td>
+                        <td className="px-3.5 py-2 capitalize text-text">{item?.subcategory ?? category}</td>
+                        <td className="px-3.5 py-2">
+                          <input
+                            type="number"
+                            min={1}
+                            aria-label={`${label} quantity`}
+                            value={entry.quantity}
+                            onChange={(e) => {
+                              const q = Math.max(1, Number(e.target.value) || 1);
+                              onUpdate((prev) => ({
+                                ...prev,
+                                inventory: prev.inventory.map((x) => (x.instanceId === entry.instanceId ? { ...x, quantity: q } : x)),
+                              }));
+                            }}
+                            className="stat-number-input bare-input w-12 px-1 text-text"
+                          />
+                        </td>
+                        <td className="px-3.5 py-2 text-text">{weight != null ? `${weight * entry.quantity} lb` : '—'}</td>
+                        <td className="px-3.5 py-2">
+                          <span className="no-print flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onUpdate((prev) => ({
+                                  ...prev,
+                                  inventory: prev.inventory.map((x) =>
+                                    x.instanceId === entry.instanceId ? { ...x, equipped: !x.equipped } : x
+                                  ),
+                                }))
+                              }
+                              aria-pressed={entry.equipped}
+                              className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                                entry.equipped ? 'bg-accent-soft text-accent-text' : 'text-text-muted hover:text-text'
+                              }`}
+                            >
+                              {entry.equipped ? 'Equipped' : 'Equip'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onUpdate((prev) => ({
+                                  ...prev,
+                                  inventory: prev.inventory.map((x) =>
+                                    x.instanceId === entry.instanceId ? { ...x, attuned: !x.attuned } : x
+                                  ),
+                                }))
+                              }
+                              aria-pressed={Boolean(entry.attuned)}
+                              aria-label={`Attune ${label}`}
+                              title={entry.attuned ? 'Attuned' : 'Attune'}
+                              className={`rounded p-1 ${entry.attuned ? 'text-accent-text' : 'text-text-muted hover:text-text'}`}
+                            >
+                              <Link2 className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onUpdate((prev) => ({
+                                  ...prev,
+                                  inventory: prev.inventory.filter((x) => x.instanceId !== entry.instanceId),
+                                }))
+                              }
+                              aria-label={`Delete ${label}`}
+                              className="rounded p-1 text-text-muted hover:text-danger"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {character.inventory.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="px-3.5 py-3 text-text-muted">
+                        Your pack is empty.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+              <div className="no-print flex flex-wrap items-center gap-2 border-t border-border p-2.5">
+                <input
+                  type="text"
+                  list="hoa-std-items"
+                  value={packDraft}
+                  onChange={(e) => setPackDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') addPackItem();
+                  }}
+                  placeholder="Add pack item or consumable (e.g. Healing Potion)…"
+                  aria-label="Add pack item"
+                  className="wow-input h-9 min-w-48 flex-1 px-3 text-[13px]"
+                />
+                <datalist id="hoa-std-items">
+                  {ITEMS_DATA.map((i) => (
+                    <option key={i.id} value={i.name} />
+                  ))}
+                </datalist>
+                <button type="button" onClick={addPackItem} className="wow-btn-primary h-9 text-[13px]">
+                  <Plus className="h-3.5 w-3.5" /> Add
+                </button>
+                <button type="button" onClick={() => openNewItem(false)} className="wow-btn-secondary h-9 text-[13px]">
+                  <Wand2 className="h-3.5 w-3.5" /> Custom item
+                </button>
+              </div>
+            </div>
+          </section>
 
-                  <div className="no-print flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdate((prev) => ({
-                          ...prev,
-                          inventory: prev.inventory.map((x) =>
-                            x.instanceId === entry.instanceId ? { ...x, equipped: !x.equipped } : x
-                          ),
-                        }))
-                      }
-                      className={`rounded px-2 py-0.5 text-xs font-bold ${
-                        entry.equipped ? 'bg-accent text-on-accent' : 'bg-elevated text-ink-muted'
-                      }`}
-                    >
-                      {entry.equipped ? 'Equipped' : 'Pack'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdate((prev) => ({
-                          ...prev,
-                          inventory: prev.inventory.map((x) =>
-                            x.instanceId === entry.instanceId ? { ...x, attuned: !x.attuned } : x
-                          ),
-                        }))
-                      }
-                      className={`rounded px-2 py-0.5 text-xs font-bold ${
-                        entry.attuned ? 'bg-banner text-banner-ink' : 'bg-elevated text-ink-muted'
-                      }`}
-                    >
-                      {entry.attuned ? '★' : 'Attune'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onUpdate((prev) => ({
-                          ...prev,
-                          inventory: prev.inventory.filter((x) => x.instanceId !== entry.instanceId),
-                        }))
-                      }
-                      className="text-danger hover:opacity-80"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <section className="space-y-3.5">
+            <GrimoireSectionHeader
+              title={`Magic Items & Artifacts · ${magicItems.length}`}
+              rightSlot={
+                hasDawnItems ? (
+                  <button
+                    type="button"
+                    onClick={() => onUpdate((prev) => applyDawnRecharge(prev))}
+                    className="no-print inline-flex items-center gap-1 text-xs font-medium text-accent-text hover:underline"
+                  >
+                    <Sun className="h-3 w-3" /> Dawn recharge
+                  </button>
+                ) : undefined
+              }
+            />
+            {magicItems.length === 0 ? (
+              <p className="text-[13px] text-text-muted">
+                No magic items yet. Use <strong className="text-text">Custom item</strong> to create one, or add one from the Compendium.
+              </p>
+            ) : (
+              <div className="sheet-gear-artifacts-grid">
+                {magicItems.map((item) => (
+                  <MagicItemCard
+                    key={item.id}
+                    item={item}
+                    derived={derived}
+                    onUpdate={onUpdate}
+                    onEdit={() => openEditItem(item)}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
         </div>
 
-        <div className="space-y-3.5">
-          {/* Coinage (Gold, Silver, Copper only) */}
-          <div className="sheet-card space-y-2.5 rounded-xl p-4">
-            <GrimoireSectionHeader title="COINAGE" icon="coins" />
-            <div className="wow-money-frame grid grid-cols-3 gap-2 rounded-md border border-border-strong bg-canvas px-2 py-2">
+        {/* ------------------------------------------------ Side column */}
+        <div className="sheet-col">
+          <section className="space-y-3.5">
+            <GrimoireSectionHeader title="Coinage" />
+            <div className="grid grid-cols-3 gap-2.5">
               {(
                 [
-                  { key: 'gp', label: 'Gold (GP)', swatchClass: 'bg-rarity-legendary border-ornament' },
-                  { key: 'sp', label: 'Silver (SP)', swatchClass: 'bg-inset border-border-strong' },
-                  { key: 'cp', label: 'Copper (CP)', swatchClass: 'bg-warning border-border-strong' },
+                  { key: 'gp', label: 'GP', name: 'Gold', dot: 'bg-coin-gold' },
+                  { key: 'sp', label: 'SP', name: 'Silver', dot: 'bg-coin-silver' },
+                  { key: 'cp', label: 'CP', name: 'Copper', dot: 'bg-coin-copper' },
                 ] as const
               ).map((coin) => (
-                <div key={coin.key} className="px-1.5 py-1 text-center">
-                  <div className="mb-0.5 flex items-center justify-center gap-1.5 text-xs font-bold uppercase text-inherit opacity-90">
-                    <span className={`inline-block h-2.5 w-2.5 rounded-full border ${coin.swatchClass}`} />
-                    <span>{coin.label}</span>
-                  </div>
-                  <input
-                    type="number"
-                    min={0}
-                    aria-label={coin.label}
-                    value={character.currency[coin.key]}
-                    onChange={(e) =>
-                      onUpdate((prev) => ({
-                        ...prev,
-                        currency: { ...prev.currency, [coin.key]: Math.max(0, Number(e.target.value) || 0) },
-                      }))
-                    }
-                    className="stat-number-input w-full bg-transparent text-center font-sheet-serif text-2xl font-bold text-inherit focus:outline-none"
-                  />
-                </div>
+                <label key={coin.key} className="sheet-card flex items-center gap-2.5 px-3 py-2.5">
+                  <span className={`h-5 w-5 shrink-0 rounded-full ${coin.dot}`} aria-hidden="true" />
+                  <span className="min-w-0">
+                    <input
+                      type="number"
+                      min={0}
+                      aria-label={`${coin.name} (${coin.label})`}
+                      value={character.currency[coin.key]}
+                      onChange={(e) =>
+                        onUpdate((prev) => ({
+                          ...prev,
+                          currency: { ...prev.currency, [coin.key]: Math.max(0, Number(e.target.value) || 0) },
+                        }))
+                      }
+                      className="stat-number-input block w-full bg-transparent text-lg font-bold leading-tight text-text focus:outline-none"
+                    />
+                    <span className="block text-[10px] tracking-wider text-text-muted">{coin.label}</span>
+                  </span>
+                </label>
               ))}
             </div>
-          </div>
+          </section>
 
-          {/* Encumbrance & Carrying Capacity */}
-          <div className="sheet-card space-y-2.5 rounded-xl p-4">
-            <GrimoireSectionHeader title="ENCUMBRANCE & CARRYING CAPACITY" icon="anvil" />
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-semibold text-ink">Carried Weight</span>
-              <span className={`font-bold ${totalWeightLb > maxCarryLb ? 'text-danger' : 'text-ink'}`}>
-                {totalWeightLb} / {maxCarryLb} lb
-              </span>
+          <section className="space-y-3.5">
+            <GrimoireSectionHeader title="Encumbrance" />
+            <div className="sheet-card space-y-3 p-4">
+              <div className="flex items-baseline gap-1.5">
+                <span className={`text-[26px] font-bold leading-none ${totalWeightLb > maxCarryLb ? 'text-danger' : 'text-text'}`}>
+                  {totalWeightLb}
+                </span>
+                <span className="text-[13px] text-text-muted">/ {maxCarryLb} lb carried</span>
+              </div>
+              <div className="relative h-2 rounded-full bg-hp-track">
+                <div
+                  className={`h-full rounded-full transition-all ${totalWeightLb > maxCarryLb ? 'bg-danger' : 'bg-accent'}`}
+                  style={{ width: `${carryPct}%` }}
+                />
+                <span
+                  className="absolute -top-0.5 h-3 w-0.5 rounded bg-warning"
+                  style={{ left: `${(encumberedAt / Math.max(1, maxCarryLb)) * 100}%` }}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="text-[11px] text-text-muted">
+                Strength {derived.abilities.str}
+                {character.raceId === 'tauren' || character.featIds.includes('brawn') ? ' · powerful build' : ''} · push / drag /
+                lift {maxCarryLb * 2} lb
+              </p>
             </div>
-            <div className="wow-bar-track h-3 w-full overflow-hidden rounded-full">
-              <div
-                className={`wow-bar-fill h-full transition-all duration-300 ${totalWeightLb > maxCarryLb ? 'bg-danger' : 'bg-accent'}`}
-                style={{ width: `${carryPct}%` }}
-              />
-            </div>
-            <p className="text-[13px] text-ink-muted">
-              Based on Strength {derived.abilities.str} ({character.raceId === 'tauren' || character.featIds.includes('brawn') ? '30 lb/pt Powerful Build' : '15 lb/pt standard'}).
-            </p>
-          </div>
+          </section>
+
+          <section className="space-y-3.5">
+            <GrimoireSectionHeader
+              title="Heirloom"
+              rightSlot={
+                <button
+                  type="button"
+                  onClick={() => openNewItem(true)}
+                  aria-label="Create heirloom"
+                  className="no-print inline-flex items-center gap-1 text-xs font-medium text-accent-text hover:underline"
+                >
+                  <Plus className="h-3 w-3" /> New
+                </button>
+              }
+            />
+            {heirlooms.length === 0 ? (
+              <p className="text-[13px] text-text-muted">No heirloom yet.</p>
+            ) : (
+              heirlooms.map((item) => (
+                <HeirloomPanel
+                  key={item.id}
+                  item={item}
+                  derived={derived}
+                  onUpdate={onUpdate}
+                  onOpenCard={() => setViewHeirloomId(item.id)}
+                  onEdit={() => openEditItem(item)}
+                />
+              ))
+            )}
+          </section>
+
+          {relics.length > 0 && (
+            <section className="space-y-3.5">
+              <GrimoireSectionHeader title="Artifact Relics & Traits" />
+              <div className="space-y-3.5">
+                {relics.map(({ item, tr }) => (
+                  <button
+                    key={`${item.id}-${tr.id}`}
+                    type="button"
+                    onClick={() =>
+                      updateCustomItem(onUpdate, item.id, (x) => ({
+                        ...x,
+                        artifactTraits: x.artifactTraits?.map((t) => (t.id === tr.id ? { ...t, unlocked: !t.unlocked } : t)),
+                      }))
+                    }
+                    aria-pressed={tr.unlocked}
+                    title={tr.unlocked ? 'Unlocked (click to lock)' : 'Locked (click to unlock)'}
+                    className={`flex w-full items-start gap-2.5 text-left ${tr.unlocked ? '' : 'opacity-55'}`}
+                  >
+                    <Gem className={`mt-0.5 h-4 w-4 shrink-0 ${rarityTextClass(item.rarity)}`} />
+                    <span className="min-w-0">
+                      <span className={`block text-[13px] font-semibold ${rarityTextClass(item.rarity)}`}>{tr.name}</span>
+                      <span className="block text-xs text-text-muted">
+                        {tr.description}
+                        {tr.unlocked ? '' : ' · locked'}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </SheetPaperFrame>
+  );
+}
+
+function HeirloomPanel({
+  item,
+  derived,
+  onUpdate,
+  onOpenCard,
+  onEdit,
+}: {
+  item: CustomItemEntry;
+  derived: DerivedCharacterStats;
+  onUpdate: UpdateFn;
+  onOpenCard: () => void;
+  onEdit: () => void;
+}) {
+  const spSpent = computeHeirloomSpiritSpent(item.upgrades);
+  const spMax = Math.max(item.spiritPointsMax ?? spSpent, spSpent);
+  const attack = derived.weaponAttacks.find((w) => w.itemId === item.id);
+  const masteryDc =
+    attack?.mastery?.dc ??
+    (item.weaponMastery?.name?.trim()
+      ? computeWeaponMasteryDc(derived.modifiers[item.weaponMastery.ability ?? 'str'], derived.proficiencyBonus)
+      : undefined);
+  const gs = item.grantedSpells?.[0];
+  const spellAttack = gs?.fixedAttackBonus ?? derived.spellcasting.spellAttackBonus;
+  const spellDc = gs?.fixedSaveDc ?? derived.spellcasting.spellSaveDc;
+
+  return (
+    <div className="space-y-4 rounded-md border-[1.5px] border-heirloom bg-surface p-4">
+      <div className="flex items-center gap-3">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-heirloom text-heirloom">
+          <Sword className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="font-display text-[9px] font-bold uppercase tracking-[0.2em] text-heirloom">
+            Heirloom · {item.category === 'heirloom' ? 'Weapon' : item.category}
+          </div>
+          <div className="truncate text-base font-bold text-heirloom">{item.name}</div>
+        </div>
+        <div className="no-print flex items-center gap-1.5">
+          <button
+            type="button"
+            aria-pressed={item.equipped}
+            onClick={() => updateCustomItem(onUpdate, item.id, (x) => ({ ...x, equipped: !x.equipped }))}
+            className="rounded px-1.5 py-0.5 text-[11px] text-text-muted hover:text-text"
+          >
+            {item.equipped ? 'Equipped' : 'Stowed'}
+          </button>
+          <button type="button" onClick={onEdit} aria-label={`Edit ${item.name}`} className="rounded p-1 text-text-muted hover:text-text">
+            <Edit3 className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label={`Delete ${item.name}`}
+            onClick={() => {
+              if (window.confirm(`Delete ${item.name}?`)) {
+                onUpdate((prev) => ({ ...prev, customItems: (prev.customItems ?? []).filter((x) => x.id !== item.id) }));
+              }
+            }}
+            className="rounded p-1 text-text-muted hover:text-danger"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={onOpenCard}
+            aria-label={`View ${item.name} card`}
+            className="inline-flex items-center gap-1.5 rounded-md border border-heirloom px-2.5 py-1 text-xs font-medium text-heirloom hover:bg-rarity-heirloom-soft"
+          >
+            <RotateCw className="h-3 w-3" /> Card
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-text-muted">Spirit Points</span>
+        <span className="flex items-center gap-1" title={`${spSpent} / ${spMax} spent`}>
+          {Array.from({ length: Math.min(12, spMax) }).map((_, i) => (
+            <span
+              key={i}
+              className={`h-3.5 w-3.5 rounded-full border-[1.5px] border-heirloom ${i < spSpent ? 'bg-heirloom' : ''}`}
+            />
+          ))}
+          {spMax === 0 && <span className="text-xs text-text-muted">—</span>}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          { label: 'Mastery DC', value: masteryDc ?? '—' },
+          { label: 'Spell attack', value: typeof spellAttack === 'number' ? formatSigned(spellAttack) : '—' },
+          { label: 'Spell DC', value: spellDc ?? '—' },
+        ].map((s) => (
+          <div key={s.label} className="rounded-md bg-surface-2 px-2.5 py-2">
+            <div className="text-[10px] text-text-muted">{s.label}</div>
+            <div className="text-[15px] font-bold text-text">{s.value}</div>
+          </div>
+        ))}
+      </div>
+
+      {(item.upgrades ?? []).length > 0 && (
+        <div>
+          <div className="tile-label mb-1">Upgrades</div>
+          {item.upgrades!.map((up) => {
+            const maxU = up.maxUses ?? 0;
+            const curU = typeof up.currentUses === 'number' ? Math.max(0, Math.min(maxU, up.currentUses)) : maxU;
+            const unlocked = spSpent > 0;
+            return (
+              <div key={up.id} className="flex items-center gap-3 border-t border-border py-2.5 first:border-t-0">
+                <div className="min-w-0 flex-1">
+                  <div className={`text-[13px] font-semibold ${unlocked ? 'text-text' : 'text-text-muted'}`}>{up.name}</div>
+                  <div className="text-[11px] text-text-muted">
+                    {[up.description, `${up.spiritCost} SP`, up.limited ? 'limited' : null, up.recharge && up.recharge !== 'none' ? `${up.recharge} rest` : null]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </div>
+                </div>
+                {maxU > 0 && (
+                  <span
+                    className="flex items-center gap-1"
+                    role="group"
+                    aria-label={`${curU}/${maxU}${up.recharge && up.recharge !== 'none' ? ` (${up.recharge})` : ''}`}
+                    title={`${curU}/${maxU} uses`}
+                  >
+                    {Array.from({ length: maxU }).map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        aria-label={`Use ${up.name} ${idx + 1}`}
+                        onClick={() =>
+                          updateCustomItem(onUpdate, item.id, (x) => ({
+                            ...x,
+                            upgrades: x.upgrades?.map((u) =>
+                              u.id === up.id ? { ...u, currentUses: idx + 1 === curU ? idx : idx + 1 } : u
+                            ),
+                          }))
+                        }
+                        className={`h-3 w-3 rounded-full border-[1.5px] border-heirloom ${idx < curU ? 'bg-heirloom' : ''}`}
+                      />
+                    ))}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MagicItemCard({
+  item,
+  derived,
+  onUpdate,
+  onEdit,
+}: {
+  item: CustomItemEntry;
+  derived: DerivedCharacterStats;
+  onUpdate: UpdateFn;
+  onEdit: () => void;
+}) {
+  const Icon = CATEGORY_ICON[item.category] ?? Sparkles;
+  const derivedAtk = derived.weaponAttacks.find((w) => w.itemId === item.id);
+  const masteryText =
+    derivedAtk?.mastery?.formattedLabel ??
+    (item.weaponMastery?.name?.trim()
+      ? `${item.weaponMastery.name.trim()} · DC ${computeWeaponMasteryDc(
+          derived.modifiers[item.weaponMastery.ability ?? 'str'],
+          derived.proficiencyBonus
+        )}`
+      : null);
+
+  return (
+    <div className="sheet-card space-y-2.5 p-3.5">
+      <div className="flex items-start gap-3">
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-[1.5px] ${rarityStrokeClass(item.rarity)}`}>
+          <Icon className="h-[18px] w-[18px]" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="text-[9px] font-semibold uppercase tracking-[0.15em] text-text-muted">
+            {item.rarity} · {item.category}
+          </div>
+          <div className={`truncate text-[13px] font-semibold ${rarityTextClass(item.rarity)}`}>{item.name}</div>
+          <div className="text-[11px] text-text-muted">
+            {[
+              item.damageDice ? `${item.damageDice} ${item.damageType ?? ''}`.trim() : null,
+              item.weaponProperties || null,
+              typeof item.baseAc === 'number' ? `AC ${item.baseAc}` : null,
+              `${item.weightLb} lb`,
+              masteryText ? `Mastery: ${masteryText}` : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </div>
+        </div>
+      </div>
+
+      <div className="no-print flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          aria-pressed={item.equipped}
+          onClick={() => updateCustomItem(onUpdate, item.id, (x) => ({ ...x, equipped: !x.equipped }))}
+          className={`rounded px-2 py-0.5 text-[11px] font-medium ${
+            item.equipped ? 'bg-accent-soft text-accent-text' : 'border border-border text-text-muted hover:text-text'
+          }`}
+        >
+          {item.equipped ? 'Equipped' : 'Stowed'}
+        </button>
+        {item.requiresAttunement && (
+          <button
+            type="button"
+            aria-pressed={item.attuned}
+            onClick={() => updateCustomItem(onUpdate, item.id, (x) => ({ ...x, attuned: !x.attuned }))}
+            className={`rounded px-2 py-0.5 text-[11px] font-medium ${
+              item.attuned ? 'bg-accent-soft text-accent-text' : 'border border-border text-text-muted hover:text-text'
+            }`}
+          >
+            {item.attuned ? 'Attuned' : 'Attune'}
+          </button>
+        )}
+        {item.charges && (
+          <span className="flex items-center gap-1 text-[11px] text-text-muted">
+            <button
+              type="button"
+              aria-label="Spend charge"
+              onClick={() =>
+                updateCustomItem(onUpdate, item.id, (x) =>
+                  x.charges ? { ...x, charges: { ...x.charges, current: Math.max(0, x.charges.current - 1) } } : x
+                )
+              }
+              className="h-5 w-5 rounded border border-border text-text hover:border-border-strong"
+            >
+              −
+            </button>
+            {item.charges.current}/{item.charges.max} charges · {item.charges.rechargeRule}
+            <button
+              type="button"
+              aria-label="Restore charge"
+              onClick={() =>
+                updateCustomItem(onUpdate, item.id, (x) =>
+                  x.charges
+                    ? { ...x, charges: { ...x.charges, current: Math.min(x.charges.max, x.charges.current + 1) } }
+                    : x
+                )
+              }
+              className="h-5 w-5 rounded border border-border text-text hover:border-border-strong"
+            >
+              +
+            </button>
+          </span>
+        )}
+        <span className="ml-auto flex items-center gap-0.5">
+          <button type="button" onClick={onEdit} aria-label={`Edit ${item.name}`} className="rounded p-1 text-text-muted hover:text-text">
+            <Edit3 className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label={`Delete ${item.name}`}
+            onClick={() =>
+              onUpdate((prev) => ({ ...prev, customItems: (prev.customItems ?? []).filter((x) => x.id !== item.id) }))
+            }
+            className="rounded p-1 text-text-muted hover:text-danger"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </span>
+      </div>
+
+      {item.modifiers.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {item.modifiers.map((m) => (
+            <span key={m.id} className="rounded-sm bg-surface-2 px-1.5 py-0.5 text-[11px] text-text-muted">
+              {m.target}: {m.mode} {m.value} ({m.activeWhen})
+            </span>
+          ))}
+        </div>
+      )}
+
+      {item.description && <p className="text-xs leading-relaxed text-text-muted">{item.description}</p>}
+      {item.loreText && <p className="text-xs italic text-text-muted">“{item.loreText}”</p>}
+    </div>
   );
 }

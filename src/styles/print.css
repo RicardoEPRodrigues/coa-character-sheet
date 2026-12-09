@@ -39,8 +39,24 @@
     overflow: visible !important;
   }
 
+  /* Lay the sheet out at desktop width and scale it onto the page, so the
+   * three-column grid from the screen design survives on Letter/A4. */
   .sheet-scale-root {
-    zoom: 1 !important;
+    zoom: 0.6 !important;
+  }
+
+  .hero-header {
+    padding: 0 0 14px !important;
+  }
+  .hero-portrait {
+    display: none !important;
+  }
+  .sheet-body {
+    padding: 0 !important;
+  }
+  .sheet-section,
+  .sheet-section-title {
+    break-after: avoid;
   }
 
   .sheet-watermark-print-hide {

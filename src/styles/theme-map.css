@@ -55,11 +55,15 @@
   /* Status */
   --color-success: var(--success);
   --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
   --color-warning: var(--warning);
   --color-hp: var(--success);
   --color-hp-track: var(--hp-track);
   --color-resource: var(--accent);
   --color-heirloom: var(--heirloom);
+  --color-coin-gold: var(--coin-gold);
+  --color-coin-silver: var(--coin-silver);
+  --color-coin-copper: var(--coin-copper);
 
   /* Rarity */
   --color-rarity-poor: var(--rarity-poor);

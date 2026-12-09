@@ -99,7 +99,10 @@ export function App() {
 
       <main className="print-container desk-vignette flex-1 overflow-y-auto">
         {(error || hbError || statusMessage) && (
-          <div className="no-print mx-auto mt-3 flex w-[min(96%,1680px)] max-w-[1680px] items-center justify-between rounded-md border border-border bg-surface px-4 py-2 text-xs text-chrome-ink">
+          <div
+            role="status"
+            className="no-print fixed left-1/2 top-[72px] z-40 flex max-w-[min(92vw,640px)] -translate-x-1/2 items-center gap-4 rounded-lg border border-border-strong bg-surface px-4 py-2.5 text-xs text-text shadow-[0_12px_32px_var(--shadow-color)]"
+          >
             <span className={error || hbError ? 'font-semibold text-danger' : 'text-chrome-ink'}>
               {error ?? hbError ?? statusMessage}
             </span>

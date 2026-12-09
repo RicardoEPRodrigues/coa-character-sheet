@@ -82,8 +82,8 @@ export function SheetPaperFrame({
   modals?: ReactNode;
 }) {
   return (
-    <div className={`sheet-paper ${className}`}>
-      <div className="sheet-grid-scope space-y-4">{children}</div>
+    <div className={`sheet-paper sheet-body ${className}`}>
+      <div className="space-y-5">{children}</div>
       {modals}
     </div>
   );
@@ -235,12 +235,12 @@ export function GrimoireSectionHeader({
   className?: string;
 }) {
   void accent;
+  void icon;
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-2 ${className}`}>
-      <div className="flex min-w-0 items-center gap-2">
-        {leadingNode ?? (icon && <GrimoireIcon kind={icon} className="h-4 w-4 shrink-0 text-accent-text" />)}
-        <h3 className="section-title truncate">{title}</h3>
-      </div>
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+      {leadingNode}
+      <h3 className="sheet-section-title">{title}</h3>
+      <span className="h-px min-w-6 flex-1 bg-border" aria-hidden="true" />
       {rightSlot && <div className="flex flex-wrap items-center gap-2">{rightSlot}</div>}
     </div>
   );
