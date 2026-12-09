@@ -47,7 +47,7 @@ export function rarityBorderClass(rarity: ItemRarity): string {
     case 'heirloom':
       return 'border-rarity-heirloom-border';
     default:
-      return 'border-rarity-common';
+      return 'border-border-strong';
   }
 }
 

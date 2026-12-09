@@ -1,11 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { CLASSES_DATA, RACES_DATA } from '../../engine/index.js';
+import { RACES_DATA } from '../../engine/index.js';
 import { makeBaseCharacter } from '../../engine/__tests__/testHelpers.js';
 import { useProfileStore } from '../../store/useProfileStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
-import { useUiScaleStore } from '../../store/useUiScaleStore.js';
 import {
   ALLY_SYMBOL_GALLERY,
   CLASS_CREST_PATHS,
@@ -17,9 +16,7 @@ import {
   WOW_UI_ASSET_PATHS,
 } from '../assetResolver.js';
 import {
-  CLASS_ACCENT_REGISTRY,
   FACTION_FRAME_REGISTRY,
-  getAutoClassAccentForCharacter,
   getAutoFactionFrameForCharacter,
   getAutoThemeForCharacter,
   getFactionFrameMeta,
@@ -30,14 +27,12 @@ import {
   THEME_VARIANT_REGISTRY,
 } from '../themeRegistry.js';
 
+const TOKENS_CSS = fs.readFileSync(path.resolve(process.cwd(), 'src', 'themes', 'tokens.css'), 'utf8');
+
 function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace('#', '');
   const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
-  return [
-    parseInt(full.slice(0, 2), 16),
-    parseInt(full.slice(2, 4), 16),
-    parseInt(full.slice(4, 6), 16),
-  ];
+  return [parseInt(full.slice(0, 2), 16), parseInt(full.slice(2, 4), 16), parseInt(full.slice(4, 6), 16)];
 }
 
 function relLuminance([r, g, b]: [number, number, number]): number {
@@ -55,135 +50,93 @@ function contrastRatio(hex1: string, hex2: string): number {
   return (bright + 0.05) / (dark + 0.05);
 }
 
-/**
- * Simulates CSS cascade in tokens.css for single or comma-separated [attr='val'] rules,
- * so sparse variant rules inherit parent tokens cleanly in source order.
- */
-function readAllStylesCss(): string {
-  const stylesDir = path.resolve(process.cwd(), 'src', 'styles');
-  return fs
-    .readdirSync(stylesDir)
-    .filter((f) => f.endsWith('.css'))
-    .sort()
-    .map((f) => fs.readFileSync(path.join(stylesDir, f), 'utf8'))
-    .join('\n');
+/** Splits tokens.css into top-level rules and the body of the @media print block. */
+function splitPrint(css: string): { screen: string; print: string } {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const idx = clean.indexOf('@media print');
+  if (idx < 0) return { screen: clean, print: '' };
+  const open = clean.indexOf('{', idx);
+  let depth = 0;
+  let end = open;
+  for (let i = open; i < clean.length; i++) {
+    if (clean[i] === '{') depth++;
+    if (clean[i] === '}') {
+      depth--;
+      if (depth === 0) {
+        end = i;
+        break;
+      }
+    }
+  }
+  return { screen: clean.slice(0, idx) + clean.slice(end + 1), print: clean.slice(open + 1, end) };
 }
 
-function resolveRootVars(css: string): Record<string, string> {
-  const cleanedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
+/** Resolves custom properties for an element matching every selector in `matches`, in source order. */
+function resolveVars(css: string, matches: (selector: string) => boolean): Record<string, string> {
   const vars: Record<string, string> = {};
   const ruleRx = /([^{}]+)\{([^{}]*)\}/g;
   let m: RegExpExecArray | null;
-  while ((m = ruleRx.exec(cleanedCss)) !== null) {
-    const selectors = m[1]
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (!selectors.includes(':root')) continue;
+  while ((m = ruleRx.exec(css)) !== null) {
+    const selectors = m[1].split(',').map((s) => s.trim()).filter(Boolean);
+    if (!selectors.some(matches)) continue;
     const varRx = /(--[a-zA-Z0-9-]+)\s*:\s*([^;]+);/g;
     let vm: RegExpExecArray | null;
-    while ((vm = varRx.exec(m[2])) !== null) {
-      vars[vm[1]] = vm[2].trim();
-    }
+    while ((vm = varRx.exec(m[2])) !== null) vars[vm[1]] = vm[2].trim();
   }
   return vars;
 }
 
-function resolveCssVarsForSelector(css: string, attrName: string, attrVal: string): Record<string, string> {
-  const cleanedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const vars: Record<string, string> = {};
-  const ruleRx = /([^{}]+)\{([^{}]*)\}/g;
-  const targetSelector = `[${attrName}='${attrVal}']`;
-  let m: RegExpExecArray | null;
-  while ((m = ruleRx.exec(cleanedCss)) !== null) {
-    const selectors = m[1]
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (!selectors.includes(targetSelector)) continue;
+const { screen: SCREEN_CSS, print: PRINT_CSS } = splitPrint(TOKENS_CSS);
 
-    const decls = m[2];
-    const varRx = /(--[a-zA-Z0-9-]+)\s*:\s*([^;]+);/g;
-    let vm: RegExpExecArray | null;
-    while ((vm = varRx.exec(decls)) !== null) {
-      vars[vm[1]] = vm[2].trim();
-    }
-  }
-  return vars;
+function appVars(faction: string, mode: 'light' | 'dark'): Record<string, string> {
+  // Order of rules in tokens.css: :root → [data-mode='light'] → [data-faction][data-mode]; specificity matches source order.
+  return resolveVars(SCREEN_CSS, (sel) => {
+    if (sel === ':root') return true;
+    if (sel === `[data-mode='${mode}']`) return true;
+    if (sel === `[data-faction='${faction}'][data-mode='${mode}']`) return true;
+    return false;
+  });
 }
 
-function resolveStoneCssVars(css: string, attrName: string, attrVal: string): Record<string, string> {
-  const cleanedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const vars: Record<string, string> = {};
-  const ruleRx = /([^{}]+)\{([^{}]*)\}/g;
-  const targetExact = `[data-surface='stone'][${attrName}='${attrVal}']`;
-  let m: RegExpExecArray | null;
-  while ((m = ruleRx.exec(cleanedCss)) !== null) {
-    const selectors = m[1]
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const isStoneBase = attrName === 'data-theme' && selectors.includes("[data-surface='stone']");
-    const isExactMatch = selectors.includes(targetExact);
-    if (!isStoneBase && !isExactMatch) continue;
-
-    const decls = m[2];
-    const varRx = /(--[a-zA-Z0-9-]+)\s*:\s*([^;]+);/g;
-    let vm: RegExpExecArray | null;
-    while ((vm = varRx.exec(decls)) !== null) {
-      vars[vm[1]] = vm[2].trim();
-    }
-  }
-  return vars;
+function raceVars(themeId: string): Record<string, string> {
+  return resolveVars(SCREEN_CSS, (sel) => sel === '[data-theme]' || sel === `[data-theme='${themeId}']`);
 }
+
+const FACTIONS = ['neutral', 'alliance', 'horde'] as const;
+const MODES = ['light', 'dark'] as const;
 
 afterEach(() => {
   useThemeStore.getState().syncFromCharacter(null);
   useProfileStore.setState({ activeCharacter: null, activeProfileId: null });
 });
 
-describe('Unified 3-Layer Theme Engine (Faction Frame + Sheet Heritage + Class Accent)', () => {
-  it('keeps 3 Faction Frames, 17 Sheet Themes, 7 Sparse Variants, and 13 Class Accents synced with races.json and classes.json', () => {
+describe('Theme system: colour mode × faction, race nameplate', () => {
+  it('keeps 3 factions, 17 nameplate themes and 7 variants in sync with races.json', () => {
     expect(FACTION_FRAME_REGISTRY.map((f) => f.id)).toEqual(['alliance', 'horde', 'neutral']);
     expect(getFactionFrameMeta('unknown').id).toBe('neutral');
 
     const ids = new Set(THEME_REGISTRY.map((t) => t.id));
     expect(ids.has('base-simple')).toBe(true);
-    expect(ids.has('alliance')).toBe(false);
-    expect(ids.has('horde')).toBe(false);
-
     for (const race of RACES_DATA.races) {
       expect(ids.has(`race-${race.id}`)).toBe(true);
       expect(getAutoThemeForCharacter({ raceId: race.id, faction: race.defaultFaction })).toBe(`race-${race.id}`);
     }
-    expect(THEME_REGISTRY.length).toBe(1 + RACES_DATA.races.length);
     expect(THEME_REGISTRY.length).toBe(17);
     expect(THEME_VARIANT_REGISTRY.length).toBe(7);
 
     const allSubraceIds = new Set(RACES_DATA.races.flatMap((r) => r.subraces.map((s) => s.id)));
     const allHeritageIds = new Set(RACES_DATA.specialHeritages.map((h) => h.id));
-
     for (const v of THEME_VARIANT_REGISTRY) {
-      expect(ids.has(v.parentThemeId), `Invalid parentThemeId '${v.parentThemeId}'`).toBe(true);
+      expect(ids.has(v.parentThemeId)).toBe(true);
       expect(getParentThemeId(v.id)).toBe(v.parentThemeId);
-      for (const sId of v.subraceIds) {
-        expect(allSubraceIds.has(sId), `Missing subraceId '${sId}' in races.json`).toBe(true);
-      }
-      for (const hId of v.specialHeritageIds) {
-        expect(allHeritageIds.has(hId), `Missing specialHeritageId '${hId}' in races.json`).toBe(true);
-      }
+      for (const sId of v.subraceIds) expect(allSubraceIds.has(sId), sId).toBe(true);
+      for (const hId of v.specialHeritageIds) expect(allHeritageIds.has(hId), hId).toBe(true);
     }
-
-    const classIds = new Set(CLASS_ACCENT_REGISTRY.map((c) => c.id));
-    for (const cls of CLASSES_DATA) {
-      expect(classIds.has(cls.id), `Missing class accent for '${cls.id}'`).toBe(true);
-      expect(getAutoClassAccentForCharacter({ classes: [{ classId: cls.id, level: 1 }] })).toBe(cls.id);
-    }
-    expect(CLASS_ACCENT_REGISTRY.length).toBe(CLASSES_DATA.length);
+    expect(getVariantsForParentTheme('race-blood_elf').map((v) => v.id)).toEqual(['variant-void_elf', 'variant-high_elf']);
+    expect(getThemeMeta('variant-dark_iron_dwarf').parentThemeId).toBe('race-dwarf');
   });
 
-  it('enforces exact 3-layer auto-resolution order across Faction, Sheet Heritage, and Class', () => {
-    // Layer 1: Faction Frame
+  it('auto-resolves faction and nameplate (heritage → subrace → race → base)', () => {
     expect(getAutoFactionFrameForCharacter({ faction: 'alliance' })).toBe('alliance');
     expect(getAutoFactionFrameForCharacter({ faction: 'horde' })).toBe('horde');
     expect(getAutoFactionFrameForCharacter({ faction: 'neutral' })).toBe('neutral');
@@ -258,9 +211,6 @@ describe('Unified 3-Layer Theme Engine (Faction Frame + Sheet Heritage + Class A
     expect(getAutoThemeForCharacter({ raceId: 'unknown_race', faction: 'alliance' })).toBe('base-simple');
     expect(getAutoThemeForCharacter({ raceId: 'unknown_race', faction: 'neutral' })).toBe('base-simple');
 
-    // Layer 3: Class Accent
-    expect(getAutoClassAccentForCharacter({ classes: [{ classId: 'death_knight', level: 5 }] })).toBe('death_knight');
-    expect(getAutoClassAccentForCharacter({ classes: [] })).toBe('none');
   });
 
   it('resolves every referenced local crest/icon path to an existing file in public/images/', () => {
@@ -288,315 +238,113 @@ describe('Unified 3-Layer Theme Engine (Faction Frame + Sheet Heritage + Class A
       expect(fs.existsSync(full), `Missing Ally symbol image for '${sym.id}': ${full}`).toBe(true);
     }
 
-    const fontsDir = path.join(publicImgDir, 'ui', 'fonts');
-    const indexCss = readAllStylesCss();
-    const discoveredFonts = fs
-      .readdirSync(fontsDir)
-      .filter((f) => /\.(ttf|otf|woff2?)$/i.test(f));
-    expect(discoveredFonts.length).toBeGreaterThanOrEqual(3);
-    for (const fontFile of discoveredFonts) {
-      expect(indexCss, `Missing @font-face src for '${fontFile}' in src/index.css`).toContain(
-        `/images/ui/fonts/${fontFile}`
-      );
-    }
   });
 
-  it('enforces strict CSS territory separation & hex sync across all 3 layers in tokens.css and index.css', () => {
-    const indexCss = readAllStylesCss();
-    expect(indexCss).toContain('@theme inline {');
-    expect(indexCss).toContain('--color-faction-trim:');
-    expect(indexCss).toContain('--color-faction-on-trim:');
-    expect(indexCss).toContain('--color-faction-secondary:');
-    expect(indexCss).toContain('--color-ornament:');
-    expect(indexCss).toContain('--color-jewel:');
-    expect(indexCss).toContain('--color-jewel-ink:');
-    expect(indexCss).toContain('--color-class-vibrant:');
-    expect(indexCss).toContain('--color-class-ink:');
-
-    const tokensCss = fs.readFileSync(path.resolve(process.cwd(), 'src', 'themes', 'tokens.css'), 'utf8');
-
-    for (const frame of FACTION_FRAME_REGISTRY) {
-      const vars = resolveCssVarsForSelector(tokensCss, 'data-faction', frame.id);
-      expect(frame.palette.desk.toLowerCase()).toBe(vars['--bg-desk']?.toLowerCase());
-      expect(frame.palette.chrome.toLowerCase()).toBe(vars['--bg-chrome']?.toLowerCase());
-      expect(frame.palette.chromeElevated.toLowerCase()).toBe(vars['--bg-chrome-elevated']?.toLowerCase());
-      expect(frame.palette.trim.toLowerCase()).toBe(vars['--faction-trim']?.toLowerCase());
-      expect(frame.palette.onTrim.toLowerCase()).toBe(vars['--faction-on-trim']?.toLowerCase());
-      expect(frame.palette.secondary.toLowerCase()).toBe(vars['--faction-secondary']?.toLowerCase());
-      // Strict boundary: Faction frame never defines sheet parchment/banner tokens
-      expect(vars['--bg-canvas']).toBeUndefined();
-      expect(vars['--banner-bg']).toBeUndefined();
-    }
-
+  it('mirrors registry swatches exactly in tokens.css (race nameplates and faction palettes)', () => {
     for (const theme of [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY]) {
-      const vars = resolveCssVarsForSelector(tokensCss, 'data-theme', theme.id);
-      // Strict boundary: Sheet theme never defines Layer 1 desk/chrome tokens
-      expect(vars['--bg-desk'], `${theme.id} should not override --bg-desk`).toBeUndefined();
-      expect(vars['--bg-chrome'], `${theme.id} should not override --bg-chrome`).toBeUndefined();
-
-      expect(theme.palette.banner.toLowerCase()).toBe(vars['--banner-bg']?.toLowerCase());
-      expect(theme.palette.trim.toLowerCase()).toBe(vars['--banner-trim']?.toLowerCase());
-      expect(theme.palette.trim.toLowerCase()).toBe(vars['--ornament-metal']?.toLowerCase());
-      expect(theme.palette.jewel.toLowerCase()).toBe(vars['--jewel-accent']?.toLowerCase());
-      expect(theme.palette.jewelInk.toLowerCase()).toBe(vars['--jewel-ink']?.toLowerCase());
-      expect(theme.palette.parchment.toLowerCase()).toBe(vars['--bg-canvas']?.toLowerCase());
-      expect(theme.palette.accent.toLowerCase()).toBe(vars['--accent-primary']?.toLowerCase());
-      expect(theme.palette.ink.toLowerCase()).toBe(vars['--text-primary']?.toLowerCase());
-
-      if (theme.parentThemeId) {
-        const parentVars = resolveCssVarsForSelector(tokensCss, 'data-theme', theme.parentThemeId);
-        expect(vars['--bg-canvas']).toBe(parentVars['--bg-canvas']);
+      const vars = raceVars(theme.id);
+      expect(vars['--race-banner']?.toLowerCase(), `${theme.id} banner`).toBe(theme.palette.banner.toLowerCase());
+      expect(vars['--race-trim']?.toLowerCase(), `${theme.id} trim`).toBe(theme.palette.trim.toLowerCase());
+      expect(vars['--race-jewel']?.toLowerCase(), `${theme.id} jewel`).toBe(theme.palette.jewel.toLowerCase());
+    }
+    for (const f of FACTION_FRAME_REGISTRY) {
+      for (const mode of MODES) {
+        const vars = appVars(f.id, mode);
+        const sw = f.palette[mode];
+        expect(vars['--bg']?.toLowerCase(), `${f.id}/${mode} bg`).toBe(sw.bg.toLowerCase());
+        expect(vars['--surface']?.toLowerCase(), `${f.id}/${mode} surface`).toBe(sw.surface.toLowerCase());
+        expect(vars['--accent']?.toLowerCase(), `${f.id}/${mode} accent`).toBe(sw.accent.toLowerCase());
+        expect(vars['--on-accent']?.toLowerCase(), `${f.id}/${mode} on-accent`).toBe(sw.onAccent.toLowerCase());
       }
     }
-
-    for (const cls of CLASS_ACCENT_REGISTRY) {
-      const vars = resolveCssVarsForSelector(tokensCss, 'data-class-accent', cls.id);
-      expect(cls.vibrant.toLowerCase()).toBe(vars['--class-vibrant']?.toLowerCase());
-      expect(cls.ink.toLowerCase()).toBe(vars['--class-ink']?.toLowerCase());
-    }
   });
 
-  it('passes WCAG AA (>= 4.5:1) across 3 Faction Frames, 17 Core + 7 Variants, and all 24x13 Class Ink combinations', () => {
-    const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'themes', 'tokens.css'), 'utf8');
-
-    for (const frame of FACTION_FRAME_REGISTRY) {
-      const vars = resolveCssVarsForSelector(css, 'data-faction', frame.id);
-      expect(contrastRatio(vars['--text-chrome'], vars['--bg-chrome']), `${frame.id} text/chrome`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(vars['--text-chrome'], vars['--bg-chrome-elevated']), `${frame.id} text/elevated`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(vars['--text-chrome-muted'], vars['--bg-chrome']), `${frame.id} muted/chrome`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(vars['--text-chrome-muted'], vars['--bg-chrome-elevated']), `${frame.id} muted/elevated`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(vars['--faction-on-trim'], vars['--faction-trim']), `${frame.id} onTrim/trim`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(vars['--faction-secondary'], vars['--bg-chrome']), `${frame.id} secondary/chrome`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(vars['--faction-secondary'], vars['--bg-chrome-elevated']), `${frame.id} secondary/elevated`).toBeGreaterThanOrEqual(4.5);
-    }
-
-    const parchmentPairs: { id: string; bgCanvas: string; bgSurface: string }[] = [];
-
-    for (const theme of [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY]) {
-      const vars = resolveCssVarsForSelector(css, 'data-theme', theme.id);
-      const getVar = (name: string) => {
-        const val = vars[name];
-        expect(val, `Missing resolved CSS variable '${name}' for '${theme.id}'`).toBeTruthy();
-        return val;
-      };
-
-      const bgCanvas = getVar('--bg-canvas');
-      const bgSurface = getVar('--bg-surface');
-      const textPrimary = getVar('--text-primary');
-      const textMuted = getVar('--text-muted');
-      const textOnAccent = getVar('--text-on-accent');
-      const accentPrimary = getVar('--accent-primary');
-      const bannerBg = getVar('--banner-bg');
-      const bannerText = getVar('--banner-text');
-      const jewelInk = getVar('--jewel-ink');
-
-      expect(contrastRatio(textPrimary, bgCanvas), `${theme.id} text/canvas contrast`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(textPrimary, bgSurface), `${theme.id} text/surface contrast`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(textMuted, bgSurface), `${theme.id} muted/surface contrast`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(textOnAccent, accentPrimary), `${theme.id} on-accent/accent contrast`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(bannerText, bannerBg), `${theme.id} bannerText/bannerBg contrast`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(jewelInk, bgCanvas), `${theme.id} jewelInk/canvas contrast`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(jewelInk, bgSurface), `${theme.id} jewelInk/surface contrast`).toBeGreaterThanOrEqual(4.5);
-
-      parchmentPairs.push({ id: theme.id, bgCanvas, bgSurface });
-    }
-
-    // Validate all (17 + 7) x 13 = 312 Race/Variant parchment x Class Ink combinations
-    let checkedCombos = 0;
-    for (const pair of parchmentPairs) {
-      for (const cls of CLASS_ACCENT_REGISTRY) {
-        const classVars = resolveCssVarsForSelector(css, 'data-class-accent', cls.id);
-        const classInk = classVars['--class-ink'];
-        expect(classInk, `Missing --class-ink for ${cls.id}`).toBeTruthy();
-
-        expect(
-          contrastRatio(classInk, pair.bgCanvas),
-          `${pair.id} x ${cls.id} classInk/canvas contrast`
-        ).toBeGreaterThanOrEqual(4.5);
-        expect(
-          contrastRatio(classInk, pair.bgSurface),
-          `${pair.id} x ${cls.id} classInk/surface contrast`
-        ).toBeGreaterThanOrEqual(4.5);
-        checkedCombos++;
-      }
-    }
-    expect(checkedCombos).toBe(24 * 13);
-  });
-
-  it('passes WCAG AA (>= 4.5:1) in WoW Stone mode across 17 Core + 7 Variants, rarities, and 24x13 Class Ink combinations', () => {
-    const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'themes', 'tokens.css'), 'utf8');
-
-    const stonePairs: { id: string; bgCanvas: string; bgSurface: string; bgElevated: string; accentSoft: string }[] = [];
-
-    for (const theme of [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY]) {
-      const baseVars = resolveCssVarsForSelector(css, 'data-theme', theme.id);
-      const stoneVars = resolveStoneCssVars(css, 'data-theme', theme.id);
-      const vars = { ...baseVars, ...stoneVars };
-
-      expect(stoneVars['--bg-desk'], `${theme.id} stone should not override --bg-desk`).toBeUndefined();
-      expect(stoneVars['--bg-chrome'], `${theme.id} stone should not override --bg-chrome`).toBeUndefined();
-
-      const getVar = (name: string) => {
-        const val = vars[name];
-        expect(val, `Missing Stone CSS variable '${name}' for '${theme.id}'`).toBeTruthy();
-        return val;
-      };
-
-      const bgCanvas = getVar('--bg-canvas');
-      const bgSurface = getVar('--bg-surface');
-      const bgElevated = getVar('--bg-elevated');
-      const accentSoft = getVar('--accent-soft');
-      const textPrimary = getVar('--text-primary');
-      const textSecondary = getVar('--text-secondary');
-      const textMuted = getVar('--text-muted');
-      const textOnAccent = getVar('--text-on-accent');
-      const accentPrimary = getVar('--accent-primary');
-      const accentSecondary = getVar('--accent-secondary');
-      const jewelInk = getVar('--jewel-ink');
-      const danger = getVar('--danger');
-      const warning = getVar('--warning');
-      const success = getVar('--success');
-      const rarities = [
-        getVar('--rarity-common'),
-        getVar('--rarity-uncommon'),
-        getVar('--rarity-rare'),
-        getVar('--rarity-epic'),
-        getVar('--rarity-legendary'),
-        getVar('--rarity-artifact'),
-        getVar('--rarity-heirloom'),
-      ];
-
-      for (const bg of [bgCanvas, bgSurface, bgElevated, accentSoft]) {
-        expect(contrastRatio(textPrimary, bg), `${theme.id} stone textPrimary`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(textSecondary, bg), `${theme.id} stone textSecondary`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(textMuted, bg), `${theme.id} stone textMuted`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(accentPrimary, bg), `${theme.id} stone accentPrimary`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(accentSecondary, bg), `${theme.id} stone accentSecondary`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(jewelInk, bg), `${theme.id} stone jewelInk`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(danger, bg), `${theme.id} stone danger`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(warning, bg), `${theme.id} stone warning`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(success, bg), `${theme.id} stone success`).toBeGreaterThanOrEqual(4.5);
-        for (const rHex of rarities) {
-          expect(contrastRatio(rHex, bg), `${theme.id} stone rarity ${rHex}`).toBeGreaterThanOrEqual(4.5);
+  it('meets WCAG AA (>= 4.5:1) for text, accents, status and rarity in every faction × mode', () => {
+    for (const faction of FACTIONS) {
+      for (const mode of MODES) {
+        const v = appVars(faction, mode);
+        const label = `${faction}/${mode}`;
+        for (const bgKey of ['--bg', '--surface', '--surface-2']) {
+          expect(contrastRatio(v['--text'], v[bgKey]), `${label} text on ${bgKey}`).toBeGreaterThanOrEqual(7);
+          expect(contrastRatio(v['--text-muted'], v[bgKey]), `${label} muted on ${bgKey}`).toBeGreaterThanOrEqual(4.5);
+        }
+        expect(contrastRatio(v['--on-accent'], v['--accent']), `${label} on-accent`).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(v['--accent-text'], v['--surface']), `${label} accent-text`).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(v['--accent-text'], v['--accent-soft']), `${label} accent-text on soft`).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(v['--text'], v['--accent-soft']), `${label} text on soft`).toBeGreaterThanOrEqual(7);
+        for (const key of ['--success', '--danger', '--warning', '--heirloom']) {
+          expect(contrastRatio(v[key], v['--surface']), `${label} ${key}`).toBeGreaterThanOrEqual(4.5);
+        }
+        for (const r of ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'heirloom']) {
+          expect(contrastRatio(v[`--rarity-${r}`], v['--surface']), `${label} rarity ${r}`).toBeGreaterThanOrEqual(4.5);
         }
       }
-
-      expect(contrastRatio(textOnAccent, accentPrimary), `${theme.id} stone onAccent/accent`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(textOnAccent, jewelInk), `${theme.id} stone onAccent/jewelInk`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(textOnAccent, danger), `${theme.id} stone onAccent/danger`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(textOnAccent, success), `${theme.id} stone onAccent/success`).toBeGreaterThanOrEqual(4.5);
-      expect(
-        relLuminance(hexToRgb(bgCanvas)),
-        `${theme.id} stone bgCanvas should be lighter than recessed bgSurface`
-      ).toBeGreaterThan(relLuminance(hexToRgb(bgSurface)));
-
-      stonePairs.push({ id: theme.id, bgCanvas, bgSurface, bgElevated, accentSoft });
     }
+  });
 
-    // Validate :root Parchment heirloom ink contrast on every Parchment theme canvas & surface
-    const rootVars = resolveRootVars(css);
-    const parchmentHeirloom = rootVars['--rarity-heirloom'];
-    expect(parchmentHeirloom).toBeTruthy();
+  it('keeps nameplate text readable on every race banner', () => {
     for (const theme of [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY]) {
-      const vars = resolveCssVarsForSelector(css, 'data-theme', theme.id);
-      const bgCanvas = vars['--bg-canvas'];
-      const bgSurface = vars['--bg-surface'];
-      if (bgCanvas) {
-        expect(contrastRatio(parchmentHeirloom, bgCanvas), `${theme.id} parchment heirloom/canvas`).toBeGreaterThanOrEqual(4.5);
-      }
-      if (bgSurface) {
-        expect(contrastRatio(parchmentHeirloom, bgSurface), `${theme.id} parchment heirloom/surface`).toBeGreaterThanOrEqual(4.5);
-      }
+      const v = raceVars(theme.id);
+      expect(contrastRatio(v['--race-on-banner'], v['--race-banner']), theme.id).toBeGreaterThanOrEqual(7);
     }
+  });
 
-    let checkedCombos = 0;
-    for (const pair of stonePairs) {
-      for (const cls of CLASS_ACCENT_REGISTRY) {
-        const stoneClassVars = resolveStoneCssVars(css, 'data-class-accent', cls.id);
-        const classInk = stoneClassVars['--class-ink'];
-        expect(classInk, `Missing Stone --class-ink for ${cls.id}`).toBeTruthy();
+  it('prints on white with black text regardless of theme', () => {
+    const htmlPrint = resolveVars(PRINT_CSS, (sel) => sel === 'html' || sel === 'html[data-mode][data-faction]');
+    expect(htmlPrint['--bg']).toBe('#FFFFFF');
+    expect(htmlPrint['--surface']).toBe('#FFFFFF');
+    expect(htmlPrint['--text']).toBe('#000000');
+    expect(htmlPrint['--accent']).toBe('#000000');
+    const racePrint = resolveVars(PRINT_CSS, (sel) => sel === 'html [data-theme]');
+    expect(racePrint['--race-banner']).toBe('#FFFFFF');
+    expect(racePrint['--race-on-banner']).toBe('#000000');
+  });
 
-        for (const bg of [pair.bgCanvas, pair.bgSurface, pair.bgElevated, pair.accentSoft]) {
-          expect(
-            contrastRatio(classInk, bg),
-            `${pair.id} x ${cls.id} stone classInk contrast`
-          ).toBeGreaterThanOrEqual(4.5);
+  it('keeps hex colours out of components (tokens.css and registry swatches only)', () => {
+    const roots = ['components', 'pages'].map((d) => path.resolve(process.cwd(), 'src', d));
+    const offenders: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.tsx?$/.test(entry.name)) {
+          const src = fs.readFileSync(full, 'utf8');
+          if (/['"`(\s]#[0-9a-fA-F]{6}\b/.test(src)) offenders.push(path.relative(process.cwd(), full));
         }
-        checkedCombos++;
       }
-    }
-    expect(checkedCombos).toBe(24 * 13);
+    };
+    roots.forEach(walk);
+    expect(offenders).toEqual([]);
+  });
+});
 
-    // Surface mode store defaults to 'stone' and toggles cleanly to 'parchment'
-    expect(useUiScaleStore.getState().surfaceMode).toBe('stone');
-    useUiScaleStore.getState().toggleSurfaceMode();
-    expect(useUiScaleStore.getState().surfaceMode).toBe('parchment');
-    useUiScaleStore.getState().setSurfaceMode('stone');
-    expect(useUiScaleStore.getState().surfaceMode).toBe('stone');
+describe('Theme store', () => {
+  it('resolves light / dark / system colour mode', () => {
+    const store = useThemeStore.getState();
+    store.setColorMode('light');
+    expect(useThemeStore.getState()).toMatchObject({ colorMode: 'light', resolvedMode: 'light' });
+    store.setColorMode('dark');
+    expect(useThemeStore.getState()).toMatchObject({ colorMode: 'dark', resolvedMode: 'dark' });
+    store.setColorMode('system');
+    expect(useThemeStore.getState().colorMode).toBe('system');
+    expect(['light', 'dark']).toContain(useThemeStore.getState().resolvedMode);
   });
 
-  it('scopes ThemeGallery containers independently across all 3 layers and renders 3-row ThemePicker', () => {
-    const gallerySrc = fs.readFileSync(
-      path.resolve(process.cwd(), 'src', 'pages', 'ThemeGalleryPage.tsx'),
-      'utf8'
-    );
-    const pickerSrc = fs.readFileSync(
-      path.resolve(process.cwd(), 'src', 'components', 'layout', 'ThemePicker.tsx'),
-      'utf8'
-    );
-
-    // Gallery keeps strictly 17 cards while rendering independent Faction, Sheet/Variant, and Class preview scoping
-    expect(gallerySrc).toContain('THEME_REGISTRY.filter');
-    expect(gallerySrc).not.toContain('THEME_VARIANT_REGISTRY.map');
-    expect(gallerySrc).toContain('FACTION_FRAME_REGISTRY.map');
-    expect(gallerySrc).toContain('data-faction={previewFactionId}');
-    expect(gallerySrc).toContain('getVariantsForParentTheme(theme.id)');
-    expect(gallerySrc).toContain('selectedCardThemeId');
-    expect(gallerySrc).toContain('data-theme={displayTheme.id}');
-    expect(gallerySrc).toContain('data-class-accent={previewClassId}');
-
-    // Picker has 3 rows and conditionally renders Variant row only when parent race has registered variants
-    expect(pickerSrc).toContain('Row 1 · Faction Frame');
-    expect(pickerSrc).toContain('Row 2 · Sheet Theme');
-    expect(pickerSrc).toContain('Row 3 · Class Accent');
-    expect(pickerSrc).toContain('activeVariants.length > 0');
-    expect(getVariantsForParentTheme('race-goblin')).toEqual([]);
-    expect(getVariantsForParentTheme('race-blood_elf').map((v) => v.id)).toEqual([
-      'variant-void_elf',
-      'variant-high_elf',
-    ]);
-    expect(getThemeMeta('variant-dark_iron_dwarf').parentThemeId).toBe('race-dwarf');
-  });
-
-  it('syncs all 3 layers atomically on profile load/edit with backward compatibility for v0.1.0 profiles', () => {
-    // Legacy v0.1.0 profile without factionThemeMode or classAccentMode
-    const legacyChar = makeBaseCharacter({
+  it('syncs faction and nameplate from profiles, and stays compatible with older profiles', () => {
+    // v0.1.0 profile: no faction mode, no class accent
+    const legacy = makeBaseCharacter({
       raceId: 'blood_elf',
       faction: 'horde',
       classes: [{ classId: 'paladin', level: 3 }],
       themePreference: { themeId: 'race-blood_elf', mode: 'auto' },
     });
-    useThemeStore.getState().syncFromCharacter(legacyChar);
+    useThemeStore.getState().syncFromCharacter(legacy);
     expect(useThemeStore.getState().factionThemeId).toBe('horde');
     expect(useThemeStore.getState().factionThemeMode).toBe('auto');
     expect(useThemeStore.getState().themeId).toBe('race-blood_elf');
-    expect(useThemeStore.getState().classAccentId).toBe('paladin');
-    expect(useThemeStore.getState().classAccentMode).toBe('auto');
 
-    // Auto mode picks up subrace / special heritage variant + faction + class automatically
-    const darkIronAuto = makeBaseCharacter({
-      raceId: 'dwarf',
-      subraceId: 'dark_iron_dwarf',
-      faction: 'alliance',
-      classes: [{ classId: 'shaman', level: 5 }],
-    });
-    useThemeStore.getState().syncFromCharacter(darkIronAuto);
-    expect(useThemeStore.getState().factionThemeId).toBe('alliance');
-    expect(useThemeStore.getState().themeId).toBe('variant-dark_iron_dwarf');
-    expect(useThemeStore.getState().classAccentId).toBe('shaman');
-
-    // Manual overrides on all 3 layers persist independently over auto-resolution
-    const manualCombo = makeBaseCharacter({
+    // v1.x profile with retired class-accent fields still loads; the fields are ignored
+    const withClassAccent = makeBaseCharacter({
       raceId: 'human',
       faction: 'alliance',
       classes: [{ classId: 'warrior', level: 5 }],
@@ -609,134 +357,61 @@ describe('Unified 3-Layer Theme Engine (Faction Frame + Sheet Heritage + Class A
         classAccentId: 'mage',
       },
     });
-    useThemeStore.getState().syncFromCharacter(manualCombo);
+    useThemeStore.getState().syncFromCharacter(withClassAccent);
     expect(useThemeStore.getState().factionThemeId).toBe('neutral');
     expect(useThemeStore.getState().factionThemeMode).toBe('manual');
     expect(useThemeStore.getState().themeId).toBe('race-night_elf');
     expect(useThemeStore.getState().mode).toBe('manual');
-    expect(useThemeStore.getState().classAccentId).toBe('mage');
-    expect(useThemeStore.getState().classAccentMode).toBe('manual');
+    expect(useThemeStore.getState()).not.toHaveProperty('classAccentId');
 
-    // Legacy saved profile with deprecated Layer-2 faction theme ('alliance'/'horde') safely falls back to auto racial theme
-    const legacyFactionLayer2 = makeBaseCharacter({
+    // Retired faction "sheet theme" ids fall back to the race nameplate
+    const legacyFactionTheme = makeBaseCharacter({
       raceId: 'human',
       faction: 'alliance',
       classes: [{ classId: 'paladin', level: 4 }],
       themePreference: { themeId: 'alliance', mode: 'manual' },
     });
-    useThemeStore.getState().syncFromCharacter(legacyFactionLayer2);
-    expect(useThemeStore.getState().factionThemeId).toBe('alliance');
+    useThemeStore.getState().syncFromCharacter(legacyFactionTheme);
     expect(useThemeStore.getState().mode).toBe('auto');
     expect(useThemeStore.getState().themeId).toBe('race-human');
+  });
 
-    // Live edit to faction/race/class updates auto layers immediately while keeping manual layers locked
-    const liveChar = makeBaseCharacter({
-      raceId: 'human',
-      faction: 'alliance',
-      classes: [{ classId: 'warrior', level: 3 }],
-      themePreference: {
-        factionThemeMode: 'auto',
-        factionThemeId: 'alliance',
-        themeId: 'race-human',
-        mode: 'auto',
-        classAccentMode: 'auto',
-        classAccentId: 'warrior',
-      },
-    });
-    useProfileStore.setState({ activeCharacter: liveChar, activeProfileId: liveChar.id });
-    useThemeStore.getState().syncFromCharacter(liveChar);
-
-    useProfileStore.getState().updateActiveCharacter((prev) => ({
-      ...prev,
-      faction: 'horde',
-      raceId: 'troll',
-      subraceId: 'zandalari_troll',
-      classes: [{ classId: 'druid', level: 3 }],
-    }));
-    expect(useThemeStore.getState().factionThemeId).toBe('horde');
-    expect(useThemeStore.getState().themeId).toBe('variant-zandalari_troll');
-    expect(useThemeStore.getState().classAccentId).toBe('druid');
-
-    // Live faction swap on an active Blood Elf toggles race-blood_elf <-> variant-high_elf + Layer 1 frame
-    const belfChar = makeBaseCharacter({
+  it('follows live identity edits while auto, and keeps manual choices', () => {
+    const belf = makeBaseCharacter({
       raceId: 'blood_elf',
       subraceId: 'silvermoon_blood_elf',
       faction: 'horde',
       classes: [{ classId: 'paladin', level: 5 }],
-      themePreference: {
-        factionThemeMode: 'auto',
-        factionThemeId: 'horde',
-        themeId: 'race-blood_elf',
-        mode: 'auto',
-        classAccentMode: 'auto',
-        classAccentId: 'paladin',
-      },
+      themePreference: { factionThemeMode: 'auto', factionThemeId: 'horde', themeId: 'race-blood_elf', mode: 'auto' },
     });
-    useProfileStore.setState({ activeCharacter: belfChar, activeProfileId: belfChar.id });
-    useThemeStore.getState().syncFromCharacter(belfChar);
-    expect(useThemeStore.getState().factionThemeId).toBe('horde');
-    expect(useThemeStore.getState().themeId).toBe('race-blood_elf');
+    useProfileStore.setState({ activeCharacter: belf, activeProfileId: belf.id });
+    useThemeStore.getState().syncFromCharacter(belf);
 
     useProfileStore.getState().updateActiveCharacter((prev) => ({ ...prev, faction: 'alliance' }));
     expect(useThemeStore.getState().factionThemeId).toBe('alliance');
     expect(useThemeStore.getState().themeId).toBe('variant-high_elf');
     expect(useProfileStore.getState().activeCharacter?.themePreference?.themeId).toBe('variant-high_elf');
 
-    useProfileStore.getState().updateActiveCharacter((prev) => ({ ...prev, faction: 'horde' }));
+    useProfileStore.getState().updateActiveCharacter((prev) => ({
+      ...prev,
+      faction: 'horde',
+      raceId: 'troll',
+      subraceId: 'zandalari_troll',
+    }));
     expect(useThemeStore.getState().factionThemeId).toBe('horde');
-    expect(useThemeStore.getState().themeId).toBe('race-blood_elf');
-    expect(useProfileStore.getState().activeCharacter?.themePreference?.themeId).toBe('race-blood_elf');
-
-    // Race-only (class accent off)
-    const raceOnly = makeBaseCharacter({
-      raceId: 'night_elf',
-      faction: 'alliance',
-      classes: [{ classId: 'druid', level: 4 }],
-      themePreference: {
-        themeId: 'race-night_elf',
-        mode: 'auto',
-        classAccentMode: 'none',
-        classAccentId: 'none',
-      },
-    });
-    useThemeStore.getState().syncFromCharacter(raceOnly);
-    expect(useThemeStore.getState().factionThemeId).toBe('alliance');
-    expect(useThemeStore.getState().themeId).toBe('race-night_elf');
-    expect(useThemeStore.getState().classAccentId).toBe('none');
-    expect(useThemeStore.getState().classAccentMode).toBe('none');
+    expect(useThemeStore.getState().themeId).toBe('variant-zandalari_troll');
   });
 
-  it('passes WCAG AA/AAA contrast on WoW buttons, disabled controls, and selected bg-banner card text/subtext across all 24 themes', () => {
-    const tokensCss = fs.readFileSync(path.resolve(process.cwd(), 'src', 'themes', 'tokens.css'), 'utf8');
-    const indexCss = readAllStylesCss();
-    const rootVars = resolveRootVars(tokensCss);
-
-    // Solid opaque WoW buttons (primary, secondary, dark-gold) & disabled state
-    expect(contrastRatio(rootVars['--wow-btn-primary-text'], rootVars['--wow-btn-primary-bg'])).toBeGreaterThanOrEqual(7.0);
-    expect(contrastRatio(rootVars['--wow-btn-primary-text'], rootVars['--wow-btn-primary-bg-end'])).toBeGreaterThanOrEqual(7.0);
-    expect(contrastRatio(rootVars['--wow-btn-secondary-text'], rootVars['--wow-btn-secondary-bg'])).toBeGreaterThanOrEqual(7.0);
-    expect(contrastRatio(rootVars['--wow-btn-secondary-text'], rootVars['--wow-btn-secondary-bg-end'])).toBeGreaterThanOrEqual(7.0);
-    expect(contrastRatio(rootVars['--wow-btn-dark-gold-text'], rootVars['--wow-btn-dark-gold-bg'])).toBeGreaterThanOrEqual(7.0);
-    expect(contrastRatio(rootVars['--wow-btn-dark-gold-text'], rootVars['--wow-btn-dark-gold-bg-end'])).toBeGreaterThanOrEqual(7.0);
-    expect(contrastRatio(rootVars['--wow-btn-disabled-text'], rootVars['--wow-btn-disabled-bg'])).toBeGreaterThanOrEqual(4.5);
-
-    // Ensure index.css enforces solid opaque fills (no transparent background override on buttons) and non-faded disabled state
-    expect(indexCss).toContain('--color-banner-muted: var(--banner-text-muted);');
-    expect(indexCss).toContain('--color-rarity-heirloom: var(--rarity-heirloom);');
-    expect(indexCss).toContain('background-color: var(--wow-btn-primary-bg) !important;');
-    expect(indexCss).toContain('background-color: var(--wow-btn-secondary-bg) !important;');
-    expect(indexCss).toContain('background-color: var(--wow-btn-disabled-bg) !important;');
-    expect(indexCss).toContain('opacity: 1 !important;');
-
-    // Selected bg-banner card primary text & secondary subline (--banner-text & --banner-text-muted)
-    const bannerMuted = rootVars['--banner-text-muted'];
-    expect(bannerMuted).toBeTruthy();
-    for (const theme of [...THEME_REGISTRY, ...THEME_VARIANT_REGISTRY]) {
-      const vars = resolveCssVarsForSelector(tokensCss, 'data-theme', theme.id);
-      const bannerBg = vars['--banner-bg'];
-      const bannerText = vars['--banner-text'];
-      expect(contrastRatio(bannerText, bannerBg), `${theme.id} selected bg-banner primary text`).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(bannerMuted, bannerBg), `${theme.id} selected bg-banner subtext`).toBeGreaterThanOrEqual(4.5);
-    }
+  it('has retired the theme gallery, class accents and stone/parchment surfaces', () => {
+    expect(fs.existsSync(path.resolve(process.cwd(), 'src', 'pages', 'ThemeGalleryPage.tsx'))).toBe(false);
+    const picker = fs.readFileSync(path.resolve(process.cwd(), 'src', 'components', 'layout', 'ThemePicker.tsx'), 'utf8');
+    expect(picker).toContain('setColorMode');
+    expect(picker).not.toMatch(/classAccent/);
+    const styles = fs
+      .readdirSync(path.resolve(process.cwd(), 'src', 'styles'))
+      .map((f) => fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', f), 'utf8'))
+      .join('\n');
+    expect(styles).not.toContain('data-surface');
+    expect(styles).not.toContain('border-image');
   });
 });

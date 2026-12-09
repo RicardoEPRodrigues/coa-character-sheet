@@ -5,7 +5,6 @@ import { useInspectorStore } from './store/useInspectorStore.js';
 import { useHomebrewStore } from './store/useHomebrewStore.js';
 import { TopBar } from './components/layout/TopBar.js';
 import { ProfileHub } from './pages/ProfileHubPage.js';
-import { ThemeGallery } from './pages/ThemeGalleryPage.js';
 import { CharacterBuilderWizard } from './components/wizard/CharacterBuilderWizard.js';
 import { LevelUpWizard } from './components/wizard/LevelUpWizard.js';
 import { CharacterSheetShell } from './pages/sheet/CharacterSheetPage.js';
@@ -95,12 +94,12 @@ export function App() {
   ]);
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-desk text-ink">
-      <TopBar onOpenCreate={() => setWizardOpen(true)} />
+    <div className="app-shell flex h-screen flex-col overflow-hidden bg-desk text-ink">
+      <TopBar />
 
       <main className="print-container desk-vignette flex-1 overflow-y-auto">
         {(error || hbError || statusMessage) && (
-          <div className="no-print mx-auto mt-3 flex w-[min(96%,1680px)] max-w-[1680px] items-center justify-between rounded border border-chrome-border bg-chrome px-4 py-1.5 text-xs text-chrome-ink">
+          <div className="no-print mx-auto mt-3 flex w-[min(96%,1680px)] max-w-[1680px] items-center justify-between rounded-md border border-border bg-surface px-4 py-2 text-xs text-chrome-ink">
             <span className={error || hbError ? 'font-semibold text-danger' : 'text-chrome-ink'}>
               {error ?? hbError ?? statusMessage}
             </span>
@@ -111,6 +110,7 @@ export function App() {
                 clearHbError();
               }}
               className="text-chrome-muted hover:text-chrome-ink"
+              aria-label="Dismiss"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -123,8 +123,6 @@ export function App() {
           </div>
         ) : activeView === 'character' && activeCharacter ? (
           <CharacterSheetShell />
-        ) : activeView === 'gallery' ? (
-          <ThemeGallery />
         ) : (
           <ProfileHub onOpenCreate={() => setWizardOpen(true)} />
         )}

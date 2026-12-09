@@ -21,12 +21,13 @@ import { getClassCrestRelPath, getSpecIconRelPath } from '../../themes/assetReso
 import { useInspectorStore } from '../../store/useInspectorStore.js';
 import { useProfileStore } from '../../store/useProfileStore.js';
 import { formatSigned, rollDie } from '../shared/sheetUtils.js';
+import { WizardStepper } from './WizardStepper.js';
 
 const WIZARD_STEPS = [
   '1. Class & Hit Points',
   '2. Features & Scaling',
   '3. Milestone Choices',
-  '4. Summary Diff',
+  '4. Summary',
 ] as const;
 
 export function LevelUpWizard() {
@@ -209,11 +210,11 @@ export function LevelUpWizard() {
   };
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-      <div className="sheet-paper modal-faction-frame flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl">
+    <div data-hoa-modal="true" className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="modal-faction-frame flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl">
         {/* Top Modal Header */}
-        <div className="flex items-center justify-between border-b border-faction-trim/60 bg-chrome px-5 py-3 text-chrome-ink">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between border-b border-border-subtle px-5 py-3 text-ink">
+          <div className="flex items-center gap-3">
             <CrestImage
               relPath={getClassCrestRelPath(clsDef.id)}
               fallbackKey={clsDef.id === 'evoker' ? 'evoker' : 'default'}
@@ -221,34 +222,21 @@ export function LevelUpWizard() {
               className="h-7 w-7 object-contain"
             />
             <div>
-              <h3 className="font-sheet-serif text-sm font-bold uppercase tracking-wider text-faction-secondary">
-                Guided Level-Up · {activeCharacter.name} (Lv.{before.totalLevel} → Lv.{diff.newLevel})
+              <h3 className="font-display text-lg font-bold tracking-wide text-ink">
+                Level up · {activeCharacter.name}
               </h3>
-              <p className="text-[11px] text-chrome-muted">
-                Powered by 5e progression tables, subclasses, ASIs, talents &amp; resource scaling
+              <p className="text-xs text-ink-muted">
+                Level {before.totalLevel} → {diff.newLevel}
               </p>
             </div>
           </div>
-          <button type="button" onClick={closeLevelUp} className="rounded p-1 text-chrome-muted hover:text-chrome-ink">
+          <button type="button" onClick={closeLevelUp} aria-label="Close" className="rounded-md p-1.5 text-ink-muted hover:bg-elevated hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Stepper */}
-        <div className="flex flex-wrap gap-1 border-b border-border-subtle bg-elevated px-5 py-2">
-          {WIZARD_STEPS.map((label, idx) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => setStep(idx)}
-              className={`rounded px-2.5 py-1 text-xs font-bold transition ${
-                step === idx ? 'bg-accent text-on-accent' : 'bg-surface text-ink-secondary hover:text-ink'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <WizardStepper steps={WIZARD_STEPS} current={step} onSelect={setStep} />
 
         {/* Body */}
         <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs">
@@ -778,25 +766,25 @@ export function LevelUpWizard() {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-border-subtle bg-elevated px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border-subtle px-5 py-3">
           <button
             type="button"
             disabled={step === 0}
             onClick={() => setStep((s) => Math.max(0, s - 1))}
-            className="wow-btn-secondary inline-flex items-center gap-1 rounded text-xs font-bold"
+            className="wow-btn-secondary text-sm"
           >
-            <ChevronLeft className="h-4 w-4" /> Previous
+            <ChevronLeft className="h-4 w-4" /> Back
           </button>
 
-          <span className="text-[11px] font-semibold text-ink-muted">
-            Safe Undo Snapshot recorded in profile history
+          <span className="hidden text-xs text-ink-muted md:block">
+            You can undo this from the sheet menu (Revert last level).
           </span>
 
           {step < WIZARD_STEPS.length - 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => Math.min(WIZARD_STEPS.length - 1, s + 1))}
-              className="wow-btn-primary inline-flex items-center gap-1 rounded text-xs font-bold"
+              className="wow-btn-primary text-sm"
             >
               Next <ChevronRight className="h-4 w-4" />
             </button>
@@ -804,9 +792,9 @@ export function LevelUpWizard() {
             <button
               type="button"
               onClick={() => void handleConfirm()}
-              className="wow-btn-primary inline-flex items-center gap-1.5 rounded text-xs font-bold"
+              className="wow-btn-primary text-sm"
             >
-              <ArrowUpCircle className="h-4 w-4" /> Confirm Level Up
+              <ArrowUpCircle className="h-4 w-4" /> Confirm level up
             </button>
           )}
         </div>

@@ -19,7 +19,7 @@ export function FallbackEmblem({
           fill="currentColor"
           opacity="0.88"
         />
-        <circle cx="32" cy="27" r="3.5" fill="var(--bg-surface)" />
+        <circle cx="32" cy="27" r="3.5" fill="var(--surface)" />
       </svg>
     );
   }

@@ -18,6 +18,8 @@
     "verify:build": "node scripts/verify_build.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

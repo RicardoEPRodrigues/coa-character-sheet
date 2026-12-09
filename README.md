@@ -15,11 +15,11 @@ A modular, local-first interactive character builder and play sheet for **Champi
   - **Page 2 (`Gear`)**: Equipment, encumbrance, `CP`/`SP`/`GP` coinage, and custom/standard items.
   - **Page 3 (`Powers`)**: Class features, racial traits, feats, spells, and spell slots/casting stats.
   - **Page 4 (`Bio`)**: Portrait, backstory, personality, allies/organizations, and companions.
-  - **All Pages & Print Support**: View all four pages together and print cleanly via `Ctrl+P` / `Cmd+P`.
+  - **All Pages & Print Support**: View all four pages together and print via `Ctrl+P` / `Cmd+P`. Print always uses a white page with black text, whatever the screen theme.
 - **WoW Heirloom System**: First-class `heirloom` rarity (`#00CCFF` sky-blue accents), circular Spirit Points (`SP`) tracking, evolving upgrades with independent Short/Long/Dawn Rest usage pips, auto-computed Weapon Mastery DC, fixed or hero-scaled granted spells, custom artwork compression, and an interactive Front/Back flip modal (`HeirloomCardModal`).
-- **3-Layer Warcraft Theme Engine**: Independently combines **Faction Frame** (3 frames), **Sheet Heritage** (17 base/race themes + 7 subrace/heritage variants), and **Class Accent** (13 classes + `none`), paired with **WoW Stone** and **Parchment** surface modes—enforcing WCAG AA/AAA (`>= 4.5:1`) text contrast across all combinations.
+- **Themes**: A **Light**, **Dark** or **System** colour mode (per device), combined with a **Neutral**, **Alliance** or **Horde** palette (per hero, automatic from the hero's faction or chosen by hand). Race colours (17 races plus 7 subrace/heritage variants) decorate only the hero's nameplate. Every combination meets WCAG AA (`>= 4.5:1`) text contrast. Typography uses Cinzel and Inter, bundled for offline use.
 - **Compendium & Homebrew Support**: Instant `Ctrl+K` / `Cmd+K` fuzzy search across spells, items, talents, races, classes, backgrounds, conditions, and companions, plus custom item/spell/feature creation.
-- **Portable Backups**: One-click `Save Backup` and `Load Backup` (`.json`) in the top bar for saving or sharing full character rosters.
+- **Portable Backups**: **Import hero** / **Import bundle** on the main menu, **Export bundle** in its footer, and **Export hero** in the sheet's ☰ menu (`.json`).
 
 ---
 
@@ -39,8 +39,7 @@ A modular, local-first interactive character builder and play sheet for **Champi
     ├── main.tsx                # React root bootstrap
     ├── App.tsx                 # Top-level view shell, global shortcuts, wizards & drawers
     ├── pages/                  # Page-level views
-    │   ├── ProfileHubPage.tsx  # Character roster, starter templates & backup hub
-    │   ├── ThemeGalleryPage.tsx# 3-layer theme preview gallery
+    │   ├── ProfileHubPage.tsx  # Main menu: hero cards, import/export, starter heroes
     │   └── sheet/              # 4-page character sheet shell & page views
     │       ├── CharacterSheetPage.tsx
     │       ├── SheetPageCore.tsx
@@ -50,16 +49,16 @@ A modular, local-first interactive character builder and play sheet for **Champi
     ├── components/             # Reusable UI components
     │   ├── compendium/         # Compendium modal, rule tooltips & inspector drawer
     │   ├── homebrew/           # Custom item/power modals & Heirloom flip card
-    │   ├── layout/             # Top bar & 3-row ThemePicker
+    │   ├── layout/             # Top bar (tabs, Compendium, Theme, ☰ menu) & ThemePicker
     │   ├── shared/             # Error boundary & sheet utilities
     │   ├── sheet/              # Sheet header, core columns, ornaments, modals & popovers
     │   └── wizard/             # Character creation & level-up wizards
     ├── styles/                 # Modular CSS imported by src/styles/index.css
     │   ├── index.css           # Master stylesheet entry point
-    │   ├── fonts.css           # Warcraft @font-face rules & typography helpers
+    │   ├── fonts.css           # Typography helpers (Cinzel + Inter come from @fontsource)
     │   ├── theme-map.css       # Tailwind v4 @theme inline token mappings
     │   ├── base.css            # Base body, scrollbar, select & pulse animations
-    │   ├── surfaces.css        # Desk vignette, Stone/Parchment & 9-slice frames
+    │   ├── surfaces.css        # Cards, dialogs & the race nameplate
     │   ├── wow-controls.css    # WoW buttons, tabs, bars, plaques & money frames
     │   ├── sheet-layout.css    # Container-query responsive grids & ornaments
     │   └── print.css           # Print stylesheet overrides
@@ -127,11 +126,11 @@ npm run verify:build    # Serve dist/ over local HTTP and run headless Chromium 
 
 ### Using the Sheet
 
-1. **Create or Load a Hero**: Use **New Hero** in the top bar (or Profile Hub) to step through the creation wizard, load a starter profile, or import a saved `.json` file via **Load Backup**.
-2. **Navigate Sheet Pages**: Switch between `PAGE 1: CORE`, `PAGE 2: GEAR`, `PAGE 3: POWERS`, `PAGE 4: BIO`, or `ALL PAGES` from the top bar.
-3. **Customize Theme & Surface**: Open **Tools** or the **Theme Gallery** to toggle between **WoW Stone** and **Parchment** surfaces or override Faction Frame, Sheet Heritage, and Class Accent layers.
-4. **Search Rules & Print**: Press `Ctrl+K` (`Cmd+K`) anytime to search the Compendium, and `Ctrl+P` (`Cmd+P`) to print your character sheet.
-5. **Back Up Your Roster**: Click **Save Backup** in the top bar to export your profiles and custom homebrew to a `.json` file.
+1. **Create or Load a Hero**: On the main menu, use **New hero** to step through the five-step builder, load the demo heroes, or bring in a saved `.json` with **Import hero** (one hero) or **Import bundle** (a full backup).
+2. **Navigate Sheet Pages**: Switch between **Core**, **Gear**, **Powers**, **Bio** or **All pages** from the top bar. Use **Level up** next to the level in the hero's nameplate.
+3. **Choose a Theme**: The palette button in the top bar sets Light / Dark / System mode, the faction palette, and the nameplate's race colours.
+4. **Search Rules & Print**: Press `Ctrl+K` (`Cmd+K`) or click **Compendium** to search the rules, and use the ☰ menu (or `Ctrl+P` / `Cmd+P`) to print.
+5. **Back Up Your Roster**: Click **Export bundle** at the bottom of the main menu to save every hero and the homebrew library to one `.json` file. The **Homebrew** menu on the main menu imports, exports and manages the Campaign Homebrew Library.
 
 ---
 
@@ -214,7 +213,7 @@ npm test
 
 ### Running `verify:build` on Linux/macOS
 
-`verify_build.mjs` searches only standard Windows install paths for Chrome or Edge. On other platforms, set `HOA_BROWSER_PATH` to a Chromium-based browser:
+`verify_build.mjs` looks for Chrome or Edge in standard Windows paths and for `google-chrome` / `chromium` in `/usr/bin`. If yours is elsewhere, set `HOA_BROWSER_PATH` to a Chromium-based browser:
 
 ```bash
 npm run build

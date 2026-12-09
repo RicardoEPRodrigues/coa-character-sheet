@@ -16,6 +16,8 @@ import { WizardStepClass, type WizardClassState } from './WizardStepClass.js';
 import { WizardStepAbilities } from './WizardStepAbilities.js';
 import { buildStarterKitForClass, WizardStepDetails, type WizardDetailsState } from './WizardStepDetails.js';
 import { WizardStepSummary } from './WizardStepSummary.js';
+import { WizardStepper } from './WizardStepper.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 const STEPS = [
   '1. Identity & Race',
@@ -29,6 +31,7 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
   const createFullCharacter = useProfileStore((s) => s.createFullCharacter);
 
   const [step, setStep] = useState(0);
+  const resolvedMode = useThemeStore((s) => s.resolvedMode);
   const [identity, setIdentity] = useState<WizardIdentityState>({
     name: '',
     playerName: 'Adventurer',
@@ -182,8 +185,6 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
         factionThemeId: getAutoFactionFrameForCharacter({ faction: identity.faction }),
         themeId: activeThemeId,
         mode: activeThemeMode,
-        classAccentMode: 'auto',
-        classAccentId: classState.classId,
       },
       classes: [
         {
@@ -279,22 +280,18 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
   };
 
   return (
-    <div data-hoa-modal="true" className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+    <div data-hoa-modal="true" className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
       <div
         data-faction={identity.faction}
+        data-mode={resolvedMode}
         data-theme={activeThemeId}
-        data-class-accent={classState.classId}
-        className="sheet-paper modal-faction-frame flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl"
+        className="modal-faction-frame flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl"
       >
         {/* Top Modal Header */}
-        <div className="flex items-center justify-between border-b border-faction-trim/60 bg-chrome px-5 py-3 text-chrome-ink">
+        <div className="flex items-center justify-between border-b border-border-subtle px-5 py-3 text-ink">
           <div>
-            <h3 className="font-sheet-serif text-base font-bold uppercase tracking-wider text-faction-secondary">
-              Guided Character Builder · Champions of Azeroth
-            </h3>
-            <p className="text-[11px] text-chrome-muted">
-              Step-by-step 5e creation powered by extracted handbook rules
-            </p>
+            <h3 className="font-display text-lg font-bold tracking-wide text-ink">New hero</h3>
+            <p className="text-xs text-ink-muted">Five steps: identity, class, abilities, gear, then a final review.</p>
           </div>
           <button
             type="button"
@@ -305,25 +302,8 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
           </button>
         </div>
 
-        {/* Stepper Bar */}
-        <div className="flex flex-wrap gap-1 border-b border-border-subtle bg-elevated px-5 py-2">
-          {STEPS.map((label, idx) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => setStep(idx)}
-              className={`rounded border px-2.5 py-1 text-xs font-bold transition ${
-                step === idx
-                  ? 'border-ornament bg-banner text-banner-ink shadow-xs'
-                  : idx < step
-                    ? 'border-border-strong bg-surface text-ink'
-                    : 'border-transparent text-ink-muted hover:text-ink'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {/* Stepper */}
+        <WizardStepper steps={STEPS} current={step} onSelect={setStep} />
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5">
@@ -392,35 +372,35 @@ export function CharacterBuilderWizard({ open, onClose }: { open: boolean; onClo
         </div>
 
         {/* Footer Nav */}
-        <div className="flex items-center justify-between border-t border-border-subtle bg-elevated px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border-subtle px-5 py-3">
           <button
             type="button"
             disabled={step === 0}
             onClick={() => setStep((s) => Math.max(0, s - 1))}
-            className="wow-btn-secondary inline-flex items-center gap-1 rounded text-xs font-bold"
+            className="wow-btn-secondary text-sm"
           >
-            <ChevronLeft className="h-4 w-4" /> Previous
+            <ChevronLeft className="h-4 w-4" /> Back
           </button>
 
-          <div className="text-xs font-medium text-ink-muted">
-            {STEPS[step]} ({ABILITIES.map((a) => `${a.toUpperCase()}:${baseAbilities[a] + (previewRacialBonuses[a] ?? 0)}`).join(' · ')})
+          <div className="hidden truncate text-xs text-ink-muted md:block">
+            Step {step + 1} of {STEPS.length} · ({ABILITIES.map((a) => `${a.toUpperCase()}:${baseAbilities[a] + (previewRacialBonuses[a] ?? 0)}`).join(' · ')})
           </div>
 
           {step < STEPS.length - 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
-              className="wow-btn-primary inline-flex items-center gap-1 text-xs font-bold"
+              className="wow-btn-primary text-sm"
             >
-              Next Step <ChevronRight className="h-4 w-4" />
+              Next <ChevronRight className="h-4 w-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={() => void handleFinish()}
-              className="wow-btn-primary inline-flex items-center gap-1.5 text-xs font-bold"
+              className="wow-btn-primary text-sm"
             >
-              <Sparkles className="h-4 w-4" /> Create Champion
+              <Sparkles className="h-4 w-4" /> Create hero
             </button>
           )}
         </div>

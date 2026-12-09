@@ -8,7 +8,7 @@ import { CrestImage } from '../../themes/FallbackEmblems.js';
 import { ALLY_SYMBOL_GALLERY, getRaceCrestRelPath } from '../../themes/assetResolver.js';
 import { formatSigned } from '../../components/shared/sheetUtils.js';
 import { RuleTrigger } from '../../components/compendium/RuleTooltip.js';
-import { BannerCornerFiligree, GrimoireSectionHeader, SheetPaperFrame, WowBannerFiligree, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
+import {GrimoireSectionHeader, PageNameplate, SheetPaperFrame, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
 
 const ROLE_TAG_PRESETS = ['Ally', 'Organization', 'Guild', 'Order', 'Contact', 'Patron', 'Rival'] as const;
 
@@ -363,19 +363,12 @@ export function SheetPageBio({
     >
       {/* Header Strip */}
       <div className="sheet-header-grid">
-        <div className="relative flex flex-col justify-center overflow-hidden rounded-lg border-2 border-ornament bg-banner px-4 py-3 text-banner-ink shadow-md">
-          <BannerCornerFiligree />
-          <WowBannerFiligree />
-          <div className="relative z-10 rounded border border-ornament/60 px-3 py-2">
-            <div className="wow-text-shadow flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-banner-ink/90">
-              <span className="inline-block h-2 w-2 rounded-full bg-jewel ring-1 ring-ornament" />
-              <span>PAGE 4 · BIO, ORGANIZATIONS &amp; COMPANIONS</span>
-            </div>
-            <div className="font-sheet-serif wow-text-shadow mt-0.5 text-2xl font-bold uppercase tracking-wide">
-              {character.name || 'CHARACTER NAME'}
-            </div>
-          </div>
-        </div>
+        <PageNameplate
+          name={character.name || 'Character name'}
+          pageLabel="Page 4 · Bio &amp; companions"
+          crestRelPath={raceCrest}
+          fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
+        />
 
         {/* 6 Appearance Metadata Fields */}
         <div className="sheet-card rounded-lg p-3.5">

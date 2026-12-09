@@ -36,6 +36,11 @@ function findBrowserExecutable() {
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   ].filter(Boolean);
   for (const p of candidates) {
     if (fs.existsSync(p)) return p;
@@ -304,7 +309,15 @@ try {
       Array.from(root.querySelectorAll('button')).find((b) =>
         b.textContent && b.textContent.replace(/\\s+/g, ' ').trim().includes(text)
       );
+    const findBtnExact = (text, root = document) =>
+      Array.from(root.querySelectorAll('button')).find((b) =>
+        b.textContent && b.textContent.replace(/\\s+/g, ' ').trim() === text
+      );
     const parseRgb = (str) => {
+      const c = String(str).match(/color\\(srgb\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)(?:\\s*\\/\\s*([\\d.]+))?\\)/);
+      if (c) {
+        return { r: Number(c[1]) * 255, g: Number(c[2]) * 255, b: Number(c[3]) * 255, a: c[4] === undefined ? 1 : Number(c[4]) };
+      }
       const m = String(str).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
       if (!m) return null;
       return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
@@ -354,61 +367,60 @@ try {
     };
 
     // 1. Wait for app mount + verify protocol is http:
-    await waitFor(() => document.body.innerText.includes('CHAMPIONS OF AZEROTH'), 'App mount');
+    await waitFor(() => /heroes of azeroth/i.test(document.body.innerText), 'App mount');
     if (window.location.protocol !== 'http:') {
       throw new Error('Expected http: protocol, got ' + window.location.protocol);
     }
 
-    // 2. Check TopBar Save Backup & Load Backup contrast + switch to Parchment mode
-    const saveBackupBtn = findBtn('Save Backup');
-    const loadBackupBtn = findBtn('Load Backup');
-    if (!saveBackupBtn || !loadBackupBtn) throw new Error('Missing Save Backup / Load Backup buttons in TopBar');
-    const saveBackupContrast = measureContrast(saveBackupBtn, 'TopBar Save Backup');
-    if (saveBackupContrast.ratio < 4.5) throw new Error('Save Backup low contrast: ' + JSON.stringify(saveBackupContrast));
+    // 2. Main menu: Import bundle contrast, then switch to Light mode via the Theme popover
+    const importBundleBtn = await waitFor(() => findBtn('Import bundle'), 'Main menu');
+    const exportBundleBtn = findBtn('Export bundle');
+    if (!importBundleBtn || !exportBundleBtn) throw new Error('Missing Import bundle / Export bundle on the main menu');
+    const saveBackupContrast = measureContrast(importBundleBtn, 'Main menu Import bundle');
+    if (saveBackupContrast.ratio < 4.5) throw new Error('Import bundle low contrast: ' + JSON.stringify(saveBackupContrast));
 
-    findBtn('Tools').click();
+    document.querySelector('button[aria-label="Theme"]').click();
     await wait(100);
-    const parchmentBtn = await waitFor(() => document.querySelector('button[aria-label="Parchment surface"]'), 'Parchment toggle');
-    parchmentBtn.click();
-    await waitFor(() => document.documentElement.getAttribute('data-surface') === 'parchment', 'Parchment mode active');
+    const lightBtn = await waitFor(() => findBtnExact('Light'), 'Light mode option');
+    lightBtn.click();
+    await waitFor(() => document.documentElement.getAttribute('data-mode') === 'light', 'Light mode active');
     document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
     await wait(80);
 
-    // 3. Open New Hero Wizard in Parchment mode & measure contrast of < Previous, Next Step >, Human card, Warrior card
-    findBtn('New Hero').click();
+    // 3. New hero wizard in Light mode: contrast of Back (disabled), Next, Human card, Warrior card
+    findBtnExact('New hero').click();
     const nameInput = await waitFor(() => document.querySelector('input[placeholder*="Thalorien"]'), 'Wizard name input');
     setInputVal(nameInput, 'Uther Lightbringer');
 
-    const prevDisabledBtn = findBtn('Previous');
-    const nextBtn = findBtn('Next Step');
+    const prevDisabledBtn = findBtnExact('Back');
+    const nextBtn = findBtnExact('Next');
     const humanBtn = findBtn('Human');
     if (!prevDisabledBtn || !nextBtn || !humanBtn) throw new Error('Missing Wizard Step 1 controls');
-    if (!prevDisabledBtn.disabled) throw new Error('Expected Previous button disabled on Step 1');
+    if (!prevDisabledBtn.disabled) throw new Error('Expected Back button disabled on Step 1');
 
-    const prevDisabledContrast = measureContrast(prevDisabledBtn, 'Wizard Previous (disabled)');
-    const nextContrast = measureContrast(nextBtn, 'Wizard Next Step');
+    const prevDisabledContrast = measureContrast(prevDisabledBtn, 'Wizard Back (disabled)');
+    const nextContrast = measureContrast(nextBtn, 'Wizard Next');
     const humanTitle = humanBtn.querySelector('div.font-bold');
     const humanSub = humanBtn.querySelectorAll('div')[2];
     const humanTitleContrast = measureContrast(humanTitle, 'Wizard Human Card Title');
     const humanSubContrast = measureContrast(humanSub, 'Wizard Human Card Subtext');
 
-    if (prevDisabledContrast.ratio < 4.5) throw new Error('Disabled Previous contrast < 4.5: ' + JSON.stringify(prevDisabledContrast));
-    if (nextContrast.ratio < 7.0) throw new Error('Next Step contrast < 7.0: ' + JSON.stringify(nextContrast));
+    if (prevDisabledContrast.ratio < 4.5) throw new Error('Disabled Back contrast < 4.5: ' + JSON.stringify(prevDisabledContrast));
+    if (nextContrast.ratio < 7.0) throw new Error('Next contrast < 7.0: ' + JSON.stringify(nextContrast));
     if (humanTitleContrast.ratio < 4.5) throw new Error('Human title contrast < 4.5: ' + JSON.stringify(humanTitleContrast));
     if (humanSubContrast.ratio < 4.5) throw new Error('Human subtext contrast < 4.5: ' + JSON.stringify(humanSubContrast));
 
-    // Verify 9-slice gold border-image URL resolved from dist/images/
+    // The builder previews the chosen faction palette on its own panel
     const wizardModal = document.querySelector('.modal-faction-frame');
-    const borderImg = getComputedStyle(wizardModal, '::before').borderImageSource;
-    if (!borderImg || !borderImg.includes('wow-border-gold-9slice.png')) {
-      throw new Error('Expected 9-slice border-image wow-border-gold-9slice.png, got: ' + borderImg);
+    if (wizardModal.getAttribute('data-faction') !== 'alliance' || wizardModal.getAttribute('data-mode') !== 'light') {
+      throw new Error('Expected builder to preview alliance/light, got ' + wizardModal.getAttribute('data-faction') + '/' + wizardModal.getAttribute('data-mode'));
     }
 
     nextBtn.click();
     await wait(80);
-    const prevEnabledBtn = findBtn('Previous');
-    const prevEnabledContrast = measureContrast(prevEnabledBtn, 'Wizard Previous (enabled)');
-    if (prevEnabledContrast.ratio < 7.0) throw new Error('Enabled Previous contrast < 7.0: ' + JSON.stringify(prevEnabledContrast));
+    const prevEnabledBtn = findBtnExact('Back');
+    const prevEnabledContrast = measureContrast(prevEnabledBtn, 'Wizard Back (enabled)');
+    if (prevEnabledContrast.ratio < 7.0) throw new Error('Enabled Back contrast < 7.0: ' + JSON.stringify(prevEnabledContrast));
 
     const warriorBtn = findBtn('Warrior');
     const warriorTitleContrast = measureContrast(warriorBtn.querySelector('div.font-bold'), 'Wizard Warrior Card Title');
@@ -417,27 +429,27 @@ try {
       throw new Error('Warrior selected card low contrast');
     }
 
-    findBtn('Next Step').click(); // Abilities
+    findBtnExact('Next').click(); // Abilities
     await wait(60);
-    findBtn('Next Step').click(); // Details
+    findBtnExact('Next').click(); // Details
     await wait(60);
-    findBtn('Next Step').click(); // Summary
+    findBtnExact('Next').click(); // Summary
     await wait(80);
-    findBtn('Create Champion').click();
-    await waitFor(() => document.documentElement.getAttribute('data-theme') === 'race-human', 'Human theme active');
+    findBtn('Create hero').click();
+    await waitFor(() => document.documentElement.getAttribute('data-theme') === 'race-human', 'Human nameplate active');
+    await waitFor(() => document.documentElement.getAttribute('data-faction') === 'alliance', 'Alliance faction active');
     await document.fonts.ready;
     const fonts = Array.from(document.fonts).map((f) => ({ family: f.family, style: f.style, weight: f.weight, status: f.status }));
     const loadedFamilies = fonts.filter((f) => f.status === 'loaded');
-    const hasDisplay = loadedFamilies.some((f) => f.family.includes('WoW Display'));
-    const hasUiNormal = loadedFamilies.some((f) => f.family.includes('WoW UI') && f.style === 'normal');
-    const hasUiItalic = loadedFamilies.some((f) => f.family.includes('WoW UI') && f.style === 'italic');
-    if (!hasDisplay || !hasUiNormal || !hasUiItalic) {
-      throw new Error('Not all 3 Warcraft fonts loaded: ' + JSON.stringify(fonts));
+    const hasCinzel = loadedFamilies.some((f) => f.family.includes('Cinzel'));
+    const hasInter = loadedFamilies.some((f) => f.family.includes('Inter'));
+    if (!hasCinzel || !hasInter) {
+      throw new Error('Bundled Cinzel + Inter fonts not loaded: ' + JSON.stringify(fonts));
     }
     const page1ImgCount = checkBrokenImgs('Page 1 Core');
 
     // 4. Page 2 Gear: Create WoW Heirloom weapon
-    findBtn('PAGE 2: GEAR').click();
+    findBtnExact('Gear').click();
     await wait(100);
     findBtn('+ Create Heirloom').click();
     const itemNameInput = await waitFor(() => document.querySelector('input[placeholder*="Ashbringer"]'), 'CustomItemModal name');
@@ -513,31 +525,33 @@ try {
     await wait(80);
 
     // 5. Page 1 Core: Mastery DC + Short Rest / Long Rest upgrade recovery
-    findBtn('PAGE 1: CORE').click();
+    findBtnExact('Core').click();
     await waitFor(() => document.body.innerText.includes('Mastery: Topple — CON Save DC'), 'Mastery DC on Page 1');
     findBtn('Short Rest').click();
     await wait(80);
-    findBtn('PAGE 2: GEAR').click();
+    findBtnExact('Gear').click();
     await waitFor(() => document.body.innerText.includes('2/2 (short)'), 'Short Rest restored Radiant Strike');
     if (!document.body.innerText.includes('0/1 (long)')) {
       throw new Error('Short Rest should NOT have restored Long Rest upgrade Bulwark of Dawn');
     }
-    findBtn('PAGE 1: CORE').click();
+    findBtnExact('Core').click();
     await wait(80);
     findBtn('Long Rest').click();
     await wait(80);
-    findBtn('PAGE 2: GEAR').click();
+    findBtnExact('Gear').click();
     await waitFor(() => document.body.innerText.includes('1/1 (long)'), 'Long Rest restored Bulwark of Dawn');
 
     // 6. Page 3 Powers: Fixed Attack & Save DC rendered
-    findBtn('PAGE 3: POWERS').click();
+    findBtnExact('Powers').click();
     await waitFor(() => document.body.innerText.includes('Fixed Attack: +4'), 'Page 3 Fixed Attack +4');
     if (!document.body.innerText.includes('Fixed Save DC: 12')) {
       throw new Error('Page 3 missing Fixed Save DC: 12');
     }
 
-    // 7. Save Backup & Load Backup round-trip
-    saveBackupBtn.click();
+    // 7. Export bundle & Import bundle round-trip from the main menu
+    document.querySelector('button[title="Main menu"]').click();
+    await waitFor(() => findBtn('Export bundle'), 'Main menu after sheet');
+    findBtn('Export bundle').click();
     await waitFor(() => Boolean(window.__capturedBackupJson), 'Captured backup JSON');
     const parsedBackup = JSON.parse(window.__capturedBackupJson);
     if (!parsedBackup.profiles?.some((p) => p.name === 'Uther Lightbringer' && p.customItems?.some((i) => i.name === 'Ancestral Sunhammer'))) {

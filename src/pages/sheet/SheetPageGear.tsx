@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Edit3, Eye, Plus, Sparkles, Sun, Trash2 } from 'lucide-react';
-import type { CharacterState, CustomItemEntry, DerivedCharacterStats } from '../../types/index.js';
+import type { CharacterState, CustomItemEntry, DerivedCharacterStats, ItemRarity } from '../../types/index.js';
 import {
   applyDawnRecharge,
   computeHeirloomSpiritSpent,
@@ -15,7 +15,7 @@ import { getRaceCrestRelPath } from '../../themes/assetResolver.js';
 import { RuleTrigger } from '../../components/compendium/RuleTooltip.js';
 import { CustomItemModal } from '../../components/homebrew/CustomItemModal.js';
 import { HeirloomCardModal } from '../../components/homebrew/HeirloomCardModal.js';
-import { BannerCornerFiligree, GrimoireIcon, GrimoireSectionHeader, SheetPaperFrame, WowBannerFiligree, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
+import {GrimoireIcon, GrimoireSectionHeader, PageNameplate, SheetPaperFrame, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
 
 export function SheetPageGear({
   character,
@@ -48,6 +48,53 @@ export function SheetPageGear({
   const carryPct = Math.max(0, Math.min(100, Math.round((totalWeightLb / Math.max(1, maxCarryLb)) * 100)));
 
   const customItems = character.customItems ?? [];
+  const equippedTiles: {
+    key: string;
+    name: string;
+    detail: string;
+    icon: 'swords' | 'shield' | 'gear' | 'star';
+    rarity?: ItemRarity;
+  }[] = [
+    ...customItems
+      .filter((ci) => ci.equipped)
+      .map((ci) => ({
+        key: `custom-${ci.id}`,
+        name: ci.name,
+        detail: [
+          ci.category,
+          ci.damageDice ? `${ci.damageDice}${ci.damageType ? ` ${ci.damageType}` : ''}` : null,
+          ci.baseAc ? `AC ${ci.baseAc}` : null,
+          ci.attuned ? 'attuned' : null,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        icon: (ci.category === 'weapon' ? 'swords' : ci.category === 'armor' || ci.category === 'shield' ? 'shield' : 'star') as
+          | 'swords'
+          | 'shield'
+          | 'star',
+        rarity: ci.rarity,
+      })),
+    ...character.inventory
+      .filter((entry) => entry.equipped)
+      .map((entry) => {
+        const item = getItemById(entry.itemId);
+        return {
+          key: `std-${entry.instanceId}`,
+          name: entry.customName ?? item?.name ?? entry.itemId,
+          detail: [
+            item?.armorType ? `${item.armorType} armor` : item?.category,
+            item?.damageDice ? `${item.damageDice}${item.damageType ? ` ${item.damageType}` : ''}` : null,
+            entry.quantity > 1 ? `×${entry.quantity}` : null,
+          ]
+            .filter(Boolean)
+            .join(' · '),
+          icon: (item?.category === 'weapon' ? 'swords' : item?.category === 'armor' || item?.category === 'shield' ? 'shield' : 'gear') as
+            | 'swords'
+            | 'shield'
+            | 'gear',
+        };
+      }),
+  ];
   const hasDawnItems = customItems.some(
     (ci) =>
       ci.charges?.rechargeRule === 'dawn' ||
@@ -136,19 +183,12 @@ export function SheetPageGear({
     >
       {/* Header + Attunement Tracker */}
       <div className="sheet-header-grid">
-        <div className="relative flex flex-col justify-center overflow-hidden rounded-lg border-2 border-ornament bg-banner px-4 py-3 text-banner-ink shadow-md">
-          <BannerCornerFiligree />
-          <WowBannerFiligree />
-          <div className="relative z-10 rounded border border-ornament/60 px-3 py-2">
-            <div className="wow-text-shadow flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-banner-ink/90">
-              <span className="inline-block h-2 w-2 rounded-full bg-jewel ring-1 ring-ornament" />
-              <span>PAGE 2 · GEAR, ARTIFACTS &amp; INVENTORY</span>
-            </div>
-            <div className="font-sheet-serif wow-text-shadow mt-0.5 text-2xl font-bold uppercase tracking-wide">
-              {character.name || 'CHARACTER NAME'}
-            </div>
-          </div>
-        </div>
+        <PageNameplate
+          name={character.name || 'Character name'}
+          pageLabel="Page 2 · Gear &amp; inventory"
+          crestRelPath={raceCrest}
+          fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
+        />
 
         <div className="sheet-card flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3">
           <div>
@@ -206,6 +246,35 @@ export function SheetPageGear({
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Equipped: three columns, any number of items */}
+      <div className="sheet-card space-y-3 p-4">
+        <GrimoireSectionHeader title={`Equipped (${equippedTiles.length})`} icon="shield" />
+        {equippedTiles.length === 0 ? (
+          <p className="text-sm text-ink-muted">Nothing equipped. Mark items as equipped in your pack below.</p>
+        ) : (
+          <div className="gear-equipped-grid">
+            {equippedTiles.map((tile) => (
+              <div
+                key={tile.key}
+                className={`flex min-w-0 items-center gap-2.5 rounded-md border bg-surface px-2.5 py-2 ${
+                  tile.rarity ? rarityBorderClass(tile.rarity) : 'border-border-subtle'
+                }`}
+              >
+                <WowIconSlot size="sm" rarity={tile.rarity}>
+                  <GrimoireIcon kind={tile.icon} className="h-4 w-4 text-accent-text" />
+                </WowIconSlot>
+                <div className="min-w-0">
+                  <div className={`truncate text-sm font-semibold ${tile.rarity ? rarityTextClass(tile.rarity) : 'text-ink'}`}>
+                    {tile.name}
+                  </div>
+                  <div className="truncate text-xs text-ink-muted">{tile.detail}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Artifact & Signature Gear Showcase */}

@@ -1,4 +1,4 @@
-import { ArrowUpCircle, Pencil, RotateCcw } from 'lucide-react';
+import { ArrowUpCircle, Pencil } from 'lucide-react';
 import { useState } from 'react';
 import {
   SKILLS,
@@ -10,7 +10,6 @@ import {
 import {
   BACKGROUNDS_DATA,
   CLASSES_DATA,
-  getItemById,
   getRaceById,
   getSpecialHeritageById,
   RACES_DATA,
@@ -21,18 +20,14 @@ import {
   getClassCrestRelPath,
   getRaceCrestRelPath,
   getSpecIconRelPath,
-  resolveImageUrl,
-  WOW_UI_ASSET_PATHS,
 } from '../../themes/assetResolver.js';
 import { ALIGNMENT_OPTIONS } from '../shared/sheetUtils.js';
-import { BannerCornerFiligree, WowBannerFiligree } from './SheetOrnaments.js';
 
 export function SheetHeader({
   character,
   derived,
   onUpdate,
   onOpenLevelUp,
-  onRevertLevel,
 }: {
   character: CharacterState;
   derived: DerivedCharacterStats;
@@ -40,7 +35,6 @@ export function SheetHeader({
   onOpenLevelUp?: () => void;
   onRevertLevel?: () => void;
 }) {
-  const [confirmRevert, setConfirmRevert] = useState(false);
   const [showCustomBgEditor, setShowCustomBgEditor] = useState(false);
   const [bgToolDraft, setBgToolDraft] = useState('');
   const [bgLangDraft, setBgLangDraft] = useState('');
@@ -66,83 +60,73 @@ export function SheetHeader({
   const baseRaceCrest = getRaceCrestRelPath(character.raceId);
   const factionCrest = FACTION_CREST_PATHS[character.faction];
   const specIcon = getSpecIconRelPath(primaryClass?.specializationId, classDef.id);
-
-  const stdWeight = character.inventory.reduce((sum, entry) => {
-    const item = getItemById(entry.itemId);
-    return sum + (item?.weightLb ?? 1) * entry.quantity;
-  }, 0);
-  const customWeight = (character.customItems ?? []).reduce(
-    (sum, item) => sum + item.weightLb * item.quantity,
-    0
-  );
-  const totalWeightLb = stdWeight + customWeight;
+  const lineageLabel =
+    getSpecialHeritageById(character.specialHeritageId)?.name ??
+    raceDef.subraces.find((s) => s.id === character.subraceId)?.name ??
+    raceDef.name;
 
   return (
     <div className="sheet-header-grid">
-      {/* Left: Ornate Hero Name Banner with Framed Portrait Medallion */}
-      <div className="relative flex flex-col justify-between overflow-hidden rounded-lg border-2 border-ornament bg-banner px-4 py-3 text-banner-ink shadow-md">
-        <BannerCornerFiligree />
-        <WowBannerFiligree />
-
-        <div className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 opacity-[var(--watermark-opacity)]">
-          <CrestImage
-            relPath={raceCrest}
-            fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
-            alt=""
-            className="h-28 w-28 object-contain"
-          />
+      {/* Nameplate: the only place race colours appear */}
+      <div className="nameplate flex items-center gap-4 px-4 py-4 sm:px-5">
+        <div className="relative shrink-0">
+          <div className="flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-full border-2 border-race-trim bg-black/20">
+            {character.portraitDataUrl ? (
+              <img src={character.portraitDataUrl} alt={character.name} className="h-full w-full object-cover" />
+            ) : (
+              <CrestImage
+                relPath={raceCrest}
+                fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
+                alt={character.raceId}
+                className="h-14 w-14 object-contain"
+              />
+            )}
+          </div>
         </div>
 
-        <div className="relative z-10 flex items-center gap-4 rounded border border-ornament/60 px-3 py-2.5">
-          <div className="relative flex h-[104px] w-[104px] shrink-0 items-center justify-center">
-            <img
-              src={resolveImageUrl(WOW_UI_ASSET_PATHS.portraitRing)}
-              alt=""
-              aria-hidden="true"
-              className="grimoire-only pointer-events-none absolute inset-0 z-0 h-full w-full object-contain"
-            />
-            <div className="relative z-10 flex h-[70px] w-[70px] items-center justify-center overflow-hidden rounded-full border-2 border-ornament bg-chrome shadow-inner">
-              {character.portraitDataUrl ? (
-                <img src={character.portraitDataUrl} alt={character.name} className="h-full w-full object-cover" />
-              ) : (
-                <CrestImage
-                  relPath={raceCrest}
-                  fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
-                  alt={character.raceId}
-                  className="h-14 w-14 object-contain"
-                />
-              )}
-            </div>
-            <span
-              title={`Total Level ${derived.totalLevel}`}
-              className="wow-level-orb font-sheet-serif wow-text-shadow absolute -bottom-0.5 -right-0.5 z-20 flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-ornament px-1.5 text-sm font-extrabold leading-none text-banner-ink ring-2 ring-chrome/90"
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2" aria-hidden="true">
+            <span className="nameplate-gem" />
+            <span className="nameplate-rule" />
+          </div>
+          <input
+            type="text"
+            value={character.name}
+            onChange={(e) => onUpdate((prev) => ({ ...prev, name: e.target.value }))}
+            className="nameplate-name mt-1 w-full bg-transparent text-[22px] text-race-on-banner placeholder:text-race-on-banner/60 focus:outline-none 2xl:text-[30px]"
+            placeholder="Character name"
+            aria-label="Character name"
+          />
+          <div className="nameplate-lineage mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            {factionCrest && (
+              <CrestImage relPath={factionCrest} fallbackKey="neutral" alt="" className="h-4 w-4 object-contain" />
+            )}
+            <span>{lineageLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{classDef.name}</span>
+          </div>
+          <div className="mt-2 flex items-center gap-2" aria-hidden="true">
+            <span className="nameplate-rule" />
+            <span className="nameplate-gem" />
+          </div>
+        </div>
+
+        <div className="flex shrink-0 flex-col items-center gap-2">
+          <div className="flex h-14 w-14 flex-col items-center justify-center rounded-md border-2 border-race-trim" title={`Total level ${derived.totalLevel}`}>
+            <span className="text-[9px] font-semibold uppercase tracking-widest opacity-80">Level</span>
+            <span className="font-display text-xl font-bold leading-none">{derived.totalLevel}</span>
+          </div>
+          {onOpenLevelUp && derived.totalLevel < 20 && (
+            <button
+              type="button"
+              onClick={onOpenLevelUp}
+              title="Level up"
+              className="no-print wow-btn-primary px-2.5 py-1 text-xs"
             >
-              {derived.totalLevel}
-            </span>
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="wow-text-shadow flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-banner-ink/90">
-              <span className="inline-block h-2 w-2 rounded-full bg-jewel ring-1 ring-ornament" />
-              <span>CHAMPIONS OF AZEROTH · CHARACTER SHEET</span>
-            </div>
-            <input
-              type="text"
-              value={character.name}
-              onChange={(e) => onUpdate((prev) => ({ ...prev, name: e.target.value }))}
-              className="font-sheet-serif wow-text-shadow mt-0.5 w-full bg-transparent text-2xl font-bold uppercase tracking-wide text-banner-ink placeholder-banner-ink/60 focus:outline-none xl:text-[28px]"
-              placeholder="CHARACTER NAME"
-            />
-            <div className="wow-text-shadow mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-sm text-banner-ink/90">
-              <span className="inline-flex items-center gap-1.5">
-                {factionCrest && (
-                  <CrestImage relPath={factionCrest} fallbackKey="neutral" alt={character.faction} className="h-4 w-4 object-contain" />
-                )}
-                <span className="capitalize">{character.faction}</span>
-                <span>· {derived.size} {derived.creatureTypes.join('/')}</span>
-              </span>
-              <span>Carry: {Math.round(totalWeightLb * 10) / 10} lb</span>
-            </div>
-          </div>
+              <ArrowUpCircle className="h-3.5 w-3.5" />
+              Level up
+            </button>
+          )}
         </div>
       </div>
 
@@ -202,42 +186,6 @@ export function SheetHeader({
                   }}
                   className="wow-input w-14 rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-center text-sm font-bold text-ink"
                 />
-                {onOpenLevelUp && derived.totalLevel < 20 && (
-                  <button
-                    type="button"
-                    onClick={onOpenLevelUp}
-                    title="Open Guided Level-Up Wizard"
-                    className="no-print wow-btn-primary inline-flex items-center gap-1 rounded bg-accent px-2.5 py-1 text-[13px] font-bold text-on-accent hover:opacity-90"
-                  >
-                    <ArrowUpCircle className="h-3.5 w-3.5" />
-                    <span>Lvl+</span>
-                  </button>
-                )}
-                {onRevertLevel && character.levelHistory.length > 0 && (
-                  confirmRevert ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setConfirmRevert(false);
-                        onRevertLevel();
-                      }}
-                      onMouseLeave={() => setConfirmRevert(false)}
-                      title="Click again to confirm level revert"
-                      className="no-print rounded border border-danger bg-surface px-2 py-1 text-xs font-bold text-danger"
-                    >
-                      Undo?
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmRevert(true)}
-                      title={`Revert last level-up (back from Level ${derived.totalLevel})`}
-                      className="no-print rounded border border-border-subtle bg-surface p-1 text-ink-muted hover:border-border-strong hover:text-ink"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                    </button>
-                  )
-                )}
               </div>
             </div>
 

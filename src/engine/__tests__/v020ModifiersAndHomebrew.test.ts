@@ -404,22 +404,11 @@ describe('v0.2.0 Flexible Modifiers, Artifacts, Homebrew & Theme Gallery Isolati
     expect(condHits.some((e) => e.category === 'condition' && e.isHomebrew)).toBe(true);
   });
 
-  it('scopes ThemeGallery preview cards independently via data-theme and @theme inline', () => {
-    const indexCss = fs.readFileSync(path.resolve(process.cwd(), 'src/styles/theme-map.css'), 'utf8');
-    const gallerySrc = fs.readFileSync(
-      path.resolve(process.cwd(), 'src/pages/ThemeGalleryPage.tsx'),
-      'utf8'
-    );
-
-    expect(indexCss).toContain('@theme inline {');
-    expect(gallerySrc).toContain('data-theme={theme.id}');
-    expect(gallerySrc).toContain('data-class-accent={previewClassId}');
-    expect(gallerySrc).toContain('bg-banner');
-    expect(gallerySrc).toContain('bg-accent');
-    expect(gallerySrc).toContain('bg-ornament');
-    expect(gallerySrc).toContain('bg-jewel');
-    expect(gallerySrc).toContain('bg-canvas');
-    expect(gallerySrc).toContain('bg-desk');
-    expect(gallerySrc).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  it('maps semantic colour utilities onto design tokens via @theme inline', () => {
+    const themeMap = fs.readFileSync(path.resolve(process.cwd(), 'src/styles/theme-map.css'), 'utf8');
+    expect(themeMap).toContain('@theme inline {');
+    expect(themeMap).toContain('--color-race-banner: var(--race-banner);');
+    expect(themeMap).toContain('--color-accent: var(--accent);');
+    expect(themeMap).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 });

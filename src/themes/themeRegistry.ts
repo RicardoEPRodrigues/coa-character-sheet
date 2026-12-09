@@ -1,17 +1,18 @@
 import type { CharacterState, FactionId } from '../types/index.js';
-import { CLASS_CREST_PATHS, FACTION_CREST_PATHS, RACE_CREST_PATHS, SUBRACE_CREST_PATHS } from './assetResolver.js';
+import { FACTION_CREST_PATHS, RACE_CREST_PATHS, SUBRACE_CREST_PATHS } from './assetResolver.js';
 import type { FallbackEmblemKey } from './FallbackEmblems.js';
 
+/** Swatch metadata mirroring src/themes/tokens.css (used for previews only). */
+export interface FactionModeSwatch {
+  bg: string;
+  surface: string;
+  accent: string;
+  onAccent: string;
+}
+
 export interface FactionFramePalette {
-  desk: string;
-  chrome: string;
-  chromeElevated: string;
-  borderChrome: string;
-  textChrome: string;
-  textChromeMuted: string;
-  trim: string;
-  onTrim: string;
-  secondary: string;
+  dark: FactionModeSwatch;
+  light: FactionModeSwatch;
 }
 
 export interface FactionFrameMeta {
@@ -23,15 +24,11 @@ export interface FactionFrameMeta {
   palette: FactionFramePalette;
 }
 
+/** Race nameplate swatch metadata mirroring src/themes/tokens.css. */
 export interface ThemePalette {
   banner: string;
   trim: string;
   jewel: string;
-  jewelInk: string;
-  hasJewel: boolean;
-  parchment: string;
-  accent: string;
-  ink: string;
 }
 
 export interface ThemeMeta {
@@ -55,68 +52,38 @@ export interface ThemeVariantMeta extends ThemeMeta {
   specialHeritageIds: string[];
 }
 
-export interface ClassAccentMeta {
-  id: string;
-  name: string;
-  vibrant: string;
-  ink: string;
-  crestPath?: string;
-  fallbackKey: FallbackEmblemKey;
-}
-
 export const FACTION_FRAME_REGISTRY: FactionFrameMeta[] = [
   {
     id: 'alliance',
     name: 'Alliance',
-    tagline: 'Stormwind midnight navy, lion gold trim & frost steel',
+    tagline: 'Navy and gold of Stormwind',
     crestPath: FACTION_CREST_PATHS.alliance,
     fallbackKey: 'default',
     palette: {
-      desk: '#0B1220',
-      chrome: '#101A2E',
-      chromeElevated: '#182642',
-      borderChrome: '#2A3E63',
-      textChrome: '#F4F7FC',
-      textChromeMuted: '#B4C2D9',
-      trim: '#C99A2E',
-      onTrim: '#0B1220',
-      secondary: '#D8E2F0',
+      dark: { bg: '#0A1120', surface: '#101A2D', accent: '#D4A93C', onAccent: '#0A1120' },
+      light: { bg: '#EEF2F8', surface: '#FFFFFF', accent: '#1D4A96', onAccent: '#FFFFFF' },
     },
   },
   {
     id: 'horde',
     name: 'Horde',
-    tagline: 'Orgrimmar obsidian crimson, warplate trim & desert brass',
+    tagline: 'Iron and crimson of Orgrimmar',
     crestPath: FACTION_CREST_PATHS.horde,
     fallbackKey: 'default',
     palette: {
-      desk: '#170D0E',
-      chrome: '#211315',
-      chromeElevated: '#2F1B1E',
-      borderChrome: '#4D272C',
-      textChrome: '#FAF3F0',
-      textChromeMuted: '#CFAFA8',
-      trim: '#A6242C',
-      onTrim: '#FAF3F0',
-      secondary: '#C49A5C',
+      dark: { bg: '#140E0D', surface: '#1D1514', accent: '#C8372F', onAccent: '#FFFFFF' },
+      light: { bg: '#F6F1F0', surface: '#FFFFFF', accent: '#9C1C1C', onAccent: '#FFFFFF' },
     },
   },
   {
     id: 'neutral',
     name: 'Neutral',
-    tagline: 'Dalaran slate charcoal, brushed steel & silver mist',
+    tagline: 'Slate and brass, no allegiance',
     crestPath: FACTION_CREST_PATHS.neutral,
     fallbackKey: 'neutral',
     palette: {
-      desk: '#12151A',
-      chrome: '#1A1E26',
-      chromeElevated: '#252A36',
-      borderChrome: '#353D4D',
-      textChrome: '#F3F5F8',
-      textChromeMuted: '#AEB6C4',
-      trim: '#8B95A5',
-      onTrim: '#12151A',
-      secondary: '#C8D0DC',
+      dark: { bg: '#121416', surface: '#1A1D21', accent: '#C9A45C', onAccent: '#17130A' },
+      light: { bg: '#F1F2F4', surface: '#FFFFFF', accent: '#7D5F24', onAccent: '#FFFFFF' },
     },
   },
 ];
@@ -145,11 +112,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#2C313A',
       trim: '#7A828E',
       jewel: '#7A828E',
-      jewelInk: '#4B5563',
-      hasJewel: false,
-      parchment: '#f8fafc',
-      accent: '#2C313A',
-      ink: '#0f172a',
     },
   },
   {
@@ -165,11 +127,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#183B74',
       trim: '#C89B3C',
       jewel: '#9E2A2B',
-      jewelInk: '#9E2A2B',
-      hasJewel: true,
-      parchment: '#f7f2e4',
-      accent: '#183B74',
-      ink: '#141923',
     },
   },
   {
@@ -185,11 +142,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#2F3B47',
       trim: '#B86B35',
       jewel: '#D97706',
-      jewelInk: '#924D00',
-      hasJewel: true,
-      parchment: '#f5efe4',
-      accent: '#2F3B47',
-      ink: '#1c1611',
     },
   },
   {
@@ -205,11 +157,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#2B2252',
       trim: '#A8B5C8',
       jewel: '#1F8A70',
-      jewelInk: '#116B55',
-      hasJewel: true,
-      parchment: '#f4f1f9',
-      accent: '#2B2252',
-      ink: '#181426',
     },
   },
   {
@@ -225,11 +172,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#1A4F5C',
       trim: '#D47D2A',
       jewel: '#06B6D4',
-      jewelInk: '#0E6B7D',
-      hasJewel: true,
-      parchment: '#f0f6f8',
-      accent: '#1A4F5C',
-      ink: '#0f1e24',
     },
   },
   {
@@ -245,11 +187,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#2E352B',
       trim: '#B07234',
       jewel: '#A61C1C',
-      jewelInk: '#A61C1C',
-      hasJewel: true,
-      parchment: '#f6efe7',
-      accent: '#2E352B',
-      ink: '#181c16',
     },
   },
   {
@@ -265,11 +202,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#352342',
       trim: '#6E737B',
       jewel: '#4D8B2F',
-      jewelInk: '#35691D',
-      hasJewel: true,
-      parchment: '#f3f2f6',
-      accent: '#352342',
-      ink: '#171421',
     },
   },
   {
@@ -285,11 +217,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#3F2F21',
       trim: '#C78D32',
       jewel: '#178080',
-      jewelInk: '#116363',
-      hasJewel: true,
-      parchment: '#f6f1e6',
-      accent: '#3F2F21',
-      ink: '#1c1610',
     },
   },
   {
@@ -305,11 +232,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#144A4D',
       trim: '#C99D44',
       jewel: '#B53324',
-      jewelInk: '#9E291C',
-      hasJewel: true,
-      parchment: '#eff6f5',
-      accent: '#144A4D',
-      ink: '#0f1f1e',
     },
   },
   {
@@ -325,11 +247,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#2B3036',
       trim: '#9AA3AD',
       jewel: '#7F1D2C',
-      jewelInk: '#7F1D2C',
-      hasJewel: true,
-      parchment: '#f3f2f4',
-      accent: '#2B3036',
-      ink: '#17181f',
     },
   },
   {
@@ -345,11 +262,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#7A1120',
       trim: '#D4A438',
       jewel: '#1E8E68',
-      jewelInk: '#116B4D',
-      hasJewel: true,
-      parchment: '#faf1ec',
-      accent: '#7A1120',
-      ink: '#1f1115',
     },
   },
   {
@@ -365,11 +277,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#2D2766',
       trim: '#DFC06C',
       jewel: '#9333EA',
-      jewelInk: '#6B21A8',
-      hasJewel: true,
-      parchment: '#f4f2fa',
-      accent: '#2D2766',
-      ink: '#15122b',
     },
   },
   {
@@ -385,11 +292,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#1B5142',
       trim: '#D4A843',
       jewel: '#B82525',
-      jewelInk: '#9E1C1C',
-      hasJewel: true,
-      parchment: '#f1f6f3',
-      accent: '#1B5142',
-      ink: '#111f1b',
     },
   },
   {
@@ -405,11 +307,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#144D36',
       trim: '#D19D2B',
       jewel: '#C85214',
-      jewelInk: '#9E3E0B',
-      hasJewel: true,
-      parchment: '#f3f6ef',
-      accent: '#144D36',
-      ink: '#121f18',
     },
   },
   {
@@ -425,11 +322,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#3D1C33',
       trim: '#D6A43E',
       jewel: '#1E8A75',
-      jewelInk: '#146958',
-      hasJewel: true,
-      parchment: '#f7f1f5',
-      accent: '#3D1C33',
-      ink: '#1f111b',
     },
   },
   {
@@ -445,11 +337,6 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#243A32',
       trim: '#B87D32',
       jewel: '#6D4C9E',
-      jewelInk: '#593A87',
-      hasJewel: true,
-      parchment: '#f0f6f4',
-      accent: '#243A32',
-      ink: '#101e1a',
     },
   },
   {
@@ -465,29 +352,8 @@ export const THEME_REGISTRY: ThemeMeta[] = [
       banner: '#8A3B1E',
       trim: '#E0A94B',
       jewel: '#147A8F',
-      jewelInk: '#0E6070',
-      hasJewel: true,
-      parchment: '#f9f1e6',
-      accent: '#8A3B1E',
-      ink: '#21130c',
     },
   },
-];
-
-export const CLASS_ACCENT_REGISTRY: ClassAccentMeta[] = [
-  { id: 'death_knight', name: 'Death Knight', vibrant: '#C41E3A', ink: '#9E142C', crestPath: CLASS_CREST_PATHS.death_knight, fallbackKey: 'default' },
-  { id: 'demon_hunter', name: 'Demon Hunter', vibrant: '#A330C9', ink: '#721C94', crestPath: CLASS_CREST_PATHS.demon_hunter, fallbackKey: 'default' },
-  { id: 'druid',        name: 'Druid',        vibrant: '#FF7C0A', ink: '#9A3D00', crestPath: CLASS_CREST_PATHS.druid,        fallbackKey: 'default' },
-  { id: 'evoker',       name: 'Evoker',       vibrant: '#33937F', ink: '#1A6355', crestPath: CLASS_CREST_PATHS.evoker,       fallbackKey: 'evoker' },
-  { id: 'hunter',       name: 'Hunter',       vibrant: '#AAD372', ink: '#375E18', crestPath: CLASS_CREST_PATHS.hunter,       fallbackKey: 'default' },
-  { id: 'mage',         name: 'Mage',         vibrant: '#3FC7EB', ink: '#0C5E7A', crestPath: CLASS_CREST_PATHS.mage,         fallbackKey: 'default' },
-  { id: 'monk',         name: 'Monk',         vibrant: '#00FF98', ink: '#006640', crestPath: CLASS_CREST_PATHS.monk,         fallbackKey: 'default' },
-  { id: 'paladin',      name: 'Paladin',      vibrant: '#F48CBA', ink: '#9A285C', crestPath: CLASS_CREST_PATHS.paladin,      fallbackKey: 'default' },
-  { id: 'priest',       name: 'Priest',       vibrant: '#E8EEF5', ink: '#475261', crestPath: CLASS_CREST_PATHS.priest,       fallbackKey: 'default' },
-  { id: 'rogue',        name: 'Rogue',        vibrant: '#FFF468', ink: '#755700', crestPath: CLASS_CREST_PATHS.rogue,        fallbackKey: 'default' },
-  { id: 'shaman',       name: 'Shaman',       vibrant: '#0070DD', ink: '#004FA3', crestPath: CLASS_CREST_PATHS.shaman,       fallbackKey: 'default' },
-  { id: 'warlock',      name: 'Warlock',      vibrant: '#8788EE', ink: '#4945B0', crestPath: CLASS_CREST_PATHS.warlock,      fallbackKey: 'default' },
-  { id: 'warrior',      name: 'Warrior',      vibrant: '#C69B6D', ink: '#6B4722', crestPath: CLASS_CREST_PATHS.warrior,      fallbackKey: 'default' },
 ];
 
 const baseThemeByIdMap = new Map(THEME_REGISTRY.map((t) => [t.id, t]));
@@ -506,7 +372,6 @@ interface SparseVariantSpec {
   banner: string;
   trim: string;
   jewel: string;
-  jewelInk: string;
 }
 
 function buildSparseVariant(spec: SparseVariantSpec): ThemeVariantMeta {
@@ -525,13 +390,9 @@ function buildSparseVariant(spec: SparseVariantSpec): ThemeVariantMeta {
     subraceIds: spec.subraceIds,
     specialHeritageIds: spec.specialHeritageIds,
     palette: {
-      ...parent.palette,
       banner: spec.banner,
       trim: spec.trim,
       jewel: spec.jewel,
-      jewelInk: spec.jewelInk,
-      hasJewel: true,
-      accent: spec.banner,
     },
   };
 }
@@ -550,7 +411,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#1E1438',
     trim: '#9CA8C4',
     jewel: '#7E22CE',
-    jewelInk: '#6B1BB0',
   }),
   buildSparseVariant({
     id: 'variant-high_elf',
@@ -565,7 +425,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#17467A',
     trim: '#C8D4E3',
     jewel: '#0EA5E9',
-    jewelInk: '#0369A1',
   }),
   buildSparseVariant({
     id: 'variant-dark_iron_dwarf',
@@ -580,7 +439,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#241F22',
     trim: '#6E6063',
     jewel: '#E65100',
-    jewelInk: '#A83B00',
   }),
   buildSparseVariant({
     id: 'variant-lightforged',
@@ -595,7 +453,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#4D3A12',
     trim: '#E8C252',
     jewel: '#B45309',
-    jewelInk: '#92400E',
   }),
   buildSparseVariant({
     id: 'variant-nightborne',
@@ -610,7 +467,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#251C4A',
     trim: '#B8C2DC',
     jewel: '#A21CAF',
-    jewelInk: '#86198F',
   }),
   buildSparseVariant({
     id: 'variant-maghar_orc',
@@ -625,7 +481,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#4A281E',
     trim: '#6C6F75',
     jewel: '#C26B2B',
-    jewelInk: '#924610',
   }),
   buildSparseVariant({
     id: 'variant-zandalari_troll',
@@ -640,7 +495,6 @@ export const THEME_VARIANT_REGISTRY: ThemeVariantMeta[] = [
     banner: '#183D32',
     trim: '#D9A434',
     jewel: '#168A8A',
-    jewelInk: '#0F6B6B',
   }),
 ];
 
@@ -662,8 +516,6 @@ for (const variant of THEME_VARIANT_REGISTRY) {
   list.push(variant);
   variantsByParentMap.set(variant.parentThemeId, list);
 }
-
-const classAccentByIdMap = new Map(CLASS_ACCENT_REGISTRY.map((c) => [c.id, c]));
 
 export type HeritageMotifFamily =
   | 'minimal'
@@ -750,11 +602,3 @@ export function getAutoThemeForCharacter(
   return 'base-simple';
 }
 
-export function getClassAccentMeta(classId: string): ClassAccentMeta | null {
-  return classAccentByIdMap.get(classId) ?? null;
-}
-
-export function getAutoClassAccentForCharacter(character: Pick<CharacterState, 'classes'>): string {
-  const primaryId = character.classes[0]?.classId;
-  return primaryId && classAccentByIdMap.has(primaryId) ? primaryId : 'none';
-}

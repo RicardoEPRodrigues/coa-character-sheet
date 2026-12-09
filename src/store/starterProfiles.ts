@@ -1,7 +1,6 @@
 import type { CharacterState, FactionId } from '../types/index.js';
 import { getClassById, getRaceById, getSubraceById } from '../engine/index.js';
 import {
-  getAutoClassAccentForCharacter,
   getAutoFactionFrameForCharacter,
   getAutoThemeForCharacter,
 } from '../themes/themeRegistry.js';
@@ -45,9 +44,6 @@ export function createCustomStubProfile(opts: {
     specialHeritageId: opts.specialHeritageId,
     faction: opts.faction,
   });
-  const classAccentId = getAutoClassAccentForCharacter({
-    classes: [{ classId: opts.classId, level: 1 }],
-  });
 
   return {
     id: newId(),
@@ -66,8 +62,6 @@ export function createCustomStubProfile(opts: {
       factionThemeId,
       themeId,
       mode: 'auto',
-      classAccentMode: 'auto',
-      classAccentId,
     },
     classes: [{ classId: opts.classId, level: 1 }],
     abilityScoreMethod: 'standard_array',

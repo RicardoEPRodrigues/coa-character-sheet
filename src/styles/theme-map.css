@@ -1,44 +1,68 @@
+/* Maps Tailwind colour utilities onto the design tokens in src/themes/tokens.css.
+ * Several legacy utility names (chrome, canvas, ink, banner…) are kept as aliases so
+ * the component markup stays stable; they all resolve to the same small token set. */
 @theme inline {
-  --color-desk: var(--bg-desk);
-  --color-chrome: var(--bg-chrome);
-  --color-chrome-elevated: var(--bg-chrome-elevated);
-  --color-chrome-border: var(--border-chrome);
-  --color-chrome-ink: var(--text-chrome);
-  --color-chrome-muted: var(--text-chrome-muted);
-  --color-faction-trim: var(--faction-trim);
-  --color-faction-on-trim: var(--faction-on-trim);
-  --color-faction-secondary: var(--faction-secondary);
+  --font-display: var(--ui-font-display);
+  --font-sans: var(--ui-font-body);
 
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-inset: var(--bg-inset);
-  --color-border-subtle: var(--border-subtle);
+  /* Core palette */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
   --color-border-strong: var(--border-strong);
-  --color-ink: var(--text-primary);
-  --color-ink-secondary: var(--text-secondary);
-  --color-ink-muted: var(--text-muted);
-  --color-on-accent: var(--text-on-accent);
-
-  --color-banner: var(--banner-bg);
-  --color-banner-ink: var(--banner-text);
-  --color-banner-muted: var(--banner-text-muted);
-  --color-banner-trim: var(--banner-trim);
-  --color-ornament: var(--ornament-metal, var(--banner-trim));
-  --color-jewel: var(--jewel-accent, var(--banner-trim));
-  --color-jewel-ink: var(--jewel-ink, var(--accent-primary));
-  --color-class-vibrant: var(--class-vibrant, var(--accent-primary));
-  --color-class-ink: var(--class-ink, var(--accent-primary));
-
-  --color-accent: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
-  --color-hp: var(--hp-fill);
-  --color-resource: var(--class-vibrant, var(--resource-fill));
+  --color-accent-text: var(--accent-text);
+
+  /* Legacy aliases → core palette */
+  --color-desk: var(--bg);
+  --color-canvas: var(--bg);
+  --color-chrome: var(--surface);
+  --color-chrome-elevated: var(--surface-2);
+  --color-chrome-border: var(--border);
+  --color-chrome-ink: var(--text);
+  --color-chrome-muted: var(--text-muted);
+  --color-elevated: var(--surface-2);
+  --color-inset: var(--surface-2);
+  --color-border-subtle: var(--border);
+  --color-ink: var(--text);
+  --color-ink-secondary: color-mix(in srgb, var(--text) 60%, var(--text-muted));
+  --color-ink-muted: var(--text-muted);
+  --color-faction-trim: var(--accent);
+  --color-faction-on-trim: var(--on-accent);
+  --color-faction-secondary: var(--accent-text);
+  --color-accent-secondary: var(--accent-text);
+  --color-banner: var(--accent);
+  --color-banner-ink: var(--on-accent);
+  --color-banner-muted: var(--on-accent);
+  --color-banner-trim: var(--accent);
+  --color-ornament: var(--accent);
+  --color-jewel: var(--accent);
+  --color-jewel-ink: var(--accent-text);
+  --color-class-vibrant: var(--accent);
+  --color-class-ink: var(--accent-text);
+
+  /* Race (nameplate only) */
+  --color-race-banner: var(--race-banner);
+  --color-race-trim: var(--race-trim);
+  --color-race-jewel: var(--race-jewel);
+  --color-race-on-banner: var(--race-on-banner);
+
+  /* Status */
+  --color-success: var(--success);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
-  --color-success: var(--success);
+  --color-hp: var(--success);
+  --color-hp-track: var(--hp-track);
+  --color-resource: var(--accent);
+  --color-heirloom: var(--heirloom);
 
+  /* Rarity */
+  --color-rarity-poor: var(--rarity-poor);
   --color-rarity-common: var(--rarity-common);
   --color-rarity-uncommon: var(--rarity-uncommon);
   --color-rarity-rare: var(--rarity-rare);

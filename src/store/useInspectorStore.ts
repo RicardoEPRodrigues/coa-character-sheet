@@ -12,11 +12,13 @@ interface InspectorStoreState {
   inspectedActions: InspectorAction[];
   compendiumOpen: boolean;
   compendiumCategory: CompendiumCategory | 'all';
+  /** Opens the compendium filtered to homebrew entries (e.g. Homebrew › Manage library). */
+  compendiumHomebrewOnly: boolean;
   levelUpOpen: boolean;
 
   openInspector: (entry: CompendiumEntry, actions?: InspectorAction[]) => void;
   closeInspector: () => void;
-  openCompendium: (category?: CompendiumCategory | 'all') => void;
+  openCompendium: (category?: CompendiumCategory | 'all', opts?: { homebrewOnly?: boolean }) => void;
   closeCompendium: () => void;
   toggleCompendium: () => void;
   openLevelUp: () => void;
@@ -28,16 +30,17 @@ export const useInspectorStore = create<InspectorStoreState>((set) => ({
   inspectedActions: [],
   compendiumOpen: false,
   compendiumCategory: 'all',
+  compendiumHomebrewOnly: false,
   levelUpOpen: false,
 
   openInspector: (entry, actions = []) =>
     set({ inspectedEntry: entry, inspectedActions: actions }),
   closeInspector: () =>
     set({ inspectedEntry: null, inspectedActions: [] }),
-  openCompendium: (category = 'all') =>
-    set({ compendiumOpen: true, compendiumCategory: category }),
+  openCompendium: (category = 'all', opts) =>
+    set({ compendiumOpen: true, compendiumCategory: category, compendiumHomebrewOnly: Boolean(opts?.homebrewOnly) }),
   closeCompendium: () => set({ compendiumOpen: false }),
-  toggleCompendium: () => set((s) => ({ compendiumOpen: !s.compendiumOpen })),
+  toggleCompendium: () => set((s) => ({ compendiumOpen: !s.compendiumOpen, compendiumHomebrewOnly: false })),
   openLevelUp: () => set({ levelUpOpen: true }),
   closeLevelUp: () => set({ levelUpOpen: false }),
 }));

@@ -1,9 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ItemRarity } from '../../types/index.js';
-import { resolveImageUrl, WOW_UI_ASSET_PATHS } from '../../themes/assetResolver.js';
 import { CrestImage, type FallbackEmblemKey } from '../../themes/FallbackEmblems.js';
-import { getHeritageMotifFamily, type HeritageMotifFamily } from '../../themes/themeRegistry.js';
-import { useThemeStore } from '../../store/useThemeStore.js';
 import { rarityBorderClass } from '../shared/sheetUtils.js';
 
 export type GrimoireIconKind =
@@ -24,121 +21,56 @@ export type GrimoireIconKind =
   | 'lightning'
   | 'boot';
 
-function CornerSvg({ className, motif }: { className: string; motif: HeritageMotifFamily }) {
-  if (motif === 'minimal') return null;
-
-  const stroke = 'var(--ornament-metal, var(--banner-trim))';
-  const jewel = 'var(--jewel-accent, var(--banner-trim))';
-
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-      className={`grimoire-only pointer-events-none h-8 w-8 ${className}`}
-    >
-      {motif === 'elven' && (
-        <>
-          <path d="M4 34C4 16 10 8 28 5C22 9 18 14 16 20C14 14 10 10 5 8" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M10 34C10 21 15 14 34 11" stroke={stroke} strokeWidth="1.2" strokeOpacity="0.65" strokeLinecap="round" />
-          <path d="M9 4L13 9L9 14L5 9Z" fill={jewel} stroke={stroke} strokeWidth="0.9" />
-        </>
-      )}
-
-      {motif === 'runic' && (
-        <>
-          <path d="M4 34V12L12 4H34" stroke={stroke} strokeWidth="2.4" strokeLinecap="square" />
-          <path d="M9 30V15L15 9H30" stroke={stroke} strokeWidth="1.2" strokeOpacity="0.7" />
-          <path d="M6 19L12 13L18 19" stroke={stroke} strokeWidth="1.4" />
-          <polygon points="10,4 14,8 10,12 6,8" fill={jewel} stroke={stroke} strokeWidth="1" />
-        </>
-      )}
-
-      {motif === 'heraldic' && (
-        <>
-          <path d="M4 34V14C4 8 8 4 14 4H34" stroke={stroke} strokeWidth="2.1" strokeLinecap="round" />
-          <path d="M9 28V16C9 12 12 9 16 9H28" stroke={stroke} strokeWidth="1.2" strokeOpacity="0.65" />
-          <path d="M9 4L14 6.5V11C14 13.8 11.7 15.8 9 16.8C6.3 15.8 4 13.8 4 11V6.5L9 4Z" fill={jewel} stroke={stroke} strokeWidth="1" />
-        </>
-      )}
-
-      {motif === 'tribal' && (
-        <>
-          <path d="M4 34V18H10V10H18V4H34" stroke={stroke} strokeWidth="2.2" strokeLinejoin="miter" />
-          <path d="M8 29V21H14V14H21V8H29" stroke={stroke} strokeWidth="1.1" strokeOpacity="0.65" />
-          <polygon points="9,4 14,9 9,14 4,9" fill={jewel} stroke={stroke} strokeWidth="1" />
-        </>
-      )}
-
-      {motif === 'imperial' && (
-        <>
-          <path d="M4 34V10H14V16H10V22H4" stroke={stroke} strokeWidth="1.9" strokeLinejoin="round" />
-          <path d="M34 4H10V10H22V6H28V4" stroke={stroke} strokeWidth="1.9" strokeLinejoin="round" />
-          <circle cx="9" cy="9" r="3.2" fill={jewel} stroke={stroke} strokeWidth="1" />
-        </>
-      )}
-
-      {motif === 'crystalline' && (
-        <>
-          <path d="M4 34L8 12L12 8L34 4" stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M10 30L14 16L16 14L30 10" stroke={stroke} strokeWidth="1.2" strokeOpacity="0.65" />
-          <polygon points="10,3 15,10 10,17 5,10" fill={jewel} stroke={stroke} strokeWidth="1" />
-        </>
-      )}
-
-      {motif === 'clockwork' && (
-        <>
-          <path d="M4 34V11C4 7 7 4 11 4H34" stroke={stroke} strokeWidth="2.2" />
-          <path d="M9 31V13C9 10.5 10.5 9 13 9H31" stroke={stroke} strokeWidth="1.1" strokeOpacity="0.65" strokeDasharray="3 2" />
-          <circle cx="9" cy="9" r="4" fill={jewel} stroke={stroke} strokeWidth="1.2" />
-          <circle cx="9" cy="9" r="1.4" fill="var(--bg-surface)" />
-        </>
-      )}
-    </svg>
-  );
-}
-
+/** Retired decorative hooks, kept as no-ops so page markup stays stable. */
 export function SheetCornerFiligree() {
-  const themeId = useThemeStore((s) => s.themeId);
-  const motif = getHeritageMotifFamily(themeId);
-  if (motif === 'minimal') return null;
-
-  return (
-    <>
-      <CornerSvg motif={motif} className="absolute left-3 top-3 z-10" />
-      <CornerSvg motif={motif} className="absolute right-3 top-3 z-10 -scale-x-100" />
-      <CornerSvg motif={motif} className="absolute bottom-3 left-3 z-10 -scale-y-100" />
-      <CornerSvg motif={motif} className="absolute bottom-3 right-3 z-10 -scale-x-100 -scale-y-100" />
-    </>
-  );
+  return null;
 }
 
 export function BannerCornerFiligree() {
-  const themeId = useThemeStore((s) => s.themeId);
-  const motif = getHeritageMotifFamily(themeId);
-  if (motif === 'minimal') return null;
+  return null;
+}
 
-  const shapeClass =
-    motif === 'clockwork' || motif === 'imperial'
-      ? 'rounded-full'
-      : motif === 'runic' || motif === 'tribal'
-        ? 'rotate-45 rounded-none'
-        : 'rotate-45 rounded-[1px]';
+export function WowBannerFiligree() {
+  return null;
+}
 
-  const studClass = `grimoire-only pointer-events-none absolute h-2 w-2 border border-ornament bg-jewel shadow-xs ${shapeClass}`;
+/**
+ * Compact race nameplate used at the top of the Gear, Powers and Bio pages.
+ * Race colours appear only here and in the Core page nameplate.
+ */
+export function PageNameplate({
+  name,
+  pageLabel,
+  crestRelPath,
+  fallbackKey = 'default',
+  rightSlot,
+}: {
+  name: string;
+  pageLabel: string;
+  crestRelPath?: string;
+  fallbackKey?: FallbackEmblemKey;
+  rightSlot?: ReactNode;
+}) {
   return (
-    <>
-      <span className={`${studClass} left-1.5 top-1.5`} aria-hidden="true" />
-      <span className={`${studClass} right-1.5 top-1.5`} aria-hidden="true" />
-      <span className={`${studClass} bottom-1.5 left-1.5`} aria-hidden="true" />
-      <span className={`${studClass} bottom-1.5 right-1.5`} aria-hidden="true" />
-    </>
+    <div className="nameplate flex items-center gap-3 px-4 py-3">
+      {crestRelPath && (
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-race-trim bg-black/20">
+          <CrestImage relPath={crestRelPath} fallbackKey={fallbackKey} alt="" className="h-8 w-8 object-contain" />
+        </span>
+      )}
+      <div className="min-w-0 flex-1">
+        <div className="nameplate-lineage flex items-center gap-2">
+          <span className="nameplate-gem h-1.5 w-1.5" />
+          {pageLabel}
+        </div>
+        <div className="nameplate-name mt-0.5 truncate text-xl">{name}</div>
+      </div>
+      {rightSlot}
+    </div>
   );
 }
 
 export function SheetPaperFrame({
-  raceCrestRelPath,
-  fallbackKey = 'default',
   className = '',
   children,
   modals,
@@ -150,23 +82,7 @@ export function SheetPaperFrame({
   modals?: ReactNode;
 }) {
   return (
-    <div className={`sheet-paper sheet-paper-framed rounded-xl p-6 sm:p-8 ${className}`}>
-      <SheetCornerFiligree />
-
-      {raceCrestRelPath && (
-        <div
-          aria-hidden="true"
-          className="grimoire-only sheet-watermark-print-hide pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden rounded-xl"
-        >
-          <CrestImage
-            relPath={raceCrestRelPath}
-            fallbackKey={fallbackKey}
-            alt=""
-            className="h-[420px] w-[420px] max-w-[65%] object-contain opacity-[0.07]"
-          />
-        </div>
-      )}
-
+    <div className={`sheet-paper ${className}`}>
       <div className="sheet-grid-scope space-y-4">{children}</div>
       {modals}
     </div>
@@ -299,105 +215,34 @@ export function GrimoireIcon({
   }
 }
 
-function MotifFlourish({ motif }: { motif: HeritageMotifFamily }) {
-  if (motif === 'minimal') return null;
-
-  const stroke = 'var(--ornament-metal, var(--banner-trim))';
-  const fill = 'var(--jewel-accent, var(--banner-trim))';
-
-  return (
-    <svg viewBox="0 0 14 14" fill="none" aria-hidden="true" className="grimoire-only h-2.5 w-2.5 shrink-0">
-      {motif === 'elven' ? (
-        <path d="M7 1C9.5 4.5 9.5 9.5 7 13C4.5 9.5 4.5 4.5 7 1Z" fill={fill} stroke={stroke} strokeWidth="1.2" />
-      ) : motif === 'imperial' || motif === 'clockwork' ? (
-        <circle cx="7" cy="7" r="4.5" fill={fill} stroke={stroke} strokeWidth="1.3" />
-      ) : motif === 'crystalline' ? (
-        <polygon points="7,1 12,5 10,12 4,12 2,5" fill={fill} stroke={stroke} strokeWidth="1.2" />
-      ) : (
-        <polygon points="7,1 13,7 7,13 1,7" fill={fill} stroke={stroke} strokeWidth="1.3" />
-      )}
-    </svg>
-  );
-}
-
 export function GrimoireSectionHeader({
   title,
   icon,
   leadingNode,
-  align = 'center',
   accent = 'ornament',
-  variant = 'bar',
   rightSlot,
   className = '',
 }: {
   title: string;
   icon?: GrimoireIconKind;
   leadingNode?: ReactNode;
+  /** @deprecated layout is always left-aligned now */
   align?: 'center' | 'split';
   accent?: 'ornament' | 'class';
+  /** @deprecated */
   variant?: 'bar' | 'ribbon';
   rightSlot?: ReactNode;
   className?: string;
 }) {
-  const themeId = useThemeStore((s) => s.themeId);
-  const motif = getHeritageMotifFamily(themeId);
-  const isMinimal = motif === 'minimal';
-  const titleColor = isMinimal ? (accent === 'class' ? 'text-class-ink' : 'text-ink') : 'text-inherit';
-  const iconColor = isMinimal ? (accent === 'class' ? 'text-class-ink' : 'text-accent') : 'text-inherit';
-  const plaqueClass = isMinimal ? '' : variant === 'ribbon' ? 'wow-header-plaque' : 'wow-section-bar';
-  const titleSizeClass =
-    variant === 'ribbon' ? 'text-sm tracking-[0.12em]' : 'text-[13px] tracking-[0.12em]';
-
-  if (align === 'split') {
-    const borderClass =
-      accent === 'class'
-        ? 'border-b-2 border-class-vibrant pb-1.5'
-        : isMinimal
-          ? 'border-b border-ornament/55 pb-1.5'
-          : 'pb-1';
-    return (
-      <div className={className}>
-        <div className={`flex flex-wrap items-center justify-between gap-2 ${borderClass}`}>
-          <div className={`flex min-w-0 items-center gap-2 ${plaqueClass}`}>
-            {leadingNode ?? (icon && <GrimoireIcon kind={icon} className={`h-4 w-4 shrink-0 ${iconColor}`} />)}
-            <span className={`font-sheet-serif truncate font-bold uppercase ${titleSizeClass} ${titleColor}`}>
-              {title}
-            </span>
-            <MotifFlourish motif={motif} />
-          </div>
-          {rightSlot && <div className="flex flex-wrap items-center gap-2">{rightSlot}</div>}
-        </div>
-        {!isMinimal && (
-          <div className="wow-divider-strip grimoire-only mt-1.5 w-full" aria-hidden="true" />
-        )}
-      </div>
-    );
-  }
-
+  void accent;
   return (
-    <div className={`flex items-center gap-2 pb-1 ${className}`}>
-      <div className={isMinimal ? 'grimoire-rule flex-1' : 'wow-divider-strip flex-1'} />
-      <div className={`flex items-center gap-2 ${plaqueClass}`}>
-        <MotifFlourish motif={motif} />
-        {leadingNode ?? (icon && <GrimoireIcon kind={icon} className={`h-4 w-4 shrink-0 ${iconColor}`} />)}
-        <span className={`font-sheet-serif font-bold uppercase ${titleSizeClass} ${titleColor}`}>
-          {title}
-        </span>
-        <MotifFlourish motif={motif} />
+    <div className={`flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-2 ${className}`}>
+      <div className="flex min-w-0 items-center gap-2">
+        {leadingNode ?? (icon && <GrimoireIcon kind={icon} className="h-4 w-4 shrink-0 text-accent-text" />)}
+        <h3 className="section-title truncate">{title}</h3>
       </div>
-      <div className={isMinimal ? 'grimoire-rule flex-1' : 'wow-divider-strip flex-1'} />
+      {rightSlot && <div className="flex flex-wrap items-center gap-2">{rightSlot}</div>}
     </div>
-  );
-}
-
-export function WowBannerFiligree() {
-  return (
-    <img
-      src={resolveImageUrl(WOW_UI_ASSET_PATHS.specFiligree)}
-      alt=""
-      aria-hidden="true"
-      className="grimoire-only pointer-events-none absolute -right-2 -top-2 h-28 w-auto select-none object-contain opacity-30 sm:h-32"
-    />
   );
 }
 
@@ -418,23 +263,11 @@ export function WowIconSlot({
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded bg-inset shadow-sm ${sizeClass} ${borderClass} ${className}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-inset ${sizeClass} ${borderClass} ${className}`}
     >
-      <img
-        src={resolveImageUrl(WOW_UI_ASSET_PATHS.slotBg)}
-        alt=""
-        aria-hidden="true"
-        className="grimoire-only pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100"
-      />
       <div className="relative z-10 flex h-full w-full items-center justify-center p-1.5">
         {children}
       </div>
-      <img
-        src={resolveImageUrl(WOW_UI_ASSET_PATHS.slotFrame)}
-        alt=""
-        aria-hidden="true"
-        className="grimoire-only pointer-events-none absolute inset-0 z-20 h-full w-full object-fill opacity-100"
-      />
     </div>
   );
 }
@@ -461,8 +294,8 @@ export function HeraldicAcShield({
       >
         <path
           d="M66 6L124 22V68C124 106 98 130 66 141C34 130 8 106 8 68V22L66 6Z"
-          fill="var(--bg-surface)"
-          stroke="var(--ornament-metal, var(--border-strong))"
+          fill="var(--surface)"
+          stroke="var(--accent)"
           strokeWidth="3.2"
         />
         <path
@@ -471,13 +304,6 @@ export function HeraldicAcShield({
           stroke="var(--border-strong)"
           strokeWidth="1.2"
           strokeOpacity="0.55"
-        />
-        <polygon
-          points="66,2 71,7 66,12 61,7"
-          fill="var(--jewel-accent, var(--banner-trim))"
-          stroke="var(--ornament-metal, var(--border-strong))"
-          strokeWidth="1"
-          className="grimoire-only"
         />
       </svg>
 

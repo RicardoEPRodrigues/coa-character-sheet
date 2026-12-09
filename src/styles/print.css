@@ -1,3 +1,5 @@
+/* Print: always a white page with black text. Colour tokens are overridden in
+ * src/themes/tokens.css; this file handles layout. */
 @media print {
   @page {
     margin: 0.35in;
@@ -7,12 +9,21 @@
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
   }
 
   html,
   body,
   #root {
     background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .app-shell {
+    display: block !important;
     height: auto !important;
     overflow: visible !important;
   }
@@ -24,7 +35,6 @@
   .print-container,
   .desk-vignette {
     background: #ffffff !important;
-    background-image: none !important;
     padding: 0 !important;
     overflow: visible !important;
   }
@@ -38,45 +48,22 @@
   }
 
   .sheet-paper {
-    background-image: none !important;
-    box-shadow: none !important;
-    border-width: 1.5px !important;
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .sheet-paper-framed::before,
-  .sheet-card::after,
-  .modal-faction-frame::before,
-  [data-hoa-popover='true']::after {
-    display: none !important;
-    border-image: none !important;
-  }
-
-  .wow-btn-primary,
-  .wow-btn-secondary,
-  .wow-btn-dark-gold,
-  .wow-tab,
-  .wow-header-plaque,
-  .wow-section-bar,
-  .wow-money-frame,
-  .wow-input,
-  .wow-divider-strip {
-    border-image: none !important;
-    background-image: none !important;
-    text-shadow: none !important;
-    color: var(--text-primary) !important;
+  .sheet-card {
+    background: #ffffff !important;
+    border-color: #000000 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .hp-pulse-damage,
   .hp-pulse-heal {
     animation: none !important;
-  }
-
-  .sheet-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 
   .print-page-break {

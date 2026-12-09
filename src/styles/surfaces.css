@@ -1,228 +1,93 @@
+@layer components {
+/* App surfaces: flat panels on the page background. */
+
 .desk-vignette {
-  background-color: var(--bg-desk);
-  background-image:
-    radial-gradient(ellipse at 50% 18%, transparent 0%, var(--wow-desk-vignette-edge) 100%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--bg-desk) 68%, transparent) 0%,
-      color-mix(in srgb, var(--bg-desk) 78%, transparent) 100%
-    ),
-    url('/images/ui/wow-stone-bg.jpg'),
-    url('/images/ui/wow-bg-rock.png');
-  background-size: auto, auto, 640px auto, 256px 256px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-  background-blend-mode: normal, normal, soft-light, normal;
+  background: var(--bg);
 }
 
-[data-theme='base-simple'] .desk-vignette {
-  background-image: radial-gradient(ellipse at 50% 18%, rgba(255, 255, 255, 0.04) 0%, var(--wow-shadow-soft) 100%);
-  background-size: auto;
-  background-repeat: no-repeat;
-  background-blend-mode: normal;
-}
-
-/* Fluid parchment manuscript surface with warm inner-edge vignette & tabletop shadow */
+/* A sheet page: the outer container of each printable page. */
 .sheet-paper {
   position: relative;
-  width: min(96%, 1680px);
-  max-width: 1680px;
-  margin-inline: auto;
-  background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(
-      ellipse at 50% 42%,
-      transparent 58%,
-      color-mix(in srgb, var(--bg-inset) 62%, transparent) 100%
-    ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.032 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  color: var(--text-primary);
-  border: 2px solid var(--border-strong);
-  box-shadow:
-    0 28px 68px -18px rgba(0, 0, 0, 0.8),
-    0 0 0 1px var(--border-subtle),
-    inset 0 0 0 1px color-mix(in srgb, var(--ornament-metal, var(--banner-trim)) 42%, transparent),
-    inset 0 0 42px color-mix(in srgb, var(--bg-inset) 68%, transparent);
+  background: transparent;
+  color: var(--text);
 }
 
-[data-theme='base-simple'] .sheet-paper {
-  background-image: none;
-  box-shadow:
-    0 18px 44px -16px rgba(0, 0, 0, 0.45),
-    0 0 0 1px var(--border-subtle);
-}
-
+/* A card on the sheet. */
 .sheet-card {
   position: relative;
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-strong);
-  box-shadow:
-    0 2px 6px -2px color-mix(in srgb, var(--border-strong) 22%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--ornament-metal, var(--banner-trim)) 24%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius);
 }
 
-[data-theme='base-simple'] .sheet-card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+.grimoire-only {
+  display: none;
 }
 
-[data-theme='base-simple'] .grimoire-only {
-  display: none !important;
-}
-
+/* Dialog / modal panels. */
 .modal-faction-frame {
-  border: 2px solid var(--faction-trim);
-  box-shadow: 0 24px 60px -14px rgba(0, 0, 0, 0.78), 0 0 0 1px var(--border-chrome);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: 0 24px 64px var(--shadow-color);
 }
 
-@media screen {
-  /* WoW Stone mode: carved dark slate rock tile tinted subtly by racial canvas */
-  [data-surface='stone']:not([data-theme='base-simple']) .sheet-paper:not([data-theme='base-simple']),
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']).sheet-paper,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) .sheet-paper:not([data-theme='base-simple']) {
-    background-color: var(--bg-canvas);
-    background-image:
-      radial-gradient(
-        ellipse at 50% 35%,
-        color-mix(in srgb, var(--wow-stone-edge-highlight) 55%, transparent) 0%,
-        transparent 56%,
-        color-mix(in srgb, var(--bg-inset) 52%, transparent) 100%
-      ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg-canvas) 36%, transparent) 0%,
-        color-mix(in srgb, var(--bg-canvas) 44%, transparent) 100%
-      ),
-      url('/images/ui/wow-bg-rock.png');
-    background-size: auto, auto, 256px 256px;
-    background-repeat: no-repeat, no-repeat, repeat;
-    box-shadow:
-      0 30px 72px -14px rgba(0, 0, 0, 0.9),
-      0 0 0 1px var(--border-strong);
-  }
-
-  /* WoW Stone inner cards: recessed dark marble grain with sculpted inner depth */
-  [data-surface='stone']:not([data-theme='base-simple']) .sheet-card,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) .sheet-card {
-    background-color: var(--bg-surface);
-    background-image:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg-surface) 76%, transparent) 0%,
-        color-mix(in srgb, var(--bg-inset) 86%, transparent) 100%
-      ),
-      url('/images/ui/wow-bg-marble.png');
-    background-size: auto, 256px 256px;
-    background-repeat: no-repeat, repeat;
-    box-shadow:
-      inset 0 3px 14px var(--wow-card-inset-shadow),
-      inset 0 0 0 1px color-mix(in srgb, var(--border-strong) 45%, transparent),
-      0 4px 12px -2px var(--wow-shadow-soft);
-  }
-
-  /* Parchment mode: rich warm aged parchment texture washed subtly with racial canvas */
-  [data-surface='parchment']:not([data-theme='base-simple']) .sheet-paper:not([data-theme='base-simple']),
-  [data-surface='parchment'] [data-theme]:not([data-theme='base-simple']).sheet-paper,
-  [data-surface='parchment'] [data-theme]:not([data-theme='base-simple']) .sheet-paper:not([data-theme='base-simple']) {
-    background-color: var(--bg-canvas);
-    background-image:
-      radial-gradient(
-        ellipse at 50% 42%,
-        transparent 52%,
-        color-mix(in srgb, var(--bg-inset) 50%, transparent) 100%
-      ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg-canvas) 32%, transparent) 0%,
-        color-mix(in srgb, var(--bg-canvas) 38%, transparent) 100%
-      ),
-      url('/images/ui/parchment-grim-bg.jpg');
-    background-size: auto, auto, 100% auto;
-    background-position: center, center, top center;
-    background-repeat: no-repeat, no-repeat, repeat-y;
-  }
-
-  /* Parchment inner cards: translucent vellum wash so parchment grain stays visible under crisp dark ink */
-  [data-surface='parchment']:not([data-theme='base-simple']) .sheet-card,
-  [data-surface='parchment'] [data-theme]:not([data-theme='base-simple']) .sheet-card {
-    background-color: color-mix(in srgb, var(--bg-surface) 78%, transparent);
-    box-shadow:
-      0 3px 10px -2px var(--wow-parchment-inset-shadow),
-      inset 0 0 18px var(--wow-parchment-inset-shadow);
-  }
-
-  /* Thick 3D 9-slice Blizzard outer gold frame on full sheet pages & modals (skipped on base-simple) */
-  [data-theme]:not([data-theme='base-simple']) .sheet-paper-framed::before,
-  [data-theme]:not([data-theme='base-simple']).modal-faction-frame::before,
-  [data-theme]:not([data-theme='base-simple']) .modal-faction-frame::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 25;
-    pointer-events: none;
-    border-style: solid;
-    border-width: 18px;
-    border-image: url('/images/ui/wow-border-gold-9slice.png') 40 / 22px / 4px round;
-    border-radius: inherit;
-  }
-
-  .modal-faction-frame::before {
-    inset: 0 !important;
-    border-width: 18px !important;
-    border-image: url('/images/ui/wow-border-gold-9slice.png') 40 / 20px / 0 round !important;
-  }
-
-  [data-theme]:not([data-theme='base-simple']) [data-hoa-modal='true'] > .modal-faction-frame {
-    padding: 12px;
-  }
-
-  [data-surface='stone']:not([data-theme='base-simple']) .sheet-paper-framed::before,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) .sheet-paper-framed::before,
-  [data-surface='stone']:not([data-theme='base-simple']).modal-faction-frame::before,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']).modal-faction-frame::before,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) .modal-faction-frame::before {
-    filter: brightness(1.18) contrast(1.12);
-  }
-
-  /* Chunky forged iron 9-slice frame on cards, ability boxes & popovers (skipped on base-simple) */
-  [data-theme]:not([data-theme='base-simple']) .sheet-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 15;
-    pointer-events: none;
-    border-style: solid;
-    border-width: 11px;
-    border-image: url('/images/ui/wow-border-iron-9slice.png') 40 / 12px / 0 round;
-    border-radius: inherit;
-    opacity: 0.96;
-  }
-
-  [data-surface='stone']:not([data-theme='base-simple']) .sheet-card::after,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) .sheet-card::after {
-    filter: brightness(1.48) contrast(1.18) drop-shadow(0 1px 2px var(--wow-shadow-heavy));
-    opacity: 1;
-  }
-
-  [data-surface='parchment'] [data-theme]:not([data-theme='base-simple']) .sheet-card::after,
-  [data-surface='parchment']:not([data-theme='base-simple']) .sheet-card::after {
-    opacity: 0.88;
-  }
-
-  [data-theme]:not([data-theme='base-simple']) [data-hoa-popover='true']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 25;
-    pointer-events: none;
-    border-style: solid;
-    border-width: 12px;
-    border-image: url('/images/ui/wow-border-iron-9slice.png') 40 / 14px / 0 round;
-    border-radius: inherit;
-    opacity: 0.98;
-  }
-
-  [data-surface='stone']:not([data-theme='base-simple']) [data-hoa-popover='true']::after,
-  [data-surface='stone'] [data-theme]:not([data-theme='base-simple']) [data-hoa-popover='true']::after {
-    filter: brightness(1.42) contrast(1.15);
-  }
+[data-hoa-popover='true'] {
+  box-shadow: 0 12px 32px var(--shadow-color);
 }
 
+/* Section heading used inside cards (Cinzel caps with a hairline). */
+.section-title {
+  font-family: var(--ui-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* --------------------------------------------------------------- Nameplate
+ * The only place race colours appear. */
+.nameplate {
+  position: relative;
+  background: var(--race-banner);
+  color: var(--race-on-banner);
+  border-top: 2px solid var(--race-trim);
+  border-bottom: 2px solid var(--race-trim);
+  border-radius: var(--ui-radius);
+}
+
+.nameplate-rule {
+  height: 1px;
+  flex: 1 1 0;
+  min-width: 16px;
+  background: var(--race-trim);
+}
+
+.nameplate-gem {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  transform: rotate(45deg);
+  background: var(--race-jewel);
+  outline: 1px solid var(--race-trim);
+}
+
+.nameplate-name {
+  font-family: var(--ui-font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.nameplate-lineage {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+}

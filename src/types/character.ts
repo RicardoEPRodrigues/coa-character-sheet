@@ -70,14 +70,25 @@ export type FactionThemeMode = 'auto' | 'manual';
 
 export type ThemeMode = 'auto' | 'manual';
 
+/** @deprecated Class accents were retired in the v1.2 redesign; kept so old exports still parse. */
 export type ClassAccentMode = 'auto' | 'manual' | 'none';
 
+/** App-wide colour mode (stored per device, not per hero). */
+export type ColorModePreference = 'light' | 'dark' | 'system';
+
+/**
+ * Per-hero theme preference.
+ * - factionThemeId: overall app palette (neutral / alliance / horde).
+ * - themeId: race nameplate palette (`base-simple`, `race-*`, `variant-*`).
+ */
 export interface ProfileThemePreference {
   factionThemeMode?: FactionThemeMode;
   factionThemeId?: FactionId;
   themeId: string;
   mode: ThemeMode;
+  /** @deprecated ignored since v1.2 */
   classAccentMode?: ClassAccentMode;
+  /** @deprecated ignored since v1.2 */
   classAccentId?: string;
 }
 

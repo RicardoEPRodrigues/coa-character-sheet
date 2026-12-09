@@ -170,7 +170,7 @@ export function WizardStepAbilities({
                     type="button"
                     onClick={() => adjustPointBuy(ab, -1)}
                     disabled={base <= 8}
-                    className="h-6 w-6 rounded border border-border-strong bg-canvas text-xs font-bold text-ink disabled:cursor-not-allowed disabled:border-[var(--wow-btn-disabled-border)] disabled:bg-[var(--wow-btn-disabled-bg)] disabled:text-[var(--wow-btn-disabled-text)]"
+                    className="h-6 w-6 rounded border border-border-strong bg-canvas text-xs font-bold text-ink disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-elevated disabled:text-ink-muted"
                   >
                     -
                   </button>
@@ -179,7 +179,7 @@ export function WizardStepAbilities({
                     type="button"
                     onClick={() => adjustPointBuy(ab, 1)}
                     disabled={base >= 15}
-                    className="h-6 w-6 rounded border border-border-strong bg-canvas text-xs font-bold text-ink disabled:cursor-not-allowed disabled:border-[var(--wow-btn-disabled-border)] disabled:bg-[var(--wow-btn-disabled-bg)] disabled:text-[var(--wow-btn-disabled-text)]"
+                    className="h-6 w-6 rounded border border-border-strong bg-canvas text-xs font-bold text-ink disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-elevated disabled:text-ink-muted"
                   >
                     +
                   </button>

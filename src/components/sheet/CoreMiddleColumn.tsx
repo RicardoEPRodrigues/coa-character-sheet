@@ -300,7 +300,7 @@ export function CoreMiddleColumn({
             )}
           </div>
 
-          <div className="font-sheet-serif wow-text-shadow relative z-10 rounded bg-[var(--wow-hp-bar-scrim)] px-3 py-0.5 text-xl font-bold tracking-wide text-[var(--wow-plaque-text)] sm:text-2xl">
+          <div className="font-sheet-serif wow-text-shadow relative z-10 rounded bg-surface/90 px-3 py-0.5 text-xl font-bold tracking-wide text-ink sm:text-2xl">
             {character.currentHp} / {derived.maxHp}
             {character.tempHp > 0 && (
               <span className="ml-2 text-sm font-semibold text-warning">+{character.tempHp} Temp</span>
@@ -308,7 +308,7 @@ export function CoreMiddleColumn({
           </div>
 
           <div className="relative z-10 flex items-center gap-1.5">
-            <span className="wow-text-shadow rounded bg-[var(--wow-hp-bar-scrim)] px-2 py-0.5 text-xs font-bold tabular-nums text-[var(--wow-plaque-text)]">
+            <span className="wow-text-shadow rounded bg-surface/90 px-2 py-0.5 text-xs font-bold tabular-nums text-ink">
               {hpPct}%
             </span>
             <OverridePopover

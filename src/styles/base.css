@@ -1,8 +1,16 @@
+@layer base {
+html {
+  background: var(--bg);
+}
+
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--ui-font-body);
   font-size: 14px;
   line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
 }
 
 html,
@@ -11,51 +19,48 @@ body,
   height: 100%;
 }
 
-/* Native select popup legibility across WoW Stone & Parchment modes */
 select option,
 select optgroup {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
+  background-color: var(--surface);
+  color: var(--text);
 }
 
-/* Forged dark-iron scrollbars across sheet, drawers, modals, and popovers */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-  border-left: 1px solid var(--scrollbar-border);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--scrollbar-thumb) 88%, var(--ornament-metal, var(--faction-trim))) 0%,
-    var(--scrollbar-thumb) 100%
-  );
-  border: 1px solid var(--scrollbar-border);
-  border-radius: 3px;
+  background: var(--border-strong);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--scrollbar-thumb-hover) 82%, var(--ornament-metal, var(--faction-trim))) 0%,
-    var(--scrollbar-thumb-hover) 100%
-  );
+  background: var(--text-muted);
 }
 ::-webkit-scrollbar-corner {
-  background: var(--scrollbar-track);
+  background: transparent;
 }
 
 @keyframes hoaDamagePulse {
-  0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.65); }
-  50% { box-shadow: 0 0 0 5px rgba(185, 28, 28, 0.22); }
-  100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 65%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--danger) 22%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes hoaHealPulse {
-  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.65); }
-  50% { box-shadow: 0 0 0 5px rgba(21, 128, 61, 0.22); }
-  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 65%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--success) 22%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 .hp-pulse-damage {
@@ -63,4 +68,13 @@ select optgroup {
 }
 .hp-pulse-heal {
   animation: hoaHealPulse 550ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-pulse-damage,
+  .hp-pulse-heal {
+    animation: none;
+  }
+}
+
 }

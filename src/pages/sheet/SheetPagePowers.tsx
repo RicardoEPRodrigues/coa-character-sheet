@@ -21,8 +21,7 @@ import {
   type CompendiumEntry,
 } from '../../engine/index.js';
 import { useHomebrewStore } from '../../store/useHomebrewStore.js';
-import { getClassCrestRelPath, getRaceCrestRelPath, resolveImageUrl, WOW_UI_ASSET_PATHS } from '../../themes/assetResolver.js';
-import { CrestImage } from '../../themes/FallbackEmblems.js';
+import { getRaceCrestRelPath } from '../../themes/assetResolver.js';
 import {
   formatSigned,
   rarityTextClass,
@@ -34,7 +33,7 @@ import { RuleTrigger } from '../../components/compendium/RuleTooltip.js';
 import { OverridePopover } from '../../components/sheet/OverridePopover.js';
 import { ClassOptionPickerModal, FeatPickerModal, SpellPickerModal } from '../../components/sheet/SheetModals.js';
 import { CustomFeatureModal, CustomSpellModal } from '../../components/homebrew/CustomPowerModals.js';
-import { BannerCornerFiligree, GrimoireIcon, GrimoireSectionHeader, SheetPaperFrame, WowBannerFiligree, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
+import {GrimoireIcon, GrimoireSectionHeader, PageNameplate, SheetPaperFrame, WowIconSlot } from '../../components/sheet/SheetOrnaments.js';
 
 type ActionFilter = 'all' | 'action' | 'bonus_action' | 'reaction' | 'passive';
 
@@ -396,8 +395,6 @@ export function SheetPagePowers({
     character.subraceId,
     character.specialHeritageId
   );
-  const primaryClassId = character.classes[0]?.classId ?? 'warrior';
-  const classCrest = getClassCrestRelPath(primaryClassId);
 
   return (
     <SheetPaperFrame
@@ -444,46 +441,12 @@ export function SheetPagePowers({
     >
       {/* Page 3 Header + Spellcasting Metrics — Class Accent Layer */}
       <div className="sheet-header-grid">
-        <div className="relative flex flex-col justify-center overflow-hidden rounded-lg border-2 border-ornament bg-banner px-4 py-3 text-banner-ink shadow-md">
-          <BannerCornerFiligree />
-          <WowBannerFiligree />
-          <div className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 opacity-[var(--watermark-opacity)]">
-            <CrestImage
-              relPath={classCrest}
-              fallbackKey={primaryClassId === 'evoker' ? 'evoker' : 'default'}
-              alt=""
-              className="h-24 w-24 object-contain"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-class-vibrant opacity-90" />
-          <div className="relative z-10 flex items-center gap-3 rounded border border-ornament/60 px-3 py-2">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
-              <img
-                src={resolveImageUrl(WOW_UI_ASSET_PATHS.portraitRing)}
-                alt=""
-                aria-hidden="true"
-                className="grimoire-only pointer-events-none absolute inset-0 z-0 h-full w-full object-contain"
-              />
-              <div className="relative z-10 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-ornament/75 bg-chrome p-1 shadow-sm">
-                <CrestImage
-                  relPath={classCrest}
-                  fallbackKey={primaryClassId === 'evoker' ? 'evoker' : 'default'}
-                  alt={primaryClassId}
-                  className="h-7 w-7 object-contain"
-                />
-              </div>
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="wow-text-shadow flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-banner-ink/90">
-                <span className="inline-block h-2 w-2 rounded-full bg-class-vibrant" />
-                <span>PAGE 3 · POWERS, FEATS &amp; SPELLCASTING</span>
-              </div>
-              <div className="font-sheet-serif wow-text-shadow mt-0.5 truncate text-2xl font-bold uppercase tracking-wide">
-                {sc.castingClasses.join(' / ') || 'Martial Abilities & Innate Powers'}
-              </div>
-            </div>
-          </div>
-        </div>
+        <PageNameplate
+          name={character.name || 'Character name'}
+          pageLabel="Page 3 · Powers &amp; spellcasting"
+          crestRelPath={raceCrest}
+          fallbackKey={character.raceId === 'blood_elf' ? 'blood_elf' : character.raceId === 'dracthyr' ? 'evoker' : 'default'}
+        />
 
         <div className="sheet-card grid grid-cols-2 gap-3 rounded-lg border-t-[3px] border-t-class-vibrant p-3 sm:grid-cols-4">
           <div className="flex flex-col items-center justify-center rounded-md border border-border-subtle bg-canvas p-2.5 text-center">

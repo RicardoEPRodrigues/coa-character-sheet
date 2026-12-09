@@ -9,7 +9,6 @@ import type {
 } from '../types/index.js';
 import { commitLevelUp, stepDownLevel } from '../engine/index.js';
 import {
-  getAutoClassAccentForCharacter,
   getAutoFactionFrameForCharacter,
   getAutoThemeForCharacter,
 } from '../themes/themeRegistry.js';
@@ -19,7 +18,7 @@ import { createCustomStubProfile, createProfileFromPreset, DEMO_PRESETS } from '
 import { useHomebrewStore } from './useHomebrewStore.js';
 import { useThemeStore } from './useThemeStore.js';
 
-export type ShellView = 'hub' | 'character' | 'gallery';
+export type ShellView = 'hub' | 'character';
 export type SheetPage = 'core' | 'gear' | 'powers' | 'bio' | 'all';
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -159,13 +158,11 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
       rawNext.subraceId !== prev.subraceId ||
       rawNext.specialHeritageId !== prev.specialHeritageId ||
       rawNext.faction !== prev.faction;
-    const classChanged = rawNext.classes[0]?.classId !== prev.classes[0]?.classId;
 
     let nextThemePref = rawNext.themePreference;
-    if (identityChanged || classChanged) {
+    if (identityChanged) {
       const curFactionMode = nextThemePref?.factionThemeMode ?? 'auto';
       const curMode = nextThemePref?.mode ?? 'auto';
-      const curClassMode = nextThemePref?.classAccentMode ?? 'auto';
       nextThemePref = {
         factionThemeMode: curFactionMode,
         factionThemeId:
@@ -174,13 +171,6 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
             : (nextThemePref?.factionThemeId ?? getAutoFactionFrameForCharacter(rawNext)),
         themeId: curMode === 'auto' ? getAutoThemeForCharacter(rawNext) : (nextThemePref?.themeId ?? getAutoThemeForCharacter(rawNext)),
         mode: curMode,
-        classAccentMode: curClassMode,
-        classAccentId:
-          curClassMode === 'auto'
-            ? getAutoClassAccentForCharacter(rawNext)
-            : curClassMode === 'none'
-              ? 'none'
-              : (nextThemePref?.classAccentId ?? getAutoClassAccentForCharacter(rawNext)),
       };
     }
 
@@ -192,7 +182,7 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
     pendingCharacterToSave = next;
     set({ activeCharacter: next });
 
-    if (identityChanged || classChanged) {
+    if (identityChanged) {
       useThemeStore.getState().syncFromCharacter(next);
     }
 
@@ -510,14 +500,6 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
       if (prefPatch.themeId !== undefined || prefPatch.mode !== undefined) {
         themeStore.setTheme(prefPatch.themeId ?? themeStore.themeId, prefPatch.mode ?? themeStore.mode);
       }
-      if (prefPatch.classAccentMode !== undefined || prefPatch.classAccentId !== undefined) {
-        const nextClassMode = prefPatch.classAccentMode ?? themeStore.classAccentMode;
-        if (nextClassMode === 'none' || nextClassMode === 'auto') {
-          themeStore.setClassAccentMode(nextClassMode, null);
-        } else {
-          themeStore.setClassAccent(prefPatch.classAccentId ?? themeStore.classAccentId, 'manual');
-        }
-      }
       return;
     }
 
@@ -526,11 +508,12 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
       factionThemeId: getAutoFactionFrameForCharacter(active),
       themeId: getAutoThemeForCharacter(active),
       mode: 'auto' as const,
-      classAccentMode: 'auto' as const,
-      classAccentId: getAutoClassAccentForCharacter(active),
     };
+    const { classAccentMode: _legacyClassMode, classAccentId: _legacyClassId, ...prevWithoutLegacy } = prevPref as ProfileThemePreference;
+    void _legacyClassMode;
+    void _legacyClassId;
     const merged: ProfileThemePreference = {
-      ...prevPref,
+      ...prevWithoutLegacy,
       ...prefPatch,
     };
     if ((merged.factionThemeMode ?? 'auto') === 'auto') {
@@ -539,11 +522,6 @@ export const useProfileStore = create<ProfileStoreState>((set, get) => ({
     }
     if (merged.mode === 'auto') {
       merged.themeId = getAutoThemeForCharacter(active);
-    }
-    if (merged.classAccentMode === 'auto') {
-      merged.classAccentId = getAutoClassAccentForCharacter(active);
-    } else if (merged.classAccentMode === 'none') {
-      merged.classAccentId = 'none';
     }
 
     const updated: CharacterState = {
